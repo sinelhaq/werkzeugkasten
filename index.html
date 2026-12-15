@@ -2225,7 +2225,7 @@ const FORMS={
    return{t,B,sl:'',datum:d.datum}}},
 
  ub:{l:'Unterrichtsbesuch anmelden',d:'Für Lehramtsanwärter/innen – Kopie an alle Beteiligten',
-  init:()=>({laa:'',tag:'',std:'',kl:'',fach:'',alk:'',teil:'',kopie:[...UBKOP],datum:todayISO()}),
+  init:()=>({laa:'',tag:'',std:'',kl:'',fach:'',alk:'',teil:'',kopie:[],datum:todayISO()}),
   steps:[
    {t:'Unterrichtsbesuch',f:[['laa','Lehramtsanwärter/in','text',{req:1,ex:'z. B. M. Mustermann'}],['tag','Datum','date',{req:1}],['std','Stunde','chips',{ch:['1','2','3','4','5','6','7','8'].map(x=>[x,x+'.']),hint:'Wenn möglich die 1., 3. oder 5. Stunde wählen.'}],['kl','Klasse/Lerngruppe','text',{req:1,ex:'z. B. 7b'}],['fach','Fach','text',{req:1,ex:'z. B. Englisch'}]]},
    {t:'Beteiligte',f:[['alk','Ausbildungslehrkraft','text',{req:1,ex:'z. B. A. Beispiel'}],['teil','Teilnehmende an UB und Nachbesprechung','area',{ex:'z. B. Fachleitung, Ausbildungslehrkraft'}],['kopie','Kopie dieses Formulars erhält','multi',{ch:UBKOP.map(x=>[x,x[0].toUpperCase()+x.slice(1)])}]]}],
@@ -2235,7 +2235,7 @@ const FORMS={
    B.push(fxT([fxRow('1.6fr 1fr',[['Lehramtsanwärter/in',H(v(opt0(d.laa),'Name'),m)],['Datum',H(v(dNum(d.tag),'Datum'),m)]]),
      fxRow('1.2fr 1.2fr .8fr',[['Klasse/Lerngruppe',H(v(opt0(d.kl),'Klasse'),m)],['Fach',H(v(opt0(d.fach),'Fach'),m)],['Stunde',d.std?esc(d.std)+'.':H(v('','Stunde'),m)]]),
      fxRow('1fr 1.4fr',[['Ausbildungslehrkraft',H(v(opt0(d.alk),'Ausbildungslehrkraft'),m)],['Teilnehmende an UB und Nachbesprechung',esc(opt0(d.teil)).replace(/\n/g,'<br>')]])]));
-   B.push(fH('Kopie dieses Formulars erhält:')+`<div class="xbl">${UBKOP.map(x=>`<div>${xbx(d.kopie.includes(x),x[0].toUpperCase()+x.slice(1))}</div>`).join('')}</div>`);
+   {const K=UBKOP.filter(x=>d.kopie.includes(x));B.push(fH('Kopie dieses Formulars erhält:')+(K.length?`<div class="xbl">${K.map(x=>`<div>${xbx(true,x[0].toUpperCase()+x.slice(1))}</div>`).join('')}</div>`:`<p>${H(v('','Empfänger antippen'),m)}</p>`))}
    B.push(`<div class="box fnote"><span>!</span><span>Dieses Formular ist frühzeitig (direkt nach Vereinbarung des Termins mit der Fachleitung) bei allen Beteiligten vorzulegen.<br>Unterrichtsbesuche – sofern für die Fachleitung möglich – auf die 1., 3. oder 5. Stunde legen.</span></div>`);
    B.push(fSigs([['','Ort, Datum'],['','Unterschrift Lehramtsanwärter/in',1]]));
    return{t,B,sl:'',datum:d.datum}}},
@@ -2509,7 +2509,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20261215152617', later=false;
+  var APPV='20261215153754', later=false;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
