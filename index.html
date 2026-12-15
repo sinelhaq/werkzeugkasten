@@ -317,6 +317,11 @@ body.zpadon{padding-bottom:190px}
 .paper .xb.on:after{content:'✕';font:700 9pt/1 'Fira Sans',sans-serif;color:#0b2a4a}
 .paper .xbs{display:flex;flex-wrap:wrap;row-gap:1mm}
 .paper .xbl>div{margin:0 0 1.5mm}
+.paper .omsch{font-size:10.5pt;color:#33475b;margin:-1mm 0 3mm}.paper h2.omtop{font:700 11.5pt/1.25 'Fira Sans',sans-serif;color:#007fcb;margin:4mm 0 1.5mm}
+.paper .omln{display:inline-block;width:100mm;border-bottom:.3mm solid #0b2a4a}.paper .omdec{display:block;font-size:12pt;padding:3mm 4mm;margin:1mm 0 3mm}
+.paper table.omt{width:100%;border-collapse:collapse;font-size:10.5pt}.paper .omt th{text-align:left;font:600 8pt 'Fira Sans',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#007fcb;padding:1.5mm 2mm;border-bottom:.4mm solid #9fb3c6}
+.paper .omt td{border-bottom:.3mm solid #c9d5e0;padding:2mm;height:11mm;vertical-align:middle}.paper .omt td:first-child{width:38%}.paper .omt td:nth-child(2){width:30%}.paper .omt tr.omsep td{height:auto;background:#eef5fb;font-weight:600;font-size:9.5pt;color:#0b2a4a}
+.paper .omrb{margin-top:5mm;padding-top:2mm;border-top:.3mm solid #c9d5e0;font-size:9.5pt}.paper .omrb p{margin:0 0 1.5mm}
 .paper .fbox{border:.3mm solid #9fb3c6;border-radius:1.2mm;padding:2mm 2.5mm;min-height:16mm;font-size:11pt;margin:0 0 2mm}
 .paper .fnote{grid-template-columns:auto 1fr;margin-top:3mm;font-size:10.5pt}.paper .fnote>span:first-child{font-weight:700;color:#007fcb}
 .paper .sigs.ftri{margin-top:12mm}.paper .sigs.ftri span{font-size:8pt;line-height:1.3}
@@ -1634,17 +1639,17 @@ function paper(mark=true){
   return __s+(eb.anl==='praktikum'&&vtrTyp()?vtrPage(mark):'');
 }
 /* A4-Seiten im Schulbriefkopf setzen (Elternbriefe und Lern- und Förderempfehlungen) */
-function sheet({blocks,sl='',adr=[],ftt='',datum='',mark=true}){
+function sheet({blocks,sl='',adr=[],ftt='',datum='',mark=true,fit=true}){
   /* Rückmeldungen einheitlich wie beim Blauen Brief: blauer Kasten „… AN DIE SCHULE“, darüber die Abtrennlinie */
   if(sl)sl=sl.replace(/^<div class="slip( fslip)?"><div class="cut"><span>([^<]*)<\/span><\/div>([\s\S]*)<\/div>$/,(m0,f,t,inner)=>`<div class="slip nslip${f||''}"><div class="cut"><span>✂ HIER ABTRENNEN</span></div><div class="bslip"><div class="bsh">${t} AN DIE SCHULE<span>bitte ausgefüllt zurückgeben</span></div><div class="bsb">${inner}</div></div></div>`);
 
   /* Möglichst eine Seite: passt der Brief samt Rückmeldung nicht, werden Abstände und notfalls die Schrift (11 / 10,5 pt) schrittweise verkleinert */
   const top1=adr.length?ADRTOP:TOP1,sum=a=>a.reduce((x,y)=>x+y,0);
   let hs,sh,kc='';
-  for(const[c,g]of[['',GAP],['k1',5],['k1 k2',4],['k1 k3',3],['k1 k3 k4',2],['k1 k3 k4 k5',2]]){hs=measure(sl?[...blocks,sl]:blocks,c);sh=sl?hs.pop()+g:0;kc=c;if(sum(hs)+sh<=BOT-top1)break}
+  for(const[c,g]of(fit?[['',GAP],['k1',5],['k1 k2',4],['k1 k3',3],['k1 k3 k4',2],['k1 k3 k4 k5',2]]:[['',GAP]])){hs=measure(sl?[...blocks,sl]:blocks,c);sh=sl?hs.pop()+g:0;kc=c;if(sum(hs)+sh<=BOT-top1)break}
   /* Immer möglichst EINE Seite: reicht das nicht, wird der ganze Inhalt gleichmäßig verkleinert (bis 70 %) */
   let z=1;
-  if(sum(hs)+sh>BOT-top1)for(const t of [.95,.9,.85,.8,.75,.7]){const h2=measure(sl?[...blocks,sl]:blocks,kc,145/t),s2=sl?h2.pop()+2:0;if((sum(h2)+s2)*t<=BOT-top1){z=t;hs=h2.map(x=>x*t);sh=s2*t;break}}
+  if(fit&&sum(hs)+sh>BOT-top1)for(const t of [.95,.9,.85,.8,.75,.7]){const h2=measure(sl?[...blocks,sl]:blocks,kc,145/t),s2=sl?h2.pop()+2:0;if((sum(h2)+s2)*t<=BOT-top1){z=t;hs=h2.map(x=>x*t);sh=s2*t;break}}
   if(sum(hs)+sh>BOT-top1){kc='';hs=measure(sl?[...blocks,sl]:blocks);sh=sl?hs.pop()+GAP:0}
   const pages=[[]];let used=0,cap=BOT-top1;
   blocks.forEach((b,k)=>{if(used+hs[k]>cap&&pages[pages.length-1].length){pages.push([]);used=0;cap=BOT-TOPN}pages[pages.length-1].push(k);used+=hs[k]});
@@ -2143,7 +2148,141 @@ const KPFTOP=['Informationen zum Schuljahr','Wahl der/des Klassenpflegschaftsvor
 const FSPS=['Nein','LE','ES','SQ','HK','SE','GG','KM'];
 const UBKOP=['Frau Dincklage','Herr Jacob','Ausbildungslehrkraft','alle Lehrkräfte, deren Unterricht von diesem Unterrichtsbesuch betroffen ist','Frau Friedrich'];
 
+const lns2=v=>String(v||'').split(/\n+/).map(x=>x.trim()).filter(Boolean);
+const OMART=[['pv','Pflichtverletzung'],['tp','Verletzung der Teilnahmepflicht (§ 43 SchulG)'],['so','Verstoß gegen die Schulordnung']];
+const OMM={'1':['Schriftlicher Verweis','Nr. 1'],'2':['Überweisung in eine parallele Klasse oder Lerngruppe','Nr. 2'],'3u':['Vorübergehender Ausschluss vom Unterricht (ein Tag bis zwei Wochen)','Nr. 3'],'3s':['Vorübergehender Ausschluss von sonstigen Schulveranstaltungen (ein Tag bis zwei Wochen)','Nr. 3'],'4':['Androhung der Entlassung von der Schule','Nr. 4'],'5':['Entlassung von der Schule','Nr. 5']};
+const OMMAN={an:['1','2','3u','3s'].map(k=>[k,OMM[k][0]]),tk:['4','5'].map(k=>[k,OMM[k][0]])};
+const OMERG='Die Anhörung hat keine Gründe ergeben, die das Fehlverhalten entschuldigen oder eine andere Beurteilung des Sachverhalts rechtfertigen.';
+const OMSCH='der Wilhelm-Ferdinand-Schüßler-Tagesschule, Rather Kreuzweg 21, 40472 Düsseldorf',OMVG='beim Verwaltungsgericht Düsseldorf, Bastionstraße 39, 40213 Düsseldorf,';
+function omBes(k,d){if(k==='0')return'Es wird keine Ordnungsmaßnahme getroffen.';const r=` vom ${d.ausV?dNum(d.ausV):'__________'} bis einschließlich ${d.ausB?dNum(d.ausB):'__________'}`;
+  return({'3u':'Vorübergehender Ausschluss vom Unterricht'+r,'3s':'Vorübergehender Ausschluss von sonstigen Schulveranstaltungen'+r}[k]||OMM[k][0])+` (§ 53 Abs. 3 ${OMM[k][1]} SchulG)`}
+function omRB(d,tk,bs){const R=[`Gegen diesen Bescheid kann innerhalb eines Monats nach Bekanntgabe Widerspruch erhoben werden. Der Widerspruch ist schriftlich oder zur Niederschrift bei ${OMSCH}, zu erheben.`];
+  if(bs.some(k=>k==='2'||k[0]==='3'))R.push(`Der Widerspruch hat keine aufschiebende Wirkung (§ 53 Abs. 3 SchulG). Die Ordnungsmaßnahme gilt also auch dann, wenn Widerspruch erhoben wird. Es kann ${OMVG} beantragt werden, die aufschiebende Wirkung des Widerspruchs anzuordnen (§ 80 Abs. 5 VwGO).`);
+  if(tk&&d.svz&&bs.some(k=>k==='4'||k==='5'))R.push(`Wegen der Anordnung der sofortigen Vollziehung hat der Widerspruch keine aufschiebende Wirkung. Es kann ${OMVG} beantragt werden, die aufschiebende Wirkung des Widerspruchs wiederherzustellen (§ 80 Abs. 5 VwGO).`);
+  return R}
+function omSteps(d){const F=Object.fromEntries(FORMS.om.all.flatMap(s=>s.f).map(f=>[f[0],f])),S=(t,ks)=>({t,f:ks.map(k=>F[k])});
+  const s0=S('Schriftstück & Schüler/in',['doc','art','name','kg','klasse','vj']),adr=S('Anschrift',['anr','anrName','adrn','adrs','adro']),fv=S('Fehlverhalten',['arten','tptage','sv','bisher']);
+  if(d.doc==='pro')return[s0,S('Termin & Maßnahme',['tag','raum','beginn','ende','man','mtk']),FORMS.om.all[4],fv,FORMS.om.all[5],S('Begründung & Beschluss',['geeig','erford','angem','bes','ausV','ausB','ja','nein','enth'])];
+  if(d.doc==='bes')return[s0,adr,fv,S('Anhörung & Beschluss',['tag','bes','ausV','ausB','ahErg']),S('Begründung',['geeig','erford','angem']),S('Bescheid',['datB','slname','spfl','sa','svz','svzBeg','anl'])];
+  return[s0,adr,fv,S('Maßnahme & Termin',['man','mtk','tag','zeit','raum','stbis','datE','slname'])]}
 const FORMS={
+ om:{l:'Ordnungsmaßnahme (§ 53 SchulG)',d:'Anhörung oder Teilkonferenz: Einladung, Niederschrift, Teilnehmerliste und Bescheid',multi:true,
+  init:()=>({art:'an',name:'',kg:'k',klasse:'',vj:false,anr:'eltern',anrName:'',adrn:'',adrs:'',adro:'',
+   arten:[],tptage:'',sv:'',bisher:'',man:[],mtk:'4',tag:'',zeit:'',raum:'',datE:todayISO(),stbis:'',slname:FSL,
+   vors:FSL,pfr:'',kl1:'',kl2:'',g1:'',g2:'',g3:'',spv:'',srv:'',spw:false,beginn:'',ende:'',frist:true,besetzt:true,
+   sAnw:'ja',eAnw:'ja',eltern:'',vp:'',dol:'',weitere:'',ahS:'',ahE:'',ahK:'',ahW:'',ahErg:'',
+   geeig:'',erford:'',angem:'',bes:[],ausV:'',ausB:'',ja:'',nein:'',enth:'',
+   datB:todayISO(),svz:false,svzBeg:'',spfl:true,sa:'Schulamt für die Stadt Düsseldorf',anl:true,doc:'ein'}),
+  get steps(){return omSteps(fo.id==='om'?FDa():FORMS.om.init())},
+  all:[
+   {t:'Art & Schüler/in',f:[['doc','Was möchtest du erstellen?','chips',{ch:[['ein','Einladung (Schulleitung)'],['pro','Niederschrift mit Teilnehmerliste (Protokoll)'],['bes','Bescheid (Schulleitung)']]}],['art','Wer entscheidet?','chips',{ch:[['an','Schulleitung nach Anhörung (Maßnahmen Nr. 1–3)'],['tk','Teilkonferenz (Maßnahmen Nr. 4–5)']],hint:'Nr. 1–3: schriftlicher Verweis, Überweisung in eine Parallelklasse, Ausschluss bis zu zwei Wochen – entscheidet die Schulleitung nach Anhörung (§ 53 Abs. 6 SchulG). Nr. 4–5: Androhung der Entlassung, Entlassung – entscheidet die Teilkonferenz (§ 53 Abs. 7 SchulG).'}],
+     ['name','Vor- und Nachname der Schülerin / des Schülers','text',{req:1,ex:'z. B. M. Mustermann'}],['kg','Das Kind ist','chips',{ch:[['t','Tochter'],['s','Sohn'],['k','ohne Angabe']]}],['klasse','Klasse','text',{req:1,ex:'z. B. 9c'}],['vj','Die Schülerin / der Schüler ist volljährig (der Brief geht direkt an sie / ihn)','chk']]},
+   {t:'Anschrift',f:[['anr','Anrede im Brief','chips',{ch:[],chf:d=>d.vj?[['frau','Frau …'],['herr','Herr …']]:[['eltern','Sehr geehrte Eltern …'],['frau','Frau …'],['herr','Herr …'],['fam','Familie …']]}],['anrName','Nachname','text',{show:d=>d.anr!=='eltern',req:1,ex:'z. B. Mustermann'}],['adrn','Empfänger (Fensterumschlag)','text',{ex:'z. B. Familie Mustermann'}],['adrs','Straße und Hausnummer','text',{ex:'z. B. Musterweg 1'}],['adro','PLZ und Ort','text',{ex:'z. B. 40472 Düsseldorf'}]]},
+   {t:'Fehlverhalten',f:[['arten','Art des Fehlverhaltens','multi',{ch:OMART}],['tptage','Unentschuldigt gefehlt an folgenden Tagen','text',{show:d=>d.arten.includes('tp'),ex:'z. B. 3.11., 4.11. und 10.11.2026'}],
+     ['sv','Sachverhalt: Was ist passiert?','area',{req:1,rows:8,ex:'z. B. Am 12.11.2026 hat M. in der großen Pause auf dem Schulhof einen Mitschüler geschubst und beleidigt („…“). Zeugen: …',hint:'So genau wie möglich: Datum, Ort, beteiligte Personen, was genau passiert ist (bei Beleidigungen möglichst der Wortlaut), Folgen (z. B. Verletzungen, Sachschäden), Zeuginnen und Zeugen. Jeder Absatz wird ein eigener Absatz im Schreiben.'}],
+     ['bisher','Bisherige erzieherische Einwirkungen und Ordnungsmaßnahmen (eine pro Zeile)','area',{rows:4,ex:'z. B.\n05.10.2026 Gespräch mit der Klassenleitung\n20.10.2026 Elterngespräch\n03.11.2026 schriftlicher Verweis'}]]},
+   {t:'Maßnahme & Einladung',f:[['man','Vorgesehene Ordnungsmaßnahme','multi',{show:d=>d.art==='an',ch:OMMAN.an}],['mtk','Vorgesehene Ordnungsmaßnahme','chips',{show:d=>d.art==='tk',ch:OMMAN.tk}],
+     ['tag','Termin der Anhörung / Teilkonferenz','date',{req:1}],['zeit','Uhrzeit','time',{req:1}],['raum','Raum','text',{ex:'z. B. 116'}],['stbis','Schriftliche Stellungnahme möglich bis','date',{hint:'Leer lassen, wenn keine Frist genannt werden soll.'}],['datE','Datum der Einladung','date',{req:1,warn:d=>d.art==='tk'&&d.datE&&d.tag&&(dObj(d.tag)-dObj(d.datE))/864e5<7?'Hinweis: Die Einladung zur Teilkonferenz soll in der Regel mindestens eine Woche vorher verschickt werden.':''}],['slname','Name der Schulleitung','text',{req:1}]]},
+   {t:'Teilnehmende',f:[['vors','Mitglied der Schulleitung (Vorsitz)','text',{req:1}],['pfr','Protokollführung','text',{ex:'z. B. A. Beispiel'}],['kl1','Klassenleitung','text',{ex:'z. B. M. Mustermann'}],['kl2','2. Klassenleitung','text',{ex:'z. B. A. Beispiel'}],
+     ['g1','1. gewähltes Mitglied','text',{show:d=>d.art==='tk'}],['g2','2. gewähltes Mitglied','text',{show:d=>d.art==='tk'}],['g3','3. gewähltes Mitglied','text',{show:d=>d.art==='tk'}],
+     ['spw','Eltern oder Schüler/in haben der Teilnahme der Vertretungen von Schulpflegschaft und Schülerrat widersprochen','chk',{show:d=>d.art==='tk'}],['spv','Vertretung der Schulpflegschaft','text',{show:d=>d.art==='tk'&&!d.spw}],['srv','Vertretung des Schülerrats','text',{show:d=>d.art==='tk'&&!d.spw}],
+     ['sAnw','Schüler/in bei der Anhörung','chips',{ch:[['ja','anwesend'],['nein','nicht anwesend']]}],['eAnw','Eltern bei der Anhörung','chips',{show:d=>!d.vj,ch:[['ja','anwesend'],['nein','nicht anwesend'],['schr','haben sich schriftlich geäußert']]}],['eltern','Name(n) der Erziehungsberechtigten','text',{show:d=>!d.vj&&d.eAnw==='ja',ex:'z. B. Frau Mustermann, Herr Mustermann'}],
+     ['vp','Vertrauensperson der Schülerin / des Schülers','text',{ex:'z. B. Frau Beispiel (Lehrerin)'}],['dol','Dolmetscher/in','text',{ex:'z. B. Herr Beispiel (Arabisch)'}],['weitere','Weitere Teilnehmende (Name, Funktion – eine Person pro Zeile)','area',{rows:2,ex:'z. B. Frau Beispiel, Schulsozialarbeit'}],
+     ['beginn','Beginn','time',{}],['ende','Ende','time',{}],['frist','Die Einladungen sind fristgerecht ergangen','chk'],['besetzt','Die Teilkonferenz ist ordnungsgemäß besetzt und beschlussfähig','chk',{show:d=>d.art==='tk'}]]},
+   {t:'Anhörung',f:[['ahS','Stellungnahme der Schülerin / des Schülers','area',{rows:4,show:d=>d.sAnw==='ja',ex:'z. B. M. räumt den Vorfall ein und sagt, sie/er sei vorher provoziert worden.'}],['ahE','Stellungnahme der Eltern','area',{rows:4,show:d=>!d.vj&&d.eAnw!=='nein',ex:'z. B. Die Eltern berichten von ähnlichem Verhalten zu Hause.'}],
+     ['ahK','Stellungnahme der Klassenleitung','area',{rows:4,ex:'z. B. Die Klassenleitung stellt die bisherigen Gespräche und Absprachen dar.'}],['ahW','Weitere Äußerungen (z. B. Vertrauensperson, Schulsozialarbeit)','area',{rows:3,ex:'z. B. Die Schulsozialarbeiterin berichtet von zwei Gesprächen.'}],
+     ['ahErg','Ergebnis der Anhörung','area',{rows:2,ex:'z. B. Die Anhörung hat keine Gründe ergeben, die das Fehlverhalten entschuldigen.',hint:'Leer lassen für den Standardsatz: „Die Anhörung hat keine Gründe ergeben, die das Fehlverhalten entschuldigen oder eine andere Beurteilung des Sachverhalts rechtfertigen.“'}]]},
+   {t:'Begründung & Beschluss',f:[['geeig','Geeignet: Welchen Zweck verfolgt die Maßnahme, und warum kann sie ihn erreichen?','area',{rows:3,ex:'z. B. Der Verweis macht M. deutlich, dass die Schule das Verhalten nicht hinnimmt, und soll weiteres Fehlverhalten verhindern.'}],
+     ['erford','Erforderlich: Warum reicht ein milderes Mittel nicht aus?','area',{rows:3,ex:'z. B. Mehrere Gespräche und ein Elterngespräch haben keine Änderung bewirkt.'}],
+     ['angem','Angemessen: Warum steht die Maßnahme im richtigen Verhältnis zum Fehlverhalten?','area',{rows:3,ex:'z. B. Die Rechte der Mitschülerinnen und Mitschüler wurden wiederholt verletzt; die Maßnahme belastet M. nicht übermäßig.'}],
+     ['bes','Beschlossene Ordnungsmaßnahme','multi',{ch:[],chf:d=>[...OMMAN[d.art],['0','keine Ordnungsmaßnahme']]}],
+     ['ausV','Ausschluss vom','date',{show:d=>d.bes.some(x=>x[0]==='3')}],['ausB','bis einschließlich','date',{show:d=>d.bes.some(x=>x[0]==='3'),warn:d=>d.ausV&&d.ausB&&(dObj(d.ausB)-dObj(d.ausV))/864e5>13?'Achtung: Ein Ausschluss ist höchstens für zwei Wochen zulässig (§ 53 Abs. 3 Nr. 3 SchulG).':''}],
+     ['ja','Abstimmung: Ja-Stimmen','num',{show:d=>d.art==='tk'}],['nein','Nein-Stimmen','num',{show:d=>d.art==='tk'}],['enth','Enthaltungen','num',{show:d=>d.art==='tk'}]]},
+   {t:'Bescheid & Ausdruck',f:[['datB','Datum des Bescheids','date',{req:1}],
+     ['spfl','Die Schülerin / der Schüler ist noch schulpflichtig','chk',{show:d=>d.art==='tk'&&d.bes.includes('5')}],['sa','Schulaufsichtsbehörde','text',{show:d=>d.art==='tk'&&d.bes.includes('5')&&d.spfl}],
+     ['svz','Sofortige Vollziehung anordnen (nur in besonderen Fällen)','chk',{show:d=>d.art==='tk'&&(d.bes.includes('4')||d.bes.includes('5')),hint:'Nur wenn ein besonderes öffentliches Interesse daran besteht, dass die Entscheidung sofort gilt, z. B. zum Schutz von Mitschülerinnen und Mitschülern. Das muss eigens begründet werden.'}],
+     ['svzBeg','Begründung der sofortigen Vollziehung','area',{rows:3,show:d=>d.svz,req:1,ex:'z. B. Zum Schutz der Mitschülerinnen und Mitschüler vor weiteren Übergriffen kann der Ausgang eines Widerspruchsverfahrens nicht abgewartet werden.'}],
+     ['anl','Die Niederschrift dem Bescheid als Anlage beifügen','chk']]}],
+  outs(d,m){
+   const tk=d.art==='tk',K=FKIND[d.kg]||FKIND.k,nm=H(v(opt0(d.name),'Name'),m),kl=H(v(opt0(d.klasse),'Klasse'),m),D=[];
+   d={...d,bes:d.bes.filter(k=>k==='0'||OMMAN[d.art].some(x=>x[0]===k))};const vj=!!d.vj,kidN=K.n,kidD={t:'Ihrer Tochter',s:'Ihrem Sohn',k:'Ihrem Kind'}[d.kg]||'Ihrem Kind',kidA={t:'Ihre Tochter',s:'Ihren Sohn',k:'Ihr Kind'}[d.kg]||'Ihr Kind';
+   const an=vj&&d.anr==='eltern'?H(v('','Anrede wählen'),m)+',':d.anr==='eltern'?'Sehr geehrte Eltern,<br>sehr geehrte Erziehungsberechtigte,':`${d.anr==='herr'?'Sehr geehrter Herr':d.anr==='frau'?'Sehr geehrte Frau':'Sehr geehrte Familie'} ${H(v(opt0(d.anrName),'Nachname'),m)},`;
+   const adr=[d.adrn,d.adrs,d.adro].map(opt0).filter(Boolean),tag=H(v(dNum(d.tag),'Datum des Termins'),m);
+   const sch=`<p class="omsch"><b>Schüler/in:</b> ${nm} · <b>Klasse:</b> ${kl}</p>`;
+   const arten=OMART.filter(([k])=>d.arten.includes(k)).map(([k,l])=>k==='tp'&&opt0(d.tptage)?`${esc(l)}: ${esc(opt0(d.tptage))}`:esc(l));
+   const svP=lns2(d.sv),bis=lns(d.bisher);
+   const sec=(t,arr,empty)=>{const a=arr.length?arr:[empty];return a.map((x,i)=>i?`<p>${x}</p>`:`${fH(t)}<p>${x}</p>`)};
+   const svBlocks=()=>[...(arten.length?[`${fH('Art des Fehlverhaltens')}<ul>${arten.map(x=>`<li>${x}</li>`).join('')}</ul>`]:[]),...sec('Sachverhalt',svP.map(esc),H(v('','Sachverhalt'),m)),...(bis.length?[`${fH('Bisherige erzieherische Einwirkungen und Ordnungsmaßnahmen')}<ul>${bis.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`]:[])];
+   const vorg=tk?[d.mtk]:d.man,ML=k=>(OMM[k]||['',''])[0];
+   const vorgL=vorg.length?vorg.map(k=>`<li>${esc(ML(k))} (§ 53 Abs. 3 ${OMM[k][1]} SchulG)</li>`).join(''):`<li>${H(v('','Maßnahme antippen'),m)}</li>`;
+   const sl=`${esc(opt0(d.slname)||'')} · Schulleitung`;
+   const docs={ein:['ein'],pro:['pro','tln'],bes:['bes']}[d.doc]||['ein'];
+   /* 1. Einladung */
+   if(docs.includes('ein')){const B=[],t=tk?'Einladung zur Teilkonferenz nach § 53 Abs. 7 SchulG NRW':'Einladung zur Anhörung nach § 53 Abs. 6 SchulG NRW';
+    B.push(`<h1 class="bt">${t}</h1>${sch}`);B.push(`<p>${an}</p>`);
+    B.push(`<p>${vj?'Ihnen':kidD} wird folgendes Fehlverhalten vorgeworfen:</p>`);
+    B.push(...svBlocks());
+    B.push(tk?`<p>Ich habe deshalb die Teilkonferenz einberufen. Sie berät und entscheidet darüber, ob folgende Ordnungsmaßnahme nach § 53 Abs. 3 SchulG getroffen wird:</p><ul>${vorgL}</ul>`
+     :`<p>Ich prüfe deshalb, ob eine Ordnungsmaßnahme nach § 53 Abs. 3 SchulG getroffen wird. In Betracht ${vorg.length>1?'kommen':'kommt'}:</p><ul>${vorgL}</ul>`);
+    B.push(tk?`<p>Vor der Entscheidung erhalten ${vj?'Sie':kidN+' und Sie'} Gelegenheit, sich zu dem Vorwurf zu äußern (§ 53 Abs. 8 SchulG). Hiermit lade ich ${vj?'Sie':'Sie und '+kidA} zur Sitzung der Teilkonferenz am <b>${tag}</b> um <b>${H(v(uhr(d.zeit),'Uhrzeit'),m)}</b>${opt0(d.raum)?' in Raum '+esc(raum(d.raum)):''} ein. Die anschließende Beratung und Beschlussfassung finden ohne Sie statt.</p>`
+     :`<p>Vor der Entscheidung erhalten ${vj?'Sie':kidN+' und Sie'} Gelegenheit, sich zu dem Vorwurf zu äußern (§ 53 Abs. 6 SchulG). Hiermit lade ich ${vj?'Sie':'Sie und '+kidA} zu einem Gespräch am <b>${tag}</b> um <b>${H(v(uhr(d.zeit),'Uhrzeit'),m)}</b>${opt0(d.raum)?' in Raum '+esc(raum(d.raum)):''} ein. An dem Gespräch nimmt auch die Klassenleitung teil.</p>`);
+    if(d.stbis)B.push(`<p>Sie können sich auch schriftlich äußern. Bitte schicken Sie Ihre Stellungnahme bis zum <b>${esc(dNum(d.stbis))}</b> an die Schule.</p>`);
+    if(tk)B.push(`<div class="box fnote"><span>!</span><span><b>Ihre Rechte:</b><br>${vj?'Sie können':kidN+' kann'} eine Person des Vertrauens hinzuziehen: eine Schülerin oder einen Schüler, eine Lehrkraft oder eine Person aus dem pädagogischen oder sozialpädagogischen Personal der Schule (§ 53 Abs. 8 SchulG).<br>Der Teilkonferenz gehören ein Mitglied der Schulleitung, die Klassenleitung, drei gewählte Mitglieder sowie je eine Vertreterin oder ein Vertreter der Schulpflegschaft und des Schülerrats an. ${vj?'Sie':'Sie oder '+kidN} können der Teilnahme der Vertretungen von Schulpflegschaft und Schülerrat widersprechen (§ 53 Abs. 7 SchulG). Bitte teilen Sie uns das vor dem Termin mit.</span></div>`);
+    B.push(`<p>Wenn Sie den Termin nicht wahrnehmen können, melden Sie sich bitte umgehend im Sekretariat (Telefon 0211.89-92881). Nehmen Sie den Termin ohne Nachricht nicht wahr, kann ${tk?'die Teilkonferenz':'die Schulleitung'} auch ohne Ihre Stellungnahme entscheiden.</p>`);
+    B.push(`<p>Mit freundlichen Grüßen</p>${fSigs([['',sl]])}`);
+    const slip=fSlip('RÜCKMELDUNG',`<p><b>${nm}</b>, Klasse ${kl} · Termin am ${tag}</p><div class="xbl"><div>${xbx(false,vj?'Ich nehme an dem Termin teil.':'Wir nehmen an dem Termin teil.')}</div><div>${xbx(false,vj?'Ich kann nicht teilnehmen und bitte um einen anderen Termin.':'Wir können nicht teilnehmen und bitten um einen anderen Termin.')}</div><div>${xbx(false,vj?'Ich äußere mich schriftlich.':'Wir äußern uns schriftlich.')}</div>${tk?`<div>${xbx(false,vj?'Ich widerspreche der Teilnahme der Vertretungen von Schulpflegschaft und Schülerrat.':'Wir widersprechen der Teilnahme der Vertretungen von Schulpflegschaft und Schülerrat.')}</div><div>${xbx(false,(vj?'Ich bringe':'Unser Kind bringt')+' eine Vertrauensperson mit: ______________________')}</div>`:''}</div>${fSigs([['','Ort, Datum'],['',vj?'Unterschrift der Schülerin / des Schülers':'Unterschrift der/des Erziehungsberechtigten',1]],'ss')}`);
+    D.push({t,B,sl:slip,adr,datum:d.datE})}
+   /* 2. Niederschrift */
+   const who=[['vors','Mitglied der Schulleitung (Vorsitz)'],['pfr','Protokollführung'],['kl1','Klassenleitung'],['kl2','Klassenleitung']];
+   if(docs.includes('pro')){const B=[],t=tk?'Niederschrift über die Sitzung der Teilkonferenz':'Niederschrift über die Anhörung';
+    B.push(`<h1 class="bt">${t}</h1><p class="omsch">Ordnungsmaßnahme nach § 53 SchulG NRW · ${tk?'Zuständigkeit der Teilkonferenz (§ 53 Abs. 7 SchulG)':'Zuständigkeit der Schulleitung (§ 53 Abs. 6 SchulG)'}</p>`);
+    const klN=[d.kl1,d.kl2].map(opt0).filter(Boolean).join(', ');
+    B.push(fxT([fxRow('1.6fr 1fr',[['Schüler/in',nm],['Klasse',kl]]),fxRow('1fr 1fr 1fr 1fr',[['Datum',tag],['Beginn',esc(uhr(d.beginn))],['Ende',esc(uhr(d.ende))],['Raum',esc(raum(opt0(d.raum)))]]),fxRow('1fr 1fr 1fr',[['Vorsitz',esc(opt0(d.vors))],['Protokollführung',esc(opt0(d.pfr))],['Klassenleitung',esc(klN)]])]));
+    const fm=[[d.frist,'Die Einladungen sind fristgerecht ergangen.'],...(tk?[[d.besetzt,'Die Teilkonferenz ist ordnungsgemäß besetzt und beschlussfähig.'],[d.spw,'Der Teilnahme der Vertretungen von Schulpflegschaft und Schülerrat wurde widersprochen; sie nehmen nicht teil.']]:[]),[d.sAnw==='ja','Die Schülerin / der Schüler ist anwesend.'],...(vj?[]:[[d.eAnw==='ja','Die Eltern sind anwesend.'],[d.eAnw==='schr','Die Eltern haben sich schriftlich geäußert.']])].filter(x=>x[0]||x[1].startsWith('Die Einladungen'));
+    B.push(`<p>Die Teilnehmenden sind in der anliegenden Teilnehmerliste aufgeführt.</p><div class="xbl">${fm.map(([o,l])=>`<div>${xbx(!!o,l)}</div>`).join('')}</div>`);
+    B.push(`${fH('Vorgesehene Ordnungsmaßnahme')}<ul>${vorgL}</ul>`);
+    B.push(`<h2 class="omtop">1. Ermittelter Sachverhalt / festgestelltes Fehlverhalten</h2>`+(arten.length?`<p>${arten.join(' · ')}</p>`:''));
+    B.push(...svP.map(x=>`<p>${esc(x)}</p>`));if(!svP.length)B.push(`<p>${H(v('','Sachverhalt'),m)}</p>`);
+    if(bis.length)B.push(`<p><b>Bisherige erzieherische Einwirkungen und Ordnungsmaßnahmen:</b></p><ul>${bis.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`);
+    B.push(`<h2 class="omtop">2. Anhörung</h2>`);
+    const ah=[['Schülerin / Schüler',d.sAnw==='ja'?d.ahS:'',d.sAnw==='ja'?'':'nicht anwesend'],...(vj?[]:[['Eltern',d.eAnw!=='nein'?d.ahE:'',d.eAnw==='nein'?'nicht anwesend, keine Stellungnahme':d.eAnw==='schr'?'schriftliche Stellungnahme (siehe Anlage)':'']]),['Klassenleitung',d.ahK,''],['Weitere',d.ahW,'']];
+    for(const[l,x,e]of ah){const p=lns2(x);if(!p.length&&!e&&l==='Weitere')continue;p.length?p.forEach((y,i)=>B.push(`<p>${i?'':`<b>${l}${e?' ('+e+')':''}:</b> `}${esc(y)}</p>`)):B.push(`<p><b>${l}:</b> ${e||'<span class="omln"></span>'}</p>`)}
+    B.push(`<p><b>Ergebnis der Anhörung:</b> ${esc(opt0(d.ahErg)||OMERG)}</p>`);
+    if(tk)B.push(`<p><i>Die Schülerin / der Schüler, ${vj?'':'die Eltern, '}die Vertrauensperson und die Dolmetscherin / der Dolmetscher verlassen den Raum. Beratung und Beschlussfassung finden ohne sie statt.</i></p>`);
+    B.push(`<h2 class="omtop">3. Begründung (Verhältnismäßigkeit)</h2>`);
+    for(const[l,k]of[['Geeignet','geeig'],['Erforderlich','erford'],['Angemessen','angem']]){const p=lns2(d[k]);p.length?p.forEach((y,i)=>B.push(`<p>${i?'':`<b>${l}:</b> `}${esc(y)}</p>`)):B.push(`<p><b>${l}:</b> <span class="omln"></span></p>`)}
+    B.push(`<h2 class="omtop">4. Beschluss</h2>${d.bes.length?`<ul>${d.bes.map(k=>`<li><b>${esc(omBes(k,d))}</b></li>`).join('')}</ul>`:`<p>${H(v('','Beschluss antippen'),m)}</p>`}${tk?`<p>Abstimmungsergebnis: Ja ${esc(opt0(d.ja)||'___')} · Nein ${esc(opt0(d.nein)||'___')} · Enthaltung ${esc(opt0(d.enth)||'___')}</p>`:''}`);
+    B.push(fSigs([['',`${esc(opt0(d.vors))} · Vorsitz`],['',`${esc(opt0(d.pfr))} · Protokollführung`]]));
+    B.push(`${fH('Bearbeitungsvermerke')}<p>Bescheid an ${vj?'die Schülerin / den Schüler':'die Eltern'} abgesandt am: ____________________</p>${tk&&d.bes.includes('5')&&d.spfl?'<p>Antrag auf Bestätigung der Entlassung an die Schulaufsichtsbehörde abgesandt am: ____________________</p>':''}`);
+    D.push({t,B,datum:d.tag||d.datB})}
+   /* 3. Teilnehmerliste */
+   if(docs.includes('tln')){const t='Teilnehmerliste';
+    const R=[['Mitglied der Schulleitung (Vorsitz)',d.vors],['Protokollführung',d.pfr],['Klassenleitung',d.kl1],...(opt0(d.kl2)?[['Klassenleitung',d.kl2]]:[]),
+     ...(tk?[['1. gewähltes Mitglied',d.g1],['2. gewähltes Mitglied',d.g2],['3. gewähltes Mitglied',d.g3],['Vertretung der Schulpflegschaft',d.spw?'– (Widerspruch)':d.spv],['Vertretung des Schülerrats',d.spw?'– (Widerspruch)':d.srv]]:[])];
+    const E=lns(d.eltern.replace(/,\s*/g,'\n'));
+    const R2=[['Schülerin / Schüler',d.sAnw==='ja'?d.name:'– (nicht anwesend)'],...(vj?[]:d.eAnw==='ja'?(E.length?E:['','']).map(x=>['Erziehungsberechtigte/r',x]):[['Erziehungsberechtigte','– (nicht anwesend)']]),['Vertrauensperson',d.vp],['Dolmetscher/in',d.dol],...lns(d.weitere).map(x=>{const i=x.indexOf(',');return i>0?[x.slice(i+1).trim(),x.slice(0,i)]:['Weitere Person',x]})];
+    const row=([f,n])=>`<tr><td>${esc(f)}</td><td>${esc(opt0(n))}</td><td></td></tr>`;
+    const B=[`<h1 class="bt">${t}</h1><p class="omsch">Anlage zur Niederschrift ${tk?'über die Sitzung der Teilkonferenz':'über die Anhörung'} vom ${tag} · Schüler/in: ${nm}, Klasse ${kl}</p>`,
+     `<table class="omt"><thead><tr><th>Funktion</th><th>Name</th><th>Unterschrift</th></tr></thead><tbody>${R.map(row).join('')}<tr class="omsep"><td colspan="3">${tk?'Die folgenden Personen haben an der Anhörung, aber nicht an der Beratung und Beschlussfassung teilgenommen:':'Weitere Teilnehmende an der Anhörung:'}</td></tr>${R2.map(row).join('')}</tbody></table>`];
+    D.push({t,B,datum:d.tag||d.datB})}
+   /* 4. Bescheid */
+   if(docs.includes('bes')){const B=[],t='Bescheid über eine Ordnungsmaßnahme nach § 53 SchulG NRW',bs=d.bes.filter(x=>x!=='0');
+    B.push(`<h1 class="bt">${t}</h1>${sch}`);B.push(`<p>${an}</p>`);
+    B.push(`<p>${tk?`die Teilkonferenz hat in ihrer Sitzung am ${tag}`:`nach der Anhörung am ${tag} habe ich`} ${bs.length>1?'folgende Ordnungsmaßnahmen':'folgende Ordnungsmaßnahme'} nach § 53 Abs. 3 SchulG ${tk?'beschlossen':'getroffen'}:</p>`);
+    B.push(`<div class="box omdec">${bs.length?bs.map(k=>`<b>${esc(omBes(k,d))}</b>`).join('<br>'):H(v('','Beschluss antippen'),m)}</div>`);
+    if(bs.some(k=>k[0]==='3'))B.push(`<p>Der versäumte Unterrichtsstoff ist nachzuarbeiten.</p>`);
+    if(tk&&bs.includes('5')&&d.spfl)B.push(`<p>Da ${vj?'Sie':kidN} noch schulpflichtig ${vj?'sind':'ist'}, wird die Entlassung erst wirksam, wenn die Schulaufsichtsbehörde (${esc(opt0(d.sa))}) sie bestätigt hat. Die Schulaufsichtsbehörde kann ${vj?'Sie':kidA} einer anderen Schule zuweisen (§ 53 Abs. 4 SchulG).</p>`);
+    B.push(...svBlocks());
+    B.push(`${fH('Begründung')}<p>Erzieherische Einwirkungen und Ordnungsmaßnahmen dienen der geordneten Unterrichts- und Erziehungsarbeit der Schule sowie dem Schutz von Personen und Sachen. Ordnungsmaßnahmen sind zulässig, wenn erzieherische Einwirkungen nicht ausgereicht haben (§ 53 Abs. 1 SchulG).${tk?' Die Androhung der Entlassung und die Entlassung setzen voraus, dass die Schülerin oder der Schüler durch schweres oder wiederholtes Fehlverhalten die Erfüllung der Aufgaben der Schule oder die Rechte anderer ernsthaft gefährdet oder verletzt hat (§ 53 Abs. 4 SchulG). Diese Voraussetzung liegt hier vor.':''}</p>`);
+    B.push(`<p>${vj?'Sie':kidN+' und Sie'} hatten Gelegenheit, sich zu dem Vorwurf zu äußern. ${esc(opt0(d.ahErg)||OMERG)}</p>`);
+    for(const[l,k]of[['Die Maßnahme ist geeignet:','geeig'],['Die Maßnahme ist erforderlich:','erford'],['Die Maßnahme ist angemessen:','angem']]){const p=lns2(d[k]);p.length?p.forEach((y,i)=>B.push(`<p>${i?'':`<b>${l}</b> `}${esc(y)}</p>`)):B.push(`<p><b>${l}</b> ${H(v('','Begründung'),m)}</p>`)}
+    if(tk&&d.svz)B.push(`${fH('Anordnung der sofortigen Vollziehung')}<p>Die sofortige Vollziehung dieser Entscheidung wird nach § 80 Abs. 2 Satz 1 Nr. 4 VwGO angeordnet.</p>`,...lns2(d.svzBeg).map(x=>`<p>${esc(x)}</p>`),...(lns2(d.svzBeg).length?[]:[`<p>${H(v('','Begründung der sofortigen Vollziehung'),m)}</p>`]));
+    if(d.anl)B.push(`<p>Die Niederschrift ${tk?'über die Sitzung der Teilkonferenz':'über die Anhörung'} liegt diesem Schreiben bei.</p>`);
+    B.push(`<p>Mit freundlichen Grüßen</p>${fSigs([['',sl]])}`);
+    B.push(`<div class="omrb">${fH('Rechtsbehelfsbelehrung')}${omRB(d,tk,bs).map(x=>`<p>${x}</p>`).join('')}</div>`);
+    D.push({t,B,adr,datum:d.datB})}
+   if(!D.length)D.push({t:'Ordnungsmaßnahme',B:[`<p>${H(v('','Schriftstück auswählen'),m)}</p>`],datum:todayISO()});
+   return D}},
  kpf:{l:'Einladung zur Klassenpflegschaft',d:'Brief an die Eltern mit Tagesordnung und Rückmeldung',
   init:()=>({nr:'1',sj:sjahr(todayISO()),klasse:'',tag:'',zeit:'',raum:'',datum:todayISO(),top:[...KPFTOP],extra:'',spf:true,spfzeit:'18:15',spfort:'in der Mensa',lk:'',lk2:'',sl:true,slname:FSL,bis:''}),
   steps:[
@@ -2267,6 +2406,7 @@ const FSTEPS=()=>fo.id?[...FORMS[fo.id].steps.map(s=>s.t),'Fertig']:['Formular']
 const eL=f=>sLab(f).replace(/ Grundkurs$/,' G-Kurs').replace(/ Erweiterungskurs$/,' E-Kurs');
 const fShow=(f,d)=>!f[3]||!f[3].show||f[3].show(d);
 function fFld([k,l,t,o={}],d){
+  if(o.chf)o={...o,ch:o.chf(d)};
   const r=o.req?'':' <small>(optional)</small>',id='fo_'+k,val=d[k],w=(t==='area'||t==='chips'||t==='multi'||t==='chk'||t==='subj')?'w':'';
   const hint=o.hint?`<p class="muted" style="margin:4px 0 0;font-size:14px">${esc(o.hint)}</p>`:'',warn=o.warn&&o.warn(d)?`<p class="nwarn" style="margin:6px 0 0">${esc(o.warn(d))}</p>`:'';
   if(t==='chk')return`<label class="chk w" style="margin-top:0"><input type="checkbox" data-fk="${k}" id="${id}"${val?' checked':''}> <span>${esc(l)}</span></label>`;
@@ -2279,14 +2419,15 @@ function fFld([k,l,t,o={}],d){
 function fSubjRows(d){return d.S.map((s,i)=>`<div class="fsrow"><button type="button" class="ghost brm" data-fsr="${i}" aria-label="${esc(s.f)} entfernen" title="Fach entfernen">✕</button><b>${esc(eL(s.f))}</b>${s.f==='WPU'?`<input data-fsw="${i}" value="${esc(s.d||'')}" placeholder="welches Fach? z. B. Theater" autocomplete="off">`:''}<input class="fsn" data-fsn="${i}" value="${esc(s.n)}" placeholder="Note" aria-label="Note ${esc(s.f)}" autocomplete="off"><input class="fsb" data-fsb="${i}" value="${esc(s.b)}" placeholder="Bemerkung" aria-label="Bemerkung ${esc(s.f)}" autocomplete="off"><label class="chk" style="margin:0;min-height:0"><input type="checkbox" data-fsx="${i}"${s.bb?' checked':''}> <span>Blauer Brief</span></label></div>`).join('')||'<p class="muted" style="margin:0">Noch kein Fach – bitte oben antippen.</p>'}
 function fCheck(i){if(!fo.id)return'Bitte zuerst ein Formular auswählen.';const d=FDa(),st=FORMS[fo.id].steps[i];if(!st)return'';for(const f of st.f)if(f[3]&&f[3].req&&fShow(f,d)&&!String(d[f[0]]||'').trim())return`Bitte fülle „${f[1]}“ aus.`;return''}
 let foSam={};
-const FKEY={nv:'kind',esbt:'name'},FNAME={kpf:'Klassenpflegschaft',nv:'Nichtversetzung',esbt:'Beratungstag',ausflug:'Ausflug-Projekt',ub:'Unterrichtsbesuch',fm:'Antrag Foerdermittel'};
+const FKEY={nv:'kind',esbt:'name'},FNAME={kpf:'Klassenpflegschaft',nv:'Nichtversetzung',esbt:'Beratungstag',ausflug:'Ausflug-Projekt',ub:'Unterrichtsbesuch',fm:'Antrag Foerdermittel',get om(){return({pro:'Niederschrift',bes:'Bescheid'}[FDa().doc]||'Einladung')+' Ordnungsmassnahme'}};
 const foHas=()=>fo.id&&FKEY[fo.id]&&String(FDa()[FKEY[fo.id]]||'').trim();
 const foMappe=()=>[...(foSam[fo.id]||[]),...(foHas()?[FDa()]:[])];
 const foMappeHtml=m=>foMappe().map(d=>fPapersOf(fo.id,d,m)).join('');
 function foSamR(){const el=$('fosam');if(!el)return;const S=foSam[fo.id]||[],M=foMappe();
   el.innerHTML=S.length?`<div class="sam"><b>Sammelmappe: ${M.length} ${M.length===1?'Formular':'Formulare'}</b><span class="muted">${esc(M.map(d=>String(d[FKEY[fo.id]]).trim()).join(', '))}</span><div class="row2" style="margin:8px 0 0"><button type="button" id="fompdf" style="background:var(--blue);color:#fff">Ganze Mappe als PDF</button><button type="button" class="ghost" id="fomprint">Ganze Mappe drucken</button><button type="button" class="ghost" id="fomclear">Mappe leeren</button></div><span id="fommsg" class="toast" role="status"></span></div>`:''}
 function fPapers(m=true){return fo.id?fPapersOf(fo.id,FDa(),m):''}
-function fPapersOf(id,d,m){const o=FORMS[id].out(d,m);
+function fPapersOf(id,d,m){if(FORMS[id].outs)return FORMS[id].outs(d,m).map(o=>sheet({blocks:o.B.map(x=>`<div class="blk">${x.replace(/(§|Abs\.|Nr\.|Satz) (?=\d)/g,'$1&nbsp;')}</div>`),sl:o.sl||'',adr:o.adr||[],ftt:o.t,datum:o.datum||todayISO(),mark:m,fit:false})).join('');
+  const o=FORMS[id].out(d,m);
   if(id==='esbt'){/* Beratungstag immer auf EINER Seite: notfalls Zeilen und Schrift stufenweise verkleinern */
     const L=['','fz1','fz1 fz2','fz1 fz2 fz3','fz1 fz2 fz3 fz4','fz1 fz2 fz3 fz4 fz5','fz1 fz2 fz3 fz4 fz5 fz6'];let h='';
     for(const z of L){h=sheet({blocks:o.B.map(x=>`<div class="blk"><div class="fz ${z}">${x}</div></div>`),sl:o.sl,adr:o.adr||[],ftt:o.t,datum:o.datum||todayISO(),mark:m});if(!/Seite 1 von/.test(h))break}
@@ -2509,7 +2650,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20261215153754', later=false;
+  var APPV='20261215182020', later=false;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
