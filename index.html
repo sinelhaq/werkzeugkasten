@@ -1796,7 +1796,7 @@ async function eClick(e){
   if((b.id==='epdf'||b.id==='eprint')&&!gate(b,$('emsg'),ePapers(true)))return;
   if(b.id==='epdf'){
     ebPdf(b,{name:sname,html:shtml});return}
-  if(b.id==='eprint'&&window.claude){ebPdf(b,{name:sname,html:shtml,done:'PDF gespeichert. Öffne es und tippe dort auf „Drucken“ (hier im Artefakt ist direktes Drucken gesperrt).'});return}
+  if(b.id==='eprint'&&NOPRINT()){ebPdf(b,{name:sname,html:shtml,done:'PDF gespeichert. Öffne es und tippe dort auf „Drucken“ (hier im Artefakt ist direktes Drucken gesperrt).'});return}
   if(b.id==='eprint'){$('printroot').innerHTML=ePapers(false);try{window.print()}catch(err){$('emsg').textContent='Drucken ist hier nicht möglich – bitte „Als PDF speichern“ nutzen.'}return}
   if(b.id==='ecopy'){const m=$('emsg');try{await navigator.clipboard.writeText(ptext());m.textContent='Kopiert'}catch(err){const r=document.createRange();r.selectNodeContents($('epaper2')||$('epaper'));const s=getSelection();s.removeAllRanges();s.addRange(r);m.textContent='Text markiert – bitte mit Strg+C bzw. „Kopieren“ übernehmen'}setTimeout(()=>{m.textContent=''},3000);return}
   if(b.id==='enext'){eb.kind='';eb.adr={name:'',str:'',ort:''};if(eb.mode!=='p')eb.step=1;erender(true);if(eb.mode==='p')$('e_kind')&&$('e_kind').focus();return}
@@ -1836,6 +1836,8 @@ function gate(btn,m,html){
   m.innerHTML='Es fehlt noch: <b>'+miss.join(', ')+'</b> (in der Vorschau gelb). Bitte ergänzen – oder noch einmal tippen, um es trotzdem zu machen.';
   clearTimeout(btn._gt);btn._gt=setTimeout(()=>{btn.dataset.ok=''},15000);return false;
 }
+/* Direktes Drucken aus dem Browser: iPhone/iPad/Android-Browser fügen eigene Ränder, Kopf- und Fußzeilen hinzu, dann rutscht die Fußzeile auf ein zweites Blatt. Dort (und im Artefakt) wird deshalb immer über das PDF gedruckt. */
+const NOPRINT=()=>{const u=navigator.userAgent;return!!window.claude||(navigator.maxTouchPoints>0&&/iPhone|iPad|iPod|Android|Macintosh/.test(u))||(/Safari\//.test(u)&&!/Chrome|Chromium|Edg|OPR|Firefox/.test(u))};
 async function ebPdf(btn,o={}){
   const m=o.msg||$('emsg'),say=t=>{m.classList.remove('bad');m.textContent=t};
   if(btn.disabled)return;btn.disabled=true;say('PDF wird erstellt …');
@@ -1854,8 +1856,8 @@ async function ebPdf(btn,o={}){
     }
     const blob=await mk(),file=new File([blob],name,{type:'application/pdf'});
     if(touch&&navigator.canShare&&navigator.canShare({files:[file]})){
-      m.innerHTML='';const sb=document.createElement('button');sb.type='button';sb.textContent='PDF sichern …';sb.style.cssText='background:var(--blue);color:#fff;margin-left:6px';
-      const hint=document.createElement('span');hint.textContent=' Fertig – tippe auf „PDF sichern …“ und wähle „In Dateien sichern“.';
+      m.innerHTML='';const sb=document.createElement('button');sb.type='button';sb.textContent=o.done?'Drucken …':'PDF sichern …';sb.style.cssText='background:var(--blue);color:#fff;margin-left:6px';
+      const hint=document.createElement('span');hint.textContent=o.done?' Fertig – tippe auf „Drucken …“ und im Menü auf „Drucken“. So kommt jedes Blatt genau auf eine Seite.':' Fertig – tippe auf „PDF sichern …“ und wähle „In Dateien sichern“.';
       sb.onclick=async()=>{try{await navigator.share({files:[file],title:name})}catch(e){if(!(e&&e.name==='AbortError'))ebDownload(blob,name)}m.textContent=''};
       m.append(hint,sb);return;
     }
@@ -1994,11 +1996,11 @@ $('lprev').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
   const nm2=()=>('Lern- und Förderempfehlung '+(lf.name.trim()||'')+(lf.klasse.trim()?' '+lf.klasse.trim():'')).trim().replace(/[\\/:*?"<>|]+/g,'-')+'.pdf';
   if((b.id==='lpdf'||b.id==='lprint')&&lFach().length&&!gate(b,$('lmsg'),lPapers(true)))return;
   if(b.id==='lpdf'){if(!lFach().length){$('lmsg').textContent='Bitte zuerst die Fächer eintragen.';return}ebPdf(b,{msg:$('lmsg'),name:nm2(),html:()=>`<div class="papers">${lPapers(false,lf.x2?2:1)}</div>`});return}
-  if(b.id==='lprint'&&window.claude){if(!lFach().length){$('lmsg').textContent='Bitte zuerst die Fächer eintragen.';return}ebPdf(b,{msg:$('lmsg'),name:nm2(),html:()=>`<div class="papers">${lPapers(false,lf.x2?2:1)}</div>`,done:'PDF gespeichert. Öffne es und tippe dort auf „Drucken“ (hier im Artefakt ist direktes Drucken gesperrt).'});return}
+  if(b.id==='lprint'&&NOPRINT()){if(!lFach().length){$('lmsg').textContent='Bitte zuerst die Fächer eintragen.';return}ebPdf(b,{msg:$('lmsg'),name:nm2(),html:()=>`<div class="papers">${lPapers(false,lf.x2?2:1)}</div>`,done:'PDF gespeichert. Öffne es und tippe dort auf „Drucken“ (hier im Artefakt ist direktes Drucken gesperrt).'});return}
   if(b.id==='lprint'){if(!lFach().length){$('lmsg').textContent='Bitte zuerst die Fächer eintragen.';return}$('printroot').innerHTML=lPapers(false,lf.x2?2:1);try{window.print()}catch(err){$('lmsg').textContent='Drucken ist hier nicht möglich – bitte „Als PDF speichern“ nutzen.'}return}
   if(b.id==='lmpdf'||b.id==='lmprint'){const m=$('lmmsg'),nm=('Lern- und Förderempfehlungen'+(lf.klasse.trim()?' Klasse '+lf.klasse.trim():'')).replace(/[\\/:*?"<>|]+/g,'-')+'.pdf';
     if(!gate(b,m,lMappeHtml(true)))return;
-    if(b.id==='lmpdf'||window.claude){ebPdf(b,{msg:m,name:nm,html:()=>`<div class="papers">${lMappeHtml(false)}</div>`,done:b.id==='lmprint'?'PDF gespeichert. Öffne es und tippe dort auf „Drucken“ (hier im Artefakt ist direktes Drucken gesperrt).':''});return}
+    if(b.id==='lmpdf'||NOPRINT()){ebPdf(b,{msg:m,name:nm,html:()=>`<div class="papers">${lMappeHtml(false)}</div>`,done:b.id==='lmprint'?'PDF gespeichert. Öffne es und tippe dort auf „Drucken“ (hier im Artefakt ist direktes Drucken gesperrt).':''});return}
     $('printroot').innerHTML=lMappeHtml(false);try{window.print()}catch(err){m.textContent='Drucken ist hier nicht möglich.'}return}
   if(b.id==='lmclear'){arm(b,()=>{lSam=[];lSamR()});return}
   if(b.id==='lnext'){if(lHas())lSam.push(JSON.parse(JSON.stringify(lf)));const keep={klasse:lf.klasse,hj:lf.hj,sj:lf.sj,datum:lf.datum,faecher:lf.faecher,x2:lf.x2,F:{}};for(const n of lFach())keep.F[n]={lehrer:lF(n).lehrer,obs:[],lue:false,lueT:'',obsX:'',emp:[],heft:false,hs:[],empX:''};lf=Object.assign(lfNew(),keep);lrender();const x=$('l_name');x&&x.focus();window.scrollTo({top:0,behavior:'smooth'});return}
@@ -2124,7 +2126,7 @@ $('bstep').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 $('bprev').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const m=$('bmsg');
   const nm=('Blauer Brief '+(bb.name.trim()||'')+(bb.klasse.trim()?' '+bb.klasse.trim():'')).trim().replace(/[\\/:*?"<>|]+/g,'-')+'.pdf';
   if((b.id==='bpdf'||b.id==='bprint')&&!gate(b,m,bPapers(true)))return;
-  if(b.id==='bpdf'||(b.id==='bprint'&&window.claude)){ebPdf(b,{msg:m,name:nm,html:()=>`<div class="papers">${bPapers(false)}</div>`,done:b.id==='bprint'?'PDF gespeichert. Öffne es und tippe dort auf „Drucken“ (hier im Artefakt ist direktes Drucken gesperrt).':''});return}
+  if(b.id==='bpdf'||(b.id==='bprint'&&NOPRINT())){ebPdf(b,{msg:m,name:nm,html:()=>`<div class="papers">${bPapers(false)}</div>`,done:b.id==='bprint'?'PDF gespeichert. Öffne es und tippe dort auf „Drucken“ (hier im Artefakt ist direktes Drucken gesperrt).':''});return}
   if(b.id==='bprint'){$('printroot').innerHTML=bPapers(false);try{window.print()}catch(err){m.textContent='Drucken ist hier nicht möglich – bitte „Als PDF speichern“ nutzen.'}return}
   if(b.id==='bnext'){const keep={klasse:bb.klasse,hj:bb.hj,ziel:bb.ziel,datum:bb.datum,lk:bb.lk,lk2:bb.lk2,gesp:bb.gesp,gt:bb.gt,gz:bb.gz,graum:bb.graum,bis:bb.bis,sl:bb.sl};keep.mode=bb.mode;bb=Object.assign(bbNew(),keep);brender();const x=$('b_name');x&&x.focus();window.scrollTo({top:0,behavior:'smooth'});return}
 });
@@ -2482,12 +2484,12 @@ $('foprev').addEventListener('click',e=>{const b=e.target.closest('button');if(!
   if(b.id==='fomclear')return arm(b,()=>{foSam[fo.id]=[];foprev()});
   if(b.id==='fompdf'||b.id==='fomprint'){const mm=$('fommsg'),kl=String(FDa().klasse||'').trim(),nm2=('Sammelmappe '+FNAME[fo.id]+' '+kl).trim().replace(/[\\/:*?"<>|]+/g,'-')+'.pdf';
     if(!gate(b,mm,foMappeHtml(true)))return;
-    if(b.id==='fompdf'||window.claude){ebPdf(b,{msg:mm,name:nm2,html:()=>`<div class="papers">${foMappeHtml(false)}</div>`,done:b.id==='fomprint'?'PDF gespeichert. Öffne es und tippe dort auf „Drucken“ (hier im Artefakt ist direktes Drucken gesperrt).':''});return}
+    if(b.id==='fompdf'||NOPRINT()){ebPdf(b,{msg:mm,name:nm2,html:()=>`<div class="papers">${foMappeHtml(false)}</div>`,done:b.id==='fomprint'?'PDF gespeichert. Öffne es und tippe dort auf „Drucken“ (hier im Artefakt ist direktes Drucken gesperrt).':''});return}
     $('printroot').innerHTML=foMappeHtml(false);try{window.print()}catch(err){mm.textContent='Drucken ist hier nicht möglich – bitte „Ganze Mappe als PDF“ nutzen.'}return}
   const d=FDa(),who=d.kind||d.name||d.laa||d.ant||d.klasse||'';
   const nm=(FNAME[fo.id]+' '+String(who).trim()).trim().replace(/[\\/:*?"<>|]+/g,'-')+'.pdf';
   if((b.id==='fopdf'||b.id==='foprint')&&!gate(b,m,fPapers(true)))return;
-  if(b.id==='fopdf'||(b.id==='foprint'&&window.claude)){ebPdf(b,{msg:m,name:nm,html:()=>`<div class="papers">${fPapers(false)}</div>`,done:b.id==='foprint'?'PDF gespeichert. Öffne es und tippe dort auf „Drucken“ (hier im Artefakt ist direktes Drucken gesperrt).':''});return}
+  if(b.id==='fopdf'||(b.id==='foprint'&&NOPRINT())){ebPdf(b,{msg:m,name:nm,html:()=>`<div class="papers">${fPapers(false)}</div>`,done:b.id==='foprint'?'PDF gespeichert. Öffne es und tippe dort auf „Drucken“ (hier im Artefakt ist direktes Drucken gesperrt).':''});return}
   if(b.id==='foprint'){$('printroot').innerHTML=fPapers(false);try{window.print()}catch(err){m.textContent='Drucken ist hier nicht möglich – bitte „Als PDF speichern“ nutzen.'}return}
 });
 forender();
@@ -2608,7 +2610,7 @@ $('nsbox').addEventListener('input',e=>{const k=e.target.dataset.ns;if(!k)return
 $('nsbox').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const m=$('nsmsg');
   if(!(+st.max>0)){m.classList.add('bad');m.textContent='Bitte zuerst oben die Höchstpunktzahl eintippen.';return}
   const name=('Notenschlüssel '+st.fach+' '+fmt(+st.max)+' P'+(NS.kl.trim()?' '+NS.kl.trim():'')).replace(/[\\/:*?"<>|]+/g,'-')+'.pdf';
-  if(b.id==='nspdf'||(b.id==='nsprint'&&window.claude)){ebPdf(b,{msg:m,name,html:()=>`<div class="papers">${nsSheet()}</div>`,done:b.id==='nsprint'?'PDF gespeichert. Öffne es und tippe dort auf „Drucken“ (hier im Artefakt ist direktes Drucken gesperrt).':''});return}
+  if(b.id==='nspdf'||(b.id==='nsprint'&&NOPRINT())){ebPdf(b,{msg:m,name,html:()=>`<div class="papers">${nsSheet()}</div>`,done:b.id==='nsprint'?'PDF gespeichert. Öffne es und tippe dort auf „Drucken“ (hier im Artefakt ist direktes Drucken gesperrt).':''});return}
   if(b.id==='nsprint'){$('printroot').innerHTML=nsSheet();try{window.print()}catch(err){m.textContent='Drucken ist hier nicht möglich – bitte „Als PDF speichern“ nutzen.'}}
 });
 for(const k of['max','step','sys','fach'])$(k).addEventListener('input',()=>nsRender());
@@ -2650,7 +2652,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20261215182020', later=false;
+  var APPV='20261216061229', later=false;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
