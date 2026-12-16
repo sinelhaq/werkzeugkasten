@@ -355,6 +355,22 @@ body.zpadon{padding-bottom:190px}
 #thm{position:absolute;top:14px;right:14px;z-index:30;display:flex;align-items:center;gap:6px;min-height:36px;padding:6px 12px;border-radius:999px;border:1px solid #ffffff66;background:#ffffff26;color:#fff;font:600 14px 'Fira Sans',system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(4px)}#thm span{font-size:16px;line-height:1}#thm:hover{background:#ffffff40}
 @media(max-width:640px){#thm{top:30px;right:122px;padding:6px 9px;min-height:34px}#thm b{display:none}body:has(#v-menu:not([hidden])) #thm{top:14px;right:12px}}
 @media print{#thm{display:none}}
+/* Handy: Kopfbereich der Werkzeuge kompakt (Logo klein oben rechts, Text volle Breite, Ansicht + Alles löschen in einer Zeile) */
+@media(max-width:640px){
+ header:not(.hero){padding-block:14px 60px}
+ header:not(.hero) .top{position:relative;display:block}
+ header:not(.hero) .top>.logo{position:absolute;top:0;right:0;width:58px;padding:4px;border-radius:10px}
+ body:not(:has(#v-menu:not([hidden]))) #thm{top:32px;right:max(5vw,16px);margin-right:66px}
+ header:not(.hero) .back{min-height:36px;font-size:15px;padding:0 12px;margin:0 0 8px}
+ header:not(.hero) h1{font-size:28px;margin:0 0 4px;padding-right:66px}
+ header:not(.hero) p{font-size:14px;line-height:1.4}
+ header:not(.hero) .howto{margin:8px 0 0;padding:2px 12px 6px}
+ header:not(.hero) .howto summary{min-height:34px;font-size:15px}
+ header:not(.hero) .mode{margin-top:8px;padding:3px}
+ header:not(.hero) .mode button{min-height:34px;padding:4px 12px;font-size:14px}
+ header:not(.hero) button.wipe.hd{margin:8px 0 0 6px;min-height:40px;padding:0 14px;font-size:15px}
+}
+
 /* Pinnwand (Post-it oben links auf der Startseite): Nachricht im HTML bei <aside class="pit"> ändern */
 #v-menu .hero{position:relative}#v-menu .tiles{position:relative;z-index:3}
 .pit{position:absolute;left:max(24px,calc(50% - 600px));top:44px;width:270px;padding:30px 22px 20px;text-align:left;z-index:2;font-family:var(--cond);background:#fff27a;color:#3d3500;transform:rotate(-2.5deg);box-shadow:0 14px 22px -12px #00000070;border-radius:2px;clip-path:polygon(0 0,100% 0,100% calc(100% - 34px),calc(100% - 34px) 100%,0 100%)}
@@ -363,6 +379,7 @@ body.zpadon{padding-bottom:190px}
 .pit small{display:block;font:700 12.5px var(--cond);letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin-bottom:6px}
 .pit b{display:block;font:italic 700 27px/1.15 var(--cond)}
 .pit time{display:block;font:400 13.5px 'Fira Sans';opacity:.7;margin-top:10px}
+.pit.s2 b{font-size:21px;line-height:1.2}.pit.s3 b{font-size:17px;line-height:1.25}.pit.s4 b{font-size:15px;line-height:1.3;font-style:normal;font-weight:600}.pit small{font-size:14px;opacity:.85}
 @media(max-width:900px){.pit{position:relative;left:auto;top:auto;margin:22px 0 0 6px;width:min(300px,86%)}}
 @media print{.pit{display:none}}
 
@@ -2663,7 +2680,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20261216125237', later=false;
+  var APPV='20261216134421', later=false;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
