@@ -1881,8 +1881,17 @@ async function ebPdf(btn,o={}){
     const touch=navigator.maxTouchPoints>0&&/iPhone|iPad|iPod|Android|Macintosh/.test(navigator.userAgent);
     if(o.done&&!touch){/* Drucken am Computer: PDF im neuen Tab öffnen (frischer Klick nötig), dort ⌘P / Strg+P in tatsächlicher Größe */
       const blob=await mk(),u=URL.createObjectURL(blob);m.innerHTML='';
+      const ua=navigator.userAgent,safari=/Safari\//.test(ua)&&!/Chrome|Chromium|Edg|OPR|Firefox/.test(ua);
+      {/* Chrome/Edge/Safari: das PDF unsichtbar laden und sofort dessen Druckfenster öffnen – ein Klick, Druck in tatsächlicher Größe */
+        try{const f=document.createElement('iframe');f.style.cssText='position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0';f.src=u;
+          await new Promise((ok,no)=>{f.onload=ok;setTimeout(no,8000);document.body.appendChild(f)});
+          await new Promise(r=>setTimeout(r,400));f.contentWindow.focus();f.contentWindow.print();
+          if(!safari){say('Druckfenster geöffnet. Bitte bei Skalierung „Standard“ bzw. „Tatsächliche Größe“ lassen.');setTimeout(()=>{say('');f.remove();URL.revokeObjectURL(u)},120000);return}
+          setTimeout(()=>f.remove(),120000);m.innerHTML=''}
+        catch(e){m.innerHTML=''}
+      }
       const ob=document.createElement('button');ob.type='button';ob.textContent='PDF öffnen und drucken';ob.style.cssText='background:var(--blue);color:#fff;margin-left:6px';
-      const hint=document.createElement('span');hint.innerHTML=' Fertig. Im PDF dann <b>'+(/Mac/.test(navigator.platform)?'⌘ P':'Strg + P')+'</b> drücken und bei Skalierung <b>„Tatsächliche Größe“ bzw. 100 %</b> wählen.';
+      const hint=document.createElement('span');hint.innerHTML=(safari?' Kein Druckfenster erschienen? Dann auf den Knopf tippen, im PDF <b>':' Fertig. Im PDF dann <b>')+(/Mac/.test(navigator.platform)?'⌘ P':'Strg + P')+'</b> drücken und bei Skalierung <b>„Tatsächliche Größe“ bzw. 100 %</b> wählen.';
       ob.onclick=()=>{const w=window.open(u,'_blank');if(!w)ebDownload(blob,name)};
       m.append(ob,hint);setTimeout(()=>URL.revokeObjectURL(u),600000);return}
     if(window.showSaveFilePicker&&!touch){
@@ -2688,7 +2697,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20261217071550', later=false;
+  var APPV='20261217071926', later=false;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
