@@ -317,7 +317,7 @@ body.zpadon{padding-bottom:190px}
 .lnk{background:none;border:0;padding:0;min-height:0;color:var(--blue);text-decoration:underline;font:inherit;cursor:pointer}.flab{display:block;font-weight:600;margin:0 0 6px}
 .fsrow{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:0 0 10px;padding:0 0 10px;border-bottom:1px solid var(--line)}.fsrow>b{flex:1 1 130px;overflow-wrap:anywhere}.fsrow .fsn{flex:0 0 76px;width:76px}.fsrow .fsb{flex:3 1 200px;min-width:0}.fsrow .chk{flex:0 0 auto;white-space:nowrap;margin:0}.fsrow .chk input{width:22px;height:22px;flex:none}.fsrow .brm{flex:0 0 auto;min-height:40px;padding:4px 12px}.fsrow .fsw{flex:1 1 100%;order:1;margin-top:2px;max-width:none}.fsrow .fsw span{font-size:14px;font-weight:600;display:block;margin-bottom:4px}.fsrow .fsw input{width:100%;max-width:420px}
 .paper .slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2mm 2mm;margin:2mm 0 1mm}.paper .slots.s1{grid-template-columns:1fr;max-width:95mm;margin-left:10mm}.paper .slots .cb{margin:0;font-size:.92em;white-space:nowrap}.paper .slots .cb.np i{visibility:hidden}.paper .slots .cb.np span{font-style:italic;color:#555}
-.paper .mbx{white-space:normal;line-height:1.45}.paper .satg{display:grid;grid-template-columns:repeat(5,1fr);gap:.3mm 2mm;margin:1mm 0 2.5mm;font-size:10pt;font-variant-numeric:tabular-nums}.paper .satg.sg6{font-size:9pt;gap:0 2mm}.paper .satg.sg7{grid-template-columns:repeat(7,1fr)}.paper .satg span::before{content:'• ';color:#6b8299}.paper .salns i{display:block;height:7mm;border-bottom:.3mm solid #9fb3c6}.paper .sapt td{height:6.5mm;font-size:9.5pt}.paper .sack>div{margin:0 0 1mm;font-size:10pt}.paper .suw>div{margin:0 0 1.6mm}.paper .suw .sux{display:block;font-size:.85em;color:#333;margin:.6mm 0 0 6.5mm}
+.paper .mbx{white-space:normal;line-height:1.45}.paper .satg{display:grid;grid-template-columns:repeat(5,1fr);gap:.3mm 2mm;margin:1mm 0 2.5mm;font-size:10pt;font-variant-numeric:tabular-nums}.paper .satg.sg6{font-size:9pt;gap:0 2mm}.paper .satg.sg7{grid-template-columns:repeat(7,1fr)}.paper .satg span::before{content:'• ';color:#6b8299}.paper .salns i{display:block;height:7mm;border-bottom:.3mm solid #9fb3c6}.paper .sapt td{height:6.5mm;font-size:9.5pt}.paper .sack>div{margin:0 0 1mm;font-size:10pt}.paper .sablk{display:grid;grid-template-columns:repeat(7,1fr);gap:1.2mm;margin:0 0 3mm}.paper .sablk i{display:block;height:6.5mm;border:.3mm solid #9fb3c6;border-radius:1mm}.paper .sabt td{height:7mm}.paper .sag{color:#6b8299;font-style:italic}.paper .suw>div{margin:0 0 1.6mm}.paper .suw .sux{display:block;font-size:.85em;color:#333;margin:.6mm 0 0 6.5mm}
 .paper .zkt{width:100%;border-collapse:collapse;margin:3mm 0 2mm;font-size:10.5pt}.paper .zkt th{text-align:left;font:600 9pt 'Fira Sans',sans-serif;color:#0b2a4a;border-bottom:.4mm solid #0b2a4a;padding:1.2mm 2mm}.paper .zkt td{border-bottom:.25mm solid #9fb3c8;padding:1.6mm 2mm;height:5.2mm}
 .zwrow input{flex:1 1 120px;min-width:0}.zwrow select{flex:1 1 170px;min-height:40px}
 .paper .fsub{font:600 10pt 'Fira Sans',sans-serif;color:#007fcb;letter-spacing:.06em;text-transform:uppercase;margin:-1mm 0 3mm}
@@ -2516,7 +2516,8 @@ function saAn(d,m,du){if(du==='du')return`${d.kg==='t'?'Liebe':d.kg==='s'?'Liebe
   return d.anr==='eltern'?'Sehr geehrte Eltern,<br>sehr geehrte Erziehungsberechtigte,':`${d.anr==='herr'?'Sehr geehrter Herr':d.anr==='frau'?'Sehr geehrte Frau':'Sehr geehrte Familie'} ${H(v(opt0(d.anrName),'Nachname'),m)},`}
 function saAdr(d,kid){const z=d.doc==='ges'?'':SAZU[d.zust];return[...(z?[z]:[]),...(kid?[opt0(d.kind),opt0(d.adrs),opt0(d.adro)]:[opt0(d.adrn),opt0(d.adrs),opt0(d.adro)])].filter(Boolean)}
 function saSteps(d){const A=Object.fromEntries(FORMS.sab.all.map(f=>[f[0],f])),F=(k,o)=>o?[A[k][0],A[k][1],A[k][2],{...(A[k][3]||{}),...o}]:A[k],S=(t,ks)=>({t,f:ks.map(k=>Array.isArray(k)?F(...k):F(k))});
-  const doc=d.doc,s0=S('Schriftstück & Schüler/in',['doc','kind','kg','klasse',['geb',doc==='anh'?{req:1}:null]]),adr=S('Anschrift',['anr','anrName','adrn','adrs','adro',...(doc==='auf'||doc==='anh'||doc==='zuf'?['zust']:[])]);
+  const doc=d.doc;if(doc==='pro'&&d.pblank==='1')return[S('Schriftstück',['doc','pblank'])];
+  const s0=S('Schriftstück & Schüler/in',['doc',...(doc==='pro'?['pblank']:[]),'kind','kg','klasse',['geb',doc==='anh'?{req:1}:null]]),adr=S('Anschrift',['anr','anrName','adrn','adrs','adro',...(doc==='auf'||doc==='anh'||doc==='zuf'?['zust']:[])]);
   const tg=S('Fehltage',[['tage',doc==='auf'||doc==='anh'||doc==='zuf'?{req:1}:null],...(doc==='anh'?['ferien']:[])]);
   if(doc==='ges')return[s0,adr,tg,S('Gespräch',['gtag','gzeit','graum','gmit','gkind','absn','absn2','rolle','slsig','ruck','datum'])];
   if(doc==='auf')return[s0,adr,tg,S('Aufforderung',['attest','hilfe','absn','absn2','slname','ruck','datum'])];
@@ -2852,12 +2853,13 @@ const FORMS={
    return{t,B,sl:'',datum:d.datum,side:false}}},
 
  sab:{l:'Schulabsentismus',d:'Gespräch, schriftliche Aufforderung, Anhörung im Bußgeldverfahren, Zuführung, Protokoll',
-  init:()=>({doc:'ges',kind:'',kg:'k',klasse:'',geb:'',anr:'eltern',anrName:'',adrn:'',adrs:'',adro:'',zust:'ein',tage:'',ferien:false,
+  init:()=>({doc:'ges',pblank:'1',kind:'',kg:'k',klasse:'',geb:'',anr:'eltern',anrName:'',adrn:'',adrs:'',adro:'',zust:'ein',tage:'',ferien:false,
    gtag:'',gzeit:'',graum:'',gmit:[],gkind:true,absn:'',absn2:'',rolle:'Klassenleitung',slsig:false,ruck:false,bisher:'',attest:false,hilfe:true,
    wer:'eltern',du:'du',info:true,frist:'',gesp:true,slname:FSL,aufDat:'',zab:'',jug:'',datum:todayISO()}),
   get steps(){return saSteps(fo.id==='sab'?FDa():FORMS.sab.init())},
   all:[
    ['doc','Welches Schriftstück?','chips',{ch:SADOC,hint:'Reihenfolge nach BASS 12-51 Nr. 5: zuerst das Gespräch (erzieherische Einwirkung, § 53 Abs. 2 SchulG). Bleibt es ohne Erfolg, wird eine Ordnungsmaßnahme geprüft (§ 53 Abs. 3). Dann folgt die schriftliche Aufforderung mit Hinweis auf das Bußgeld. Die Anhörung kann direkt nach der ersten schriftlichen Aufforderung kommen. Zuständig für das Bußgeld ist bei uns das Schulamt für die Landeshauptstadt Düsseldorf. Alle Schritte im Protokoll festhalten.'}],
+   ['pblank','Protokoll','chips',{ch:[['1','Blanko zum Ausfüllen von Hand'],['0','Mit meinen Angaben ausgefüllt']],hint:'Blanko: einmal ausdrucken, in die Schülerakte legen und nach jedem Schritt von Hand ergänzen. Der Werkzeugkasten speichert nichts.'}],
    ['kind','Vor- und Nachname der Schülerin / des Schülers','text',{req:1,ex:'z. B. M. Mustermann'}],['kg','Das Kind ist','chips',{ch:[['t','Tochter'],['s','Sohn'],['k','ohne Angabe']]}],['klasse','Klasse','text',{req:1,ex:'z. B. 8c'}],
    ['geb','Geburtsdatum','date',{hint:'Für die Anhörung Pflicht: Ab 14 Jahren wird die Schülerin / der Schüler selbst angehört.'}],
    ['anr','Anrede der Eltern','chips',{ch:[['eltern','Sehr geehrte Eltern …'],['frau','Frau …'],['herr','Herr …'],['fam','Familie …']]}],['anrName','Nachname','text',{show:d=>d.anr!=='eltern',req:1,ex:'z. B. Mustermann'}],
@@ -2944,6 +2946,14 @@ const FORMS={
     B.push(`<p>Mit freundlichen Grüßen</p>${fSigs([['',`${sl(d.slname)} · Schulleitung`]])}`);
     return[P(t,B,{sl:kenn('Letzte Aufforderung zum Schulbesuch'),adr:saAdr(d)})]}
    /* Protokoll (intern) */
+   if(d.pblank==='1'){const t='Protokoll der Maßnahmen bei Schulabsentismus',B=[],E=l=>[l,'&nbsp;'];
+    B.push(sub('Dokumentation nach BASS 12-51 Nr. 5 · intern, nicht an die Eltern · nach jedem Schritt ergänzen')+`<h1 class="bt" style="font-size:16pt">${t}</h1>`);
+    B.push(fxT([fxRow('1.5fr .9fr .6fr 1.3fr',[E('Schülerin / Schüler'),E('Geburtsdatum'),E('Klasse'),E('Klassenleitung(en)')])]));
+    B.push(`<p style="margin:0 0 1mm;font-size:10pt"><b>Unentschuldigte Fehltage</b> (nur ganze Tage, jeden Tag einzeln · älter als 6 Monate = verjährt)</p><div class="sablk">${'<i></i>'.repeat(28)}</div>`);
+    const R=[['','Telefonat / Aktennotiz'],['1','Gespräch (§ 53 Abs. 2 SchulG)'],['','Ordnungsmaßnahme geprüft (§ 53 Abs. 3)'],['2','Schriftliche Aufforderung zum Schulbesuch'],['3','Anhörung verschickt – Frist bis:'],['','Anhörungsbogen zurück / Stellungnahme'],['','Jugendamt informiert'],['4','Letzte Aufforderung (Zuführung) verschickt'],['','Ordnungsbehörde um Zuführung ersucht'],['','Bußgeldantrag an das Schulamt'],['',''],['',''],['',''],['',''],['','']];
+    B.push(`<table class="zkt sapt sabt"><tr><th style="width:5%">Nr.</th><th>Maßnahme</th><th style="width:12%">Datum</th><th style="width:12%">durch</th><th style="width:27%">Ergebnis / Reaktion</th></tr>${R.map(([n,x])=>`<tr><td>${esc(n)}</td><td>${esc(x)}</td><td></td><td></td><td></td></tr>`).join('')}</table>`);
+    B.push(fH('Für den Bußgeldantrag an das Schulamt')+`<div class="xbl suw sack">${['Fehlzeitenübersicht (nur ganze Tage, einzeln, nicht älter als 6 Monate)','Kopien aller Schreiben an die Eltern / die Schülerin / den Schüler','Anhörungsschreiben und – falls zurückgekommen – ausgefüllter Anhörungsbogen','Stellungnahme der Schule zu den Einlassungen (z. B. warum Atteste nicht anerkannt werden)','Bei Antrag gegen die Schülerin / den Schüler: Eltern über den Antrag informiert am __________'].map(x=>`<div>${xbx(false,x)}</div>`).join('')}</div>`);
+    return[P(t,B,{side:false})]}
    const t='Protokoll der Maßnahmen bei Schulabsentismus',B=[],{lim}=saTage(d),first=T[0];
    B.push(sub('Dokumentation nach BASS 12-51 Nr. 5 · intern, nicht an die Eltern')+`<h1 class="bt" style="font-size:16pt">${t}</h1>`);
    B.push(fxT([fxRow('1.5fr .9fr .6fr 1.2fr',[['Schülerin / Schüler',nm],['Geburtsdatum',d.geb?esc(dNum(d.geb)):''],['Klasse',kl],['Klassenleitung',esc([d.absn,d.absn2].map(opt0).filter(Boolean).join(', '))]]),
@@ -2999,7 +3009,7 @@ let foSam={};
 const FOFF=['om','kpf','nv','ebt','mb','sab'];/* om: vorerst ausgeblendet (Neubau); kpf, nv: jetzt unter Elternbriefe (FEB) */
 const FEB=['kpf','nv','ebt','mb','sab'];let foEB=false;
 function foSetEB(on){foEB=on;if(!on&&FOFF.includes(fo.id)){fo.id='';fo.step=0}const V=$('v-formulare'),a=V.querySelector('.back'),h=V.querySelector('h1');a.href=on?'#elternbrief':'#menu';a.innerHTML=on?'<span aria-hidden="true" style="font-size:20px;line-height:1;margin-top:-2px">‹</span>Elternbriefe':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Menü';a.setAttribute('aria-label',on?'Zurück zu den Elternbriefen':'Zurück zum Menü');h.textContent=on?'Elternbriefe':'Formulare';const sp=h.nextElementSibling;if(sp&&sp.tagName==='P')sp.textContent=on?'Brief mit Rückmeldung im Briefkopf der Schule – als PDF oder zum Drucken.':'Die Formulare der Schule am Gerät ausfüllen – im Briefkopf des Werkzeugkastens, als PDF oder zum Drucken.';forender()}
-const FKEY={nv:'kind',esbt:'name',mb:'kind',sab:'kind'},FNAME={get sab(){return({ges:'Einladung Gespraech Fehlzeiten',auf:'Aufforderung Schulbesuch',anh:'Anhoerung Bussgeld',zuf:'Letzte Aufforderung Zufuehrung',pro:'Protokoll Schulabsentismus'})[FDa().doc]||'Schulabsentismus'},ebt:'Einladung Beratungstag',mb:'Missbilligung',su:'Antrag Sonderurlaub',zkw:'Anlage Kurswechsel',kpf:'Klassenpflegschaft',nv:'Nichtversetzung',esbt:'Beratungstag',ausflug:'Ausflug-Projekt',ub:'Unterrichtsbesuch',fm:'Antrag Foerdermittel',get om(){return({pro:'Niederschrift',bes:'Bescheid'}[FDa().doc]||'Einladung')+' Ordnungsmassnahme'}};
+const FKEY={nv:'kind',esbt:'name',mb:'kind',sab:'kind'},FNAME={get sab(){return({ges:'Einladung Gespraech Fehlzeiten',auf:'Aufforderung Schulbesuch',anh:'Anhoerung Bussgeld',zuf:'Letzte Aufforderung Zufuehrung',pro:FDa().pblank==='1'?'Protokoll Schulabsentismus blanko':'Protokoll Schulabsentismus'})[FDa().doc]||'Schulabsentismus'},ebt:'Einladung Beratungstag',mb:'Missbilligung',su:'Antrag Sonderurlaub',zkw:'Anlage Kurswechsel',kpf:'Klassenpflegschaft',nv:'Nichtversetzung',esbt:'Beratungstag',ausflug:'Ausflug-Projekt',ub:'Unterrichtsbesuch',fm:'Antrag Foerdermittel',get om(){return({pro:'Niederschrift',bes:'Bescheid'}[FDa().doc]||'Einladung')+' Ordnungsmassnahme'}};
 const foHas=()=>fo.id&&FKEY[fo.id]&&String(FDa()[FKEY[fo.id]]||'').trim();
 const foMappe=()=>[...(foSam[fo.id]||[]),...(foHas()?[FDa()]:[])];
 const foMappeHtml=m=>foMappe().map(d=>fPapersOf(fo.id,d,m)).join('');
@@ -3303,7 +3313,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20261217215820', later=false;
+  var APPV='20261217220055', later=false;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
