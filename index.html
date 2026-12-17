@@ -3101,7 +3101,11 @@ const PF={
  klasse:['klasse','Klasse','text',{req:1,ex:'z. B. 8a'}],sj:['sj','Schuljahr','text',{ex:'z. B. 2026/27'}],
  datum:['datum','Datum der Sitzung','date',{req:1}],beg:['beg','Beginn','time',{}],end:['end','Ende','time',{}],raum:['raum','Raum','text',{ex:'z. B. 116'}],
  vors:['vors','Vorsitz','text',{req:1,ex:'z. B. M. Mustermann'}],prot:['prot','Protokollführung','text',{req:1,ex:'z. B. A. Beispiel'}],
- einl:['einl','Es wurde ordnungsgemäß eingeladen','chk'],bfg:['bfg','Die Konferenz ist beschlussfähig','chk'],tln:['tln','Die Teilnehmerliste liegt bei','chk']};
+ einl:['einl','Es wurde ordnungsgemäß eingeladen','chk'],bfg:['bfg','Die Konferenz ist beschlussfähig','chk'],tln:['tln','Teilnehmerliste als 2. Blatt mit ausgeben','chk',{blankToo:1}],tnl:['tnl','Teilnehmende (eine Person pro Zeile)','area',{rows:6,show:d=>d.tln,ex:'z. B.\nM. Mustermann\nA. Beispiel\nB. Muster',hint:'Daraus wird die Teilnehmerliste mit Unterschriftsspalte. Leer lassen = leere Liste zum Eintragen.'}]};
+/* Teilnehmerliste als eigenes Blatt: eingetragene Namen + leere Zeilen (blanko: nur leere Zeilen) */
+function prTL(d,sub,m){const N=d.blank==='1'?[]:lns(d.tnl),C='.35fr 2fr 2fr',n=N.length?N.length+4:22;
+  return{t:'Teilnehmerliste',B:[`<h1 class="bt">Teilnehmerliste</h1>${prFs(sub)}`+prHdr(C,['Nr.','Name','Unterschrift']),...Array.from({length:n},(x,i)=>prRow(C,[`${i+1}`,N[i]?esc(N[i]):'',''],'pre'))],datum:d.datum||todayISO(),side:false,zoom:false,fit:true}}
+const prAnw=(d,w)=>d.anw?esc(d.anw)+' '+w:lns(d.tnl).length&&d.tln?lns(d.tnl).length+' laut Liste':'–';
 const AB={k:'ab',l:'Abstimmung',t:'abst'};
 function prSteps(id,first,rest){const d=fo.id===id?FDa():FORMS[id].init();return d.blank==='1'?[{t:first.t,f:first.f.filter(f=>f[0]==='blank'||(f[3]&&f[3].blankToo))}]:[first,...rest]}
 /* Zeilen-Editor */
@@ -3129,9 +3133,9 @@ function zkFolge(r,d){const j=prJ(d.klasse),nk=opt0(r.z);
    case'sf':return`Wechsel ${opt0(r.z)?'nach/zu '+opt0(r.z):'der Schulform'}`;case'vg':case'ag':return opt0(r.f)?`Fächer: ${opt0(r.f)}`:'';default:return''}}
 Object.assign(FORMS,{
  pzk:{l:'Zeugniskonferenz',d:'Versetzung, Nachprüfung, Abschlüsse und Kurswechsel zum Antippen',
-  init:()=>({blank:'0',art:'ende',klasse:'',sj:sjahr(todayISO()),datum:'',beg:'',end:'',raum:'',vors:'',prot:'',anw:'',sus:'',einl:true,bfg:true,tln:true,noten:true,V:[],K:[],W:[],bem:''}),
+  init:()=>({blank:'0',art:'ende',klasse:'',sj:sjahr(todayISO()),datum:'',beg:'',end:'',raum:'',vors:'',prot:'',anw:'',sus:'',einl:true,bfg:true,tln:true,tnl:'',rest:true,noten:true,V:[],K:[],W:[],bem:''}),
   get steps(){return prSteps('pzk',{t:'Konferenz',f:[PF.blank,['art','Welche Zeugniskonferenz?','chips',{blankToo:1,ch:[['hj','Halbjahr'],['ende','Ende des Schuljahres']]}],PF.klasse,PF.sj,PF.datum,PF.beg,PF.end,PF.raum,PF.vors,PF.prot,
-    ['anw','Stimmberechtigte Lehrkräfte anwesend','num',{ex:'z. B. 12'}],['sus','Schülerinnen und Schüler in der Klasse','num',{ex:'z. B. 24',hint:'Für den Kasten „Auf einen Blick“ (wie viele sind versetzt).'}],PF.einl,PF.bfg,PF.tln,['noten','Die Zeugnisnoten wurden wie in der Notenliste vorgelegt beschlossen','chk']]},
+    ['anw','Stimmberechtigte Lehrkräfte anwesend','num',{ex:'z. B. 12'}],['sus','Schülerinnen und Schüler in der Klasse','num',{ex:'z. B. 24',hint:'Für den Kasten „Auf einen Blick“ (wie viele sind versetzt).'}],['rest','Alle anderen Schülerinnen und Schüler werden versetzt','chk',{show:d=>d.art==='ende',hint:'Dann stehen unten nur noch die besonderen Fälle.'}],PF.einl,PF.bfg,PF.tln,PF.tnl,['noten','Die Zeugnisnoten wurden wie in der Notenliste vorgelegt beschlossen','chk']]},
    [{t:'Schüler/innen',f:[['V','Beschlüsse zu einzelnen Schülerinnen und Schülern','rows',{add:'+ Schüler/in hinzufügen',hint:'Nur Schüler/innen eintragen, für die etwas beschlossen wird. Alle anderen gelten als versetzt.',
      cols:[{k:'n',l:'Name der Schülerin / des Schülers',ex:'z. B. M. Mustermann'},{k:'b',l:'Beschluss',t:'chips',chf:(r,d)=>ZKB[d.art]||ZKB.ende},
       {k:'f',l:'Fach',ex:'z. B. Mathematik',show:r=>r.b==='np'},{k:'f',l:'Fächer',ex:'z. B. Englisch, Mathematik',opt:1,show:r=>r.b==='vg'||r.b==='ag'},
@@ -3142,11 +3146,12 @@ Object.assign(FORMS,{
      cols:[{k:'n',l:'Name der Schülerin / des Schülers',ex:'z. B. M. Mustermann'},{k:'fa',l:'Fach',t:'chips',ch:ZKF.map(x=>[x,x])},{k:'ri',l:'Wechsel',t:'chips',ch:[['ge','G-Kurs → E-Kurs'],['eg','E-Kurs → G-Kurs']]},AB]}]]},
     {t:'Weitere Beschlüsse',f:[['W','Weitere Beschlüsse','rows',{add:'+ Beschluss hinzufügen',nr:i=>'B'+(i+1),cols:[{k:'t',l:'Beschluss',t:'area',rows:2,ex:'z. B. Für M. Mustermann wird ein Förderplan in Deutsch erstellt.'},AB]}],
      ['bem','Sonstiges / Bemerkungen','area',{rows:3,ex:'z. B. Die Klassenleitung berichtet über das Arbeits- und Sozialverhalten der Klasse.'}]]}])},
-  out(d,m){const B=[],bl=d.blank==='1',hj=d.art==='hj',t='Protokoll der Zeugniskonferenz',kl=prV(d,opt0(d.klasse),'Klasse',m);
+  outs(d,m){const B=[],bl=d.blank==='1',hj=d.art==='hj',t='Protokoll der Zeugniskonferenz',kl=prV(d,opt0(d.klasse),'Klasse',m);
    B.push(`<h1 class="bt">${t}</h1>${prFs(`${hj?'Halbjahr':'Ende des Schuljahres'} ${bl?'20___/___':esc(opt0(d.sj))} · Klasse ${bl?'______':kl}`)}`);
    B.push(fxT([fxRow('1fr 1fr 1.2fr .8fr',[['Klasse',kl],['Datum',prV(d,dNum(d.datum),'Datum',m)],['Uhrzeit',bl?'&nbsp;':prO(d,prZeit(d))],['Raum',prO(d,esc(raum(opt0(d.raum))))]]),
-    fxRow('1fr 1fr 1.2fr .8fr',[['Vorsitz',prV(d,opt0(d.vors),'Vorsitz',m)],['Protokoll',prV(d,opt0(d.prot),'Protokoll',m)],['Stimmberechtigt anwesend',bl?'&nbsp;':d.anw?esc(d.anw)+' Lehrkräfte':'–'],['Teilnehmerliste',bl?'&nbsp;':d.tln?'liegt bei':'–']])]));
+    fxRow('1fr 1fr 1.2fr .8fr',[['Vorsitz',prV(d,opt0(d.vors),'Vorsitz',m)],['Protokoll',prV(d,opt0(d.prot),'Protokoll',m)],['Stimmberechtigt anwesend',bl?'&nbsp;':prAnw(d,'Lehrkräfte')],['Teilnehmerliste',bl?'&nbsp;':d.tln?'liegt bei':'–']])]));
    B.push(prChk(d,[[d.einl,'ordnungsgemäß eingeladen'],[d.bfg,'beschlussfähig'],...(bl||d.noten?[[d.noten,'Zeugnisnoten wie vorgelegt beschlossen']]:[])]));
+   if(!hj&&(bl||d.rest))B.push(bl?`<p class="zpc"><span>${xbx(false,'Alle anderen Schülerinnen und Schüler werden versetzt.')}</span></p>`:`<div class="prb prv"><b>✓ Alle anderen Schülerinnen und Schüler werden versetzt.</b> Gesondert beschlossen wird nur über die folgenden Fälle.</div>`);
    const V=d.V.filter(r=>r.n||r.b),K=d.K.filter(r=>r.n||r.fa),W=d.W.filter(r=>opt0(r.t));
    if(bl){const C='1.3fr 1.6fr 1.5fr .8fr';
     B.push(prSec(1,'Beschlüsse zu einzelnen Schülerinnen und Schülern')+`<p class="zpn">Beschluss: ${(hj?ZKB.hj:ZKB.ende).map(x=>x[1]).join(' · ')}</p>`+prHdr(C,['Name','Beschluss','Fach / Folge','Abstimmung']));
@@ -3156,10 +3161,10 @@ Object.assign(FORMS,{
     B.push(prSec(3,'Weitere Beschlüsse und Bemerkungen')+prL(3));
    }else{
     const c=x=>V.filter(r=>r.b===x).length,j=prJ(d.klasse),sus=+d.sus||0,T=[];
-    if(!hj){if(sus)T.push(['',sus,'Schüler/innen']);if(sus&&(!j||j<10))T.push(['',Math.max(0,sus-c('nv')-c('np')-c('fw')),'versetzt']);T.push(['r',c('nv'),'nicht versetzt'],['o',c('np'),'Nachprüfung']);if(c('fw'))T.push(['bl',c('fw'),'freiw. Wiederholung']);if(c('vb'))T.push(['g',c('vb'),'durch Beschluss']);if(c('ab')||c('ke'))T.push(['g',c('ab'),'Abschlüsse'])}
+    if(!hj){if(sus)T.push(['',sus,'Schüler/innen']);if(sus&&(!j||j<10)&&d.rest)T.push(['',Math.max(0,sus-c('nv')-c('np')-c('fw')-c('ke')-c('sf')),'versetzt']);T.push(['r',c('nv'),'nicht versetzt'],['o',c('np'),'Nachprüfung']);if(c('fw'))T.push(['bl',c('fw'),'freiw. Wiederholung']);if(c('vb'))T.push(['g',c('vb'),'durch Beschluss']);if(c('ab')||c('ke'))T.push(['g',c('ab'),'Abschlüsse'])}
     else{if(sus)T.push(['',sus,'Schüler/innen']);T.push(['o',c('vg'),'Versetzung gefährdet']);if(c('ag'))T.push(['o',c('ag'),'Abschluss gefährdet'])}
     T.push(['bl',K.length,'Kurswechsel']);
-    const nn=[...(!hj&&(!j||j<10)?['Alle hier nicht genannten Schülerinnen und Schüler sind versetzt.']:[]),...(d.noten?['Die Zeugnisnoten wurden wie in der Notenliste vorgelegt beschlossen.']:[])];
+    const nn=[];
     B.push(`<h2 class="zph">Auf einen Blick</h2><div class="zps" style="grid-template-columns:repeat(${T.length},1fr)">${T.map(([k,n,l])=>`<div class="${k}"><b>${n}</b>${esc(l)}</div>`).join('')}</div>${nn.length?`<p class="zpn">${nn.join(' ')}</p>`:''}`);
     let s=1;const C='1.25fr 1.35fr 2fr .85fr';
     B.push(prSec(s++,hj?'Beschlüsse zu einzelnen Schülerinnen und Schülern':'Versetzung, Wiederholung und Abschluss')+(V.length?prHdr(C,['Name','Beschluss','Folge / Bemerkung','Abstimmung']):`<p>Keine Beschlüsse zu einzelnen Schülerinnen und Schülern.</p>`));
@@ -3170,11 +3175,11 @@ Object.assign(FORMS,{
     if(W.length){const C3='.45fr 4.4fr .85fr';B.push(prSec(s++,'Weitere Beschlüsse')+prHdr(C3,['Nr.','Beschluss','Abstimmung']));W.forEach((r,i)=>B.push(prRow(C3,[`<b>B${i+1}</b>`,esc(opt0(r.t)),prAbS(r)])))}
     if(lns2(d.bem).length)B.push(prSec(s++,'Sonstiges'),...prP(d.bem));}
    B.push(fSigs([['','Datum, Unterschrift Vorsitz',1],['','Datum, Unterschrift Protokollführung',1]]));
-   return{t,B,sl:'',datum:d.datum||todayISO(),side:false,zoom:false}}},
+   return[{t,B,datum:d.datum||todayISO(),side:false,zoom:false,fit:true},...(d.tln?[prTL(d,`Zeugniskonferenz ${hj?'Halbjahr':'Ende des Schuljahres'} · Klasse ${bl?'______':kl} · ${bl?'Datum ______________':prV(d,dNum(d.datum),'Datum',m)}`,m)]:[])]}},
  pkp:{l:'Klassenpflegschaft',d:'Tagesordnung, Wahlen und Beschlüsse – mit Teilnehmerliste',
-  init:()=>({blank:'0',nr:'1',klasse:'',sj:sjahr(todayISO()),datum:'',beg:'',end:'',raum:'',vors:'',prot:'',eltern:'',lk:'',einl:true,tl:true,wahl:true,wv:'',ws:'',wab:'e',T:[]}),
+  init:()=>({blank:'0',nr:'1',klasse:'',sj:sjahr(todayISO()),datum:'',beg:'',end:'',raum:'',vors:'',prot:'',eltern:'',lk:'',einl:true,tl:true,kinder:'',wahl:true,wv:'',ws:'',wab:'e',T:[]}),
   get steps(){return prSteps('pkp',{t:'Sitzung',f:[PF.blank,['nr','Sitzung','chips',{blankToo:1,ch:[['1','1. Sitzung'],['2','2. Sitzung'],['3','3. Sitzung'],['4','4. Sitzung']]}],PF.klasse,PF.sj,PF.datum,PF.beg,PF.end,PF.raum,
-    ['vors','Vorsitz / Sitzungsleitung','text',{req:1,ex:'z. B. Frau Beispiel (Klassenpflegschaftsvorsitz)'}],PF.prot,['lk','Klassenleitung','text',{ex:'z. B. M. Mustermann'}],['eltern','Anzahl anwesender Eltern','num',{ex:'z. B. 14'}],PF.einl,['tl','Teilnehmerliste (Kind | Elternteil | Unterschrift) als 2. Blatt','chk',{blankToo:1}]]},
+    ['vors','Vorsitz / Sitzungsleitung','text',{req:1,ex:'z. B. Frau Beispiel (Klassenpflegschaftsvorsitz)'}],PF.prot,['lk','Klassenleitung','text',{ex:'z. B. M. Mustermann'}],['eltern','Anzahl anwesender Eltern','num',{ex:'z. B. 14'}],PF.einl,['tl','Teilnehmerliste (Kind | Elternteil | Unterschrift) als 2. Blatt','chk',{blankToo:1}],['kinder','Namen der Kinder für die Teilnehmerliste (eins pro Zeile)','area',{rows:6,show:d=>d.tl,ex:'z. B.\nM. Mustermann\nA. Beispiel',hint:'Dann sind die Namen schon eingetragen und die Eltern unterschreiben nur noch. Leer lassen = leere Liste.'}]]},
    [{t:'Tagesordnung',f:[['T','Tagesordnungspunkte','rows',{add:'+ eigenen Punkt hinzufügen',quick:KPFTOP,ql:'Punkt antippen:',nr:i=>'TOP '+(i+1),init:()=>({t:'',x:'',b:''}),
      cols:[{k:'t',l:'Thema',ex:'z. B. Klassenfahrt',w:1},{k:'x',l:'Was wurde besprochen?',t:'area',rows:3,opt:1,ex:'z. B. Die Klassenleitung stellt die Ziele der Klassenfahrt vor. Die Eltern fragen nach den Kosten.'},{k:'b',l:'Beschluss',opt:1,ex:'z. B. Die Klasse fährt im Mai nach Xanten.',w:1},{...AB,show:r=>!!opt0(r.b)}]}]]},
     {t:'Wahlen',f:[['wahl','In dieser Sitzung wurde gewählt','chk'],['wv','Vorsitz der Klassenpflegschaft','text',{show:d=>d.wahl,ex:'z. B. Frau Beispiel'}],['ws','Stellvertretung','text',{show:d=>d.wahl,ex:'z. B. Herr Muster'}],
@@ -3192,7 +3197,7 @@ Object.assign(FORMS,{
    B.push(fSigs([['','Unterschrift Protokollführung',1],['','Unterschrift Vorsitz',1]]));
    const D=[{t,B,datum:d.datum||todayISO(),side:false,zoom:false,fit:true}];
    if(d.tl){const L=`<h1 class="bt">Teilnehmerliste</h1>${prFs(`${bl?'___':esc(d.nr)}. Klassenpflegschaftssitzung am ${bl?'______________':prV(d,dNum(d.datum),'Datum',m)} · Klasse ${bl?'______':kl}`)}`,C='1fr 1fr 1fr';
-    D.push({t:'Teilnehmerliste',B:[L+prHdr(C,['Name des Kindes','Name Elternteil','Unterschrift']),...Array.from({length:22},()=>prRow(C,['','',''],'pre'))],datum:d.datum||todayISO(),side:false,zoom:false,fit:true})}
+    D.push({t:'Teilnehmerliste',B:[L+prHdr(C,['Name des Kindes','Name Elternteil','Unterschrift']),...(()=>{const N=bl?[]:lns(d.kinder),n=N.length?N.length+4:22;return Array.from({length:n},(x,i)=>prRow(C,[N[i]?esc(N[i]):'','',''],'pre'))})()],datum:d.datum||todayISO(),side:false,zoom:false,fit:true})}
    return D}},
  pnp:{l:'Nachprüfung',d:'Schriftlicher und mündlicher Teil, Gesamtergebnis, neue Klasse',
   init:()=>({blank:'0',name:'',klasse:'',fach:'',datum:'',vors:'',beis:'',pruef:'',teil:'sm',sT:'',sBeg:'',sEnd:'',sErg:'',mT:'',mBeg:'',mEnd:'',mErg:'',mAb:'e',ges:'',best:'',nkl:''}),
@@ -3235,14 +3240,18 @@ Object.assign(FORMS,{
    B.push(fSigs([[bl?'':opt0(d.lk),'Datum, Unterschrift Lehrkraft',1]]));
    return{t,B,sl:'',datum:d.datum||todayISO(),side:false,zoom:false}}},
  peg:{l:'Elterngespräch',d:'Anlass, Gesprächsinhalt und Vereinbarungen (wer macht was bis wann)',
-  init:()=>({blank:'0',name:'',klasse:'',datum:'',beg:'',end:'',raum:'',anl:[],anlx:'',eltern:'',schule:'',wei:'',inh:'',V:[],next:'',usus:false}),
+  init:()=>({blank:'0',name:'',klasse:'',datum:'',beg:'',end:'',raum:'',anl:[],anlx:'',eltern:'',schule:'',wei:'',inh:'',V:[],next:'',usus:false,post:false,kg:'k',anr:'eltern',anrName:'',adrn:'',adrs:'',adro:'',absn:'',rolle:'Klassenleitung',datB:todayISO()}),
   get steps(){return prSteps('peg',{t:'Gespräch',f:[PF.blank,['name','Schüler/in','text',{req:1,ex:'z. B. M. Mustermann'}],PF.klasse,['datum','Datum des Gesprächs','date',{req:1}],PF.beg,PF.end,PF.raum,
     ['eltern','Teilnehmende Eltern / Erziehungsberechtigte','text',{req:1,ex:'z. B. Frau Mustermann (Mutter)'}],['schule','Teilnehmende der Schule','text',{req:1,ex:'z. B. M. Mustermann (Klassenleitung)'}],['wei','Weitere Teilnehmende','text',{ex:'z. B. Schüler/in, Schulsozialarbeit, Dolmetscher/in'}]]},
    [{t:'Anlass & Inhalt',f:[['anl','Anlass des Gesprächs','multi',{ch:ABC(PEGA).map(x=>[x,x])}],['anlx','Anderer Anlass','text',{ex:'z. B. Vorfall vom 12.11.2026'}],
      ['inh','Gesprächsinhalt (wichtigste Punkte, ein Punkt pro Zeile)','area',{rows:6,ex:'z. B.\nDie Klassenleitung schildert die Lage im Unterricht.\nDie Mutter berichtet, dass M. zu Hause wenig über die Schule erzählt.'}]]},
     {t:'Vereinbarungen',f:[['V','Vereinbarungen','rows',{add:'+ Vereinbarung hinzufügen',init:()=>({w:'',r:'',b:''}),cols:[{k:'w',l:'Was wird vereinbart?',ex:'z. B. Hausaufgabenheft täglich vorzeigen',w:1},{k:'r',l:'Wer?',ex:'z. B. M. / Eltern / Klassenleitung'},{k:'b',l:'Bis wann?',opt:1,ex:'z. B. bis zu den Herbstferien'}]}],
-     ['next','Nächster Gesprächstermin','date',{}],['usus','Unterschriftszeile für die Schülerin / den Schüler','chk']]}])},
-  out(d,m){const B=[],bl=d.blank==='1',t='Protokoll eines Elterngesprächs';
+     ['next','Nächster Gesprächstermin','date',{}],['usus','Unterschriftszeile für die Schülerin / den Schüler','chk']]},
+    {t:'Kopie per Post',f:[['post','Kopie des Protokolls per Post an die Eltern schicken','chk',{hint:'Dann kommt vorne ein Anschreiben im Briefkopf (mit Anschrift für den Fensterumschlag) dazu, dahinter das Protokoll unverändert.'}],
+     ['kg','Das Kind ist','chips',{show:d=>d.post,ch:[['t','Tochter'],['s','Sohn'],['k','ohne Angabe']]}],['anr','Anrede','chips',{show:d=>d.post,ch:[['eltern','Sehr geehrte Eltern …'],['frau','Frau …'],['herr','Herr …'],['fam','Familie …']]}],
+     ['anrName','Nachname für die Anrede','text',{show:d=>d.post&&d.anr!=='eltern',req:1,ex:'z. B. Mustermann'}],['adrn','Anschrift: Name','text',{show:d=>d.post,req:1,ex:'z. B. Familie Mustermann'}],['adrs','Straße und Hausnummer','text',{show:d=>d.post,req:1,ex:'z. B. Musterstraße 1'}],['adro','PLZ und Ort','text',{show:d=>d.post,req:1,ex:'z. B. 40472 Düsseldorf'}],
+     ['absn','Absender (Name)','text',{show:d=>d.post,req:1,ex:'z. B. M. Mustermann'}],['rolle','Funktion','text',{show:d=>d.post,ex:'z. B. Klassenleitung 7b'}],['datB','Datum des Anschreibens','date',{show:d=>d.post,req:1}]]}])},
+  outs(d,m){const B=[],bl=d.blank==='1',t='Protokoll eines Elterngesprächs';
    B.push(`<h1 class="bt">${t}</h1>`);
    B.push(fxT([fxRow('1.6fr .7fr 1fr 1.2fr',[['Schüler/in',prV(d,opt0(d.name),'Name',m)],['Klasse',prV(d,opt0(d.klasse),'Klasse',m)],['Datum',prV(d,dNum(d.datum),'Datum',m)],['Uhrzeit / Raum',bl?'&nbsp;':[prZeit(d),opt0(d.raum)?'Raum '+esc(raum(opt0(d.raum))):''].filter(Boolean).join(', ')||'–']]),
     fxRow('1fr 1fr 1fr',[['Eltern / Erziehungsberechtigte',prV(d,opt0(d.eltern),'Eltern',m)],['Schule',prV(d,opt0(d.schule),'Schule',m)],['Weitere',prO(d,opt0(d.wei))]])]));
@@ -3253,20 +3262,30 @@ Object.assign(FORMS,{
    const V=d.V.filter(r=>opt0(r.w));if(bl)for(let i=0;i<4;i++)B.push(prRow(C,['','',''],'pre'));else if(!V.length)B.push('<p>Keine besonderen Vereinbarungen.</p>');else V.forEach(r=>B.push(prRow(C,[`☐ ${esc(opt0(r.w))}`,esc(opt0(r.r))||'–',esc(opt0(r.b))||'–'])));
    B.push(`<p class="zpn">Nächster Gesprächstermin: ${bl?'______________':d.next?esc(dNum(d.next)):'nach Bedarf'}</p>`);
    B.push(fSigs([['','Unterschrift Lehrkraft',1],['','Unterschrift Erziehungsberechtigte/r',1],...(bl||d.usus?[['','Unterschrift Schüler/in',1]]:[])],bl||d.usus?'f3':''));
-   return{t,B,sl:'',datum:d.datum||todayISO(),side:false,zoom:false}}}
+   const P={t,B,datum:d.datum||todayISO(),side:false,zoom:false,fit:true};if(bl||!d.post)return[P];
+   /* Anschreiben für die Kopie per Post: normaler Briefkopf mit Infoleiste und Fensterumschlag-Anschrift */
+   const K=SAK[d.kg]||SAK.k,nm=H(v(opt0(d.name),'Name'),m),gd=H(v(dNum(d.datum),'Datum des Gesprächs'),m),A2=[];
+   const an=d.anr==='eltern'?'Sehr geehrte Eltern,<br>sehr geehrte Erziehungsberechtigte,':`${d.anr==='herr'?'Sehr geehrter Herr':d.anr==='frau'?'Sehr geehrte Frau':'Sehr geehrte Familie'} ${H(v(opt0(d.anrName),'Nachname'),m)},`;
+   A2.push(`<h1 class="bt">Protokoll unseres Gesprächs vom ${gd}</h1>`,`<p>${an}</p>`);
+   A2.push(`<p>vielen Dank für das Gespräch am ${d.datum?esc(dLang(d.datum)):gd} über ${K.a} <b>${nm}</b>.</p>`);
+   A2.push(`<p>Wie besprochen erhalten Sie anbei eine Kopie des Gesprächsprotokolls.${V.length?' Darin sind auch die Vereinbarungen festgehalten, die wir gemeinsam getroffen haben.':''} Bitte bewahren Sie das Protokoll auf.</p>`);
+   if(d.next)A2.push(`<p>Unser nächstes Gespräch ist für ${esc(dLang(d.next).replace(/^(\w+), /,'$1, den '))} geplant.</p>`);
+   A2.push(`<p>Wenn Sie Fragen haben oder etwas ergänzen möchten, melden Sie sich gern bei mir oder im Sekretariat (Telefon 0211.89-92881, Mo–Fr 07:45–13:00 Uhr).</p>`);
+   A2.push(`<p>Mit freundlichen Grüßen</p>${fSigs([['',`${H(v(opt0(d.absn),'Name'),m)}${opt0(d.rolle)?' · '+opt0(d.rolle):''}`]])}`,`<p class="zpn"><b>Anlage:</b> Protokoll des Gesprächs vom ${gd}</p>`);
+   return[{t:'Protokoll unseres Gesprächs',B:A2,adr:[d.adrn,d.adrs,d.adro].map(opt0).filter(Boolean),datum:d.datB||todayISO(),fit:true},P]}}
 });
 const PEGA=['Arbeits- und Sozialverhalten','Fehlzeiten und Verspätungen','Fehlende Hausaufgaben und Arbeitsmaterialien','Häufiges Stören des Unterrichts','Mitarbeit im Unterricht','Schulische Leistungen','Umgang mit Mitschülerinnen und Mitschülern','Versetzung / Schullaufbahn'];
 /* Lehrer- und Fachkonferenz: TOPs mit Beschlüssen B1, B2 … */
-const KQ={plk:['Mitteilungen der Schulleitung','Genehmigung des letzten Protokolls','Termine','Fortbildung','Verschiedenes','Schulprogramm','Vertretungskonzept'],pfk:['Genehmigung des letzten Protokolls','Leistungsbewertung','Schulinterner Lehrplan','Lehrmittel und Anschaffungen','Klassenarbeiten und Termine','Zentrale Prüfungen (ZP10)','Fortbildung','Verschiedenes']};
+const KQ={plk:['Mitteilungen der Schulleitung','Genehmigung des letzten Protokolls','Termine','Fortbildung','Verschiedenes','Schulprogramm','Vertretungskonzept'],pfk:['Wahl des Vorsitzes und der Stellvertretung','Genehmigung des letzten Protokolls','Leistungsbewertung','Schulinterner Lehrplan','Lehrmittel und Anschaffungen','Klassenarbeiten und Termine','Zentrale Prüfungen (ZP10)','Fortbildung','Verschiedenes']};
 const prKonf=(id,l,d0)=>({l,d:d0,
-  init:()=>({blank:'0',fach:'',sj:sjahr(todayISO()),datum:'',beg:'',end:'',raum:'',vors:'',prot:'',anw:'',gast:'',einl:true,bfg:true,tln:true,T:[]}),
+  init:()=>({blank:'0',fach:'',sj:sjahr(todayISO()),datum:'',beg:'',end:'',raum:'',vors:'',prot:'',anw:'',gast:'',einl:true,bfg:true,tln:true,tnl:'',T:[]}),
   get steps(){return prSteps(id,{t:'Sitzung',f:[PF.blank,...(id==='pfk'?[['fach','Fach','text',{req:1,ex:'z. B. Englisch',blankToo:1}]]:[]),PF.sj,PF.datum,PF.beg,PF.end,PF.raum,PF.vors,PF.prot,['anw','Anwesende stimmberechtigte Mitglieder','num',{ex:'z. B. 18'}],
-    ['gast','Gäste / beratende Mitglieder','text',{ex:id==='pfk'?'z. B. Elternvertretung, Schülervertretung':'z. B. Schulsozialarbeit, Lehramtsanwärter/innen'}],PF.einl,PF.bfg,PF.tln]},
+    ['gast','Gäste / beratende Mitglieder','text',{ex:id==='pfk'?'z. B. Elternvertretung, Schülervertretung':'z. B. Schulsozialarbeit, Lehramtsanwärter/innen'}],PF.einl,PF.bfg,PF.tln,PF.tnl]},
    [{t:'Tagesordnung & Beschlüsse',f:[['T','Tagesordnungspunkte','rows',{add:'+ eigenen Punkt hinzufügen',quick:KQ[id],ql:'Punkt antippen:',nr:i=>'TOP '+(i+1),init:()=>({t:'',x:'',b:''}),
      cols:[{k:'t',l:'Thema',ex:'z. B. Leistungsbewertung',w:1},{k:'x',l:'Was wurde besprochen?',t:'area',rows:3,opt:1,ex:'z. B. Die Schulleitung informiert über die neuen Termine der Zentralen Prüfungen.'},{k:'b',l:'Beschluss',opt:1,w:1,ex:'z. B. Die Klassenarbeiten werden spätestens eine Woche vorher angekündigt.'},{...AB,show:r=>!!opt0(r.b)}]}]]}])},
-  outs(d,m){const B=[],bl=d.blank==='1',fa=opt0(d.fach),t=id==='pfk'?`Protokoll der Fachkonferenz ${bl&&!fa?'_______________':H(v(fa,'Fach'),m)}`:'Protokoll der Lehrerkonferenz';
+  outs(d,m){const B=[],bl=d.blank==='1',fa=opt0(d.fach),t=id==='pfk'?`Protokoll der Fachkonferenz ${bl&&!fa?'_______________':H(v(fa,'Fach'),m)}`:`Protokoll der Lehrerkonferenz vom ${bl?'______________':H(v(dNum(d.datum),'Datum'),m)}`;
    B.push(`<h1 class="bt">${t}</h1>${prFs(`Schuljahr ${bl?'20___/___':esc(opt0(d.sj))}`)}`);
-   B.push(fxT([fxRow('1fr 1.2fr .8fr 1fr',[['Datum',prV(d,dNum(d.datum),'Datum',m)],['Uhrzeit',bl?'&nbsp;':prO(d,prZeit(d))],['Raum',prO(d,esc(raum(opt0(d.raum))))],['Anwesend',bl?'&nbsp;':d.anw?esc(d.anw)+' stimmberechtigt':'–']]),
+   B.push(fxT([fxRow('1fr 1.2fr .8fr 1fr',[['Datum',prV(d,dNum(d.datum),'Datum',m)],['Uhrzeit',bl?'&nbsp;':prO(d,prZeit(d))],['Raum',prO(d,esc(raum(opt0(d.raum))))],['Anwesend',bl?'&nbsp;':prAnw(d,'stimmberechtigt')]]),
     fxRow('1fr 1.2fr 1.8fr',[['Vorsitz',prV(d,opt0(d.vors),'Vorsitz',m)],['Protokoll',prV(d,opt0(d.prot),'Protokoll',m)],['Gäste / beratend',prO(d,opt0(d.gast))]])]));
    B.push(prChk(d,[[d.einl,'ordnungsgemäß eingeladen'],[d.bfg,'beschlussfähig'],[d.tln,'Teilnehmerliste liegt bei']]));
    if(bl){for(let i=1;i<=4;i++)B.push(prSecB(i)+prL(3));B.push(`<p class="zpn">Beschlüsse bitte mit Nummer (B1, B2 …) und Abstimmungsergebnis (Ja : Nein : Enthaltung) notieren.</p>`)}
@@ -3276,7 +3295,7 @@ const prKonf=(id,l,d0)=>({l,d:d0,
     if(!T.length)B.push(`<p>${H(v('','Tagesordnungspunkte'),m)}</p>`);bn=0;
     T.forEach((r,i)=>{const p=lns2(r.x);B.push(prSec(i+1,opt0(r.t)?String(r.t).trim():'Punkt '+(i+1))+(p.length?`<p>${esc(p[0])}</p>`:''));p.slice(1).forEach(x=>B.push(`<p>${esc(x)}</p>`));if(opt0(r.b))B.push(`<div class="prb"><b>B${++bn}:</b> ${esc(opt0(r.b))} ${prAbS(r)}</div>`)})}
    B.push(fSigs([['','Datum, Unterschrift Vorsitz',1],['','Datum, Unterschrift Protokollführung',1]]));
-   return[{t,B,datum:d.datum||todayISO(),side:false,zoom:false,fit:true}]}});
+   return[{t,B,datum:d.datum||todayISO(),side:false,zoom:false,fit:true},...(d.tln?[prTL(d,`${id==='pfk'?'Fachkonferenz '+(bl&&!fa?'______________':fa):'Lehrerkonferenz'} · ${bl?'Datum ______________':prV(d,dNum(d.datum),'Datum',m)}`,m)]:[])]}});
 FORMS.plk=prKonf('plk','Lehrerkonferenz','Tagesordnung mit Beschlüssen (B1, B2 …) und Abstimmung');
 FORMS.pfk=prKonf('pfk','Fachkonferenz','Fach, Tagesordnung, Beschlüsse und Abstimmung');
 let fo={id:'',mode:'g',step:0,D:{}};
@@ -3304,7 +3323,7 @@ let foSam={};
 const FOFF=['om','kpf','nv','ebt','mb','sab','esbtt',...FPR];/* om: vorerst ausgeblendet (Neubau); kpf, nv: jetzt unter Elternbriefe (FEB) */
 const FEB=['kpf','nv','ebt','mb','sab','esbtt'];let foEB=false;
 function foSetEB(on){foPR=on==='pr';foEB=on===true;if(foPR?!FPR.includes(fo.id):!foEB&&FOFF.includes(fo.id)){fo.id='';fo.step=0}const V=$('v-formulare'),a=V.querySelector('.back'),h=V.querySelector('h1');a.href=foEB?'#elternbrief':'#menu';a.innerHTML=foEB?'<span aria-hidden="true" style="font-size:20px;line-height:1;margin-top:-2px">‹</span>Elternbriefe':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Menü';a.setAttribute('aria-label',foEB?'Zurück zu den Elternbriefen':'Zurück zum Menü');h.textContent=foEB?'Elternbriefe':foPR?'Protokoll schreiben':'Formulare';const sp=h.nextElementSibling;if(sp&&sp.tagName==='P')sp.textContent=foEB?'Brief mit Rückmeldung im Briefkopf der Schule – als PDF oder zum Drucken.':foPR?'Protokolle für Konferenzen und Gespräche – Beschlüsse antippen statt abtippen. Ausgefüllt oder als Blanko-Vorlage, als PDF oder zum Drucken.':'Die Formulare der Schule am Gerät ausfüllen – im Briefkopf des Werkzeugkastens, als PDF oder zum Drucken.';forender()}
-const FKEY={nv:'kind',esbt:'name',mb:'kind',sab:'kind'},FNAME={get pzk(){return'Protokoll Zeugniskonferenz'+(FDa().blank==='1'?' blanko':'')},get pkp(){return'Protokoll Klassenpflegschaft'+(FDa().blank==='1'?' blanko':'')},get pnp(){return'Protokoll Nachpruefung'+(FDa().blank==='1'?' blanko':'')},get plk(){return'Protokoll Lehrerkonferenz'+(FDa().blank==='1'?' blanko':'')},get pfk(){return'Protokoll Fachkonferenz'+(FDa().blank==='1'?' blanko':'')},get peg(){return'Protokoll Elterngespraech'+(FDa().blank==='1'?' blanko':'')},get pan(){return'Aktennotiz'+(FDa().blank==='1'?' blanko':'')},esbtt:'ESBT Terminzettel',get sab(){return({ges:'Einladung Gespraech Fehlzeiten',auf:'Aufforderung Schulbesuch',anh:'Anhoerung Bussgeld',zuf:'Letzte Aufforderung Zufuehrung',pro:FDa().pblank==='1'?'Protokoll Schulabsentismus blanko':'Protokoll Schulabsentismus'})[FDa().doc]||'Schulabsentismus'},ebt:'Einladung Beratungstag',mb:'Missbilligung',su:'Antrag Sonderurlaub',zkw:'Anlage Kurswechsel',kpf:'Klassenpflegschaft',nv:'Nichtversetzung',esbt:'Beratungstag',ausflug:'Ausflug-Projekt',ub:'Unterrichtsbesuch',fm:'Antrag Foerdermittel',get om(){return({pro:'Niederschrift',bes:'Bescheid'}[FDa().doc]||'Einladung')+' Ordnungsmassnahme'}};
+const FKEY={nv:'kind',esbt:'name',mb:'kind',sab:'kind'},FNAME={get pzk(){return'Protokoll Zeugniskonferenz'+(FDa().blank==='1'?' blanko':'')},get pkp(){return'Protokoll Klassenpflegschaft'+(FDa().blank==='1'?' blanko':'')},get pnp(){return'Protokoll Nachpruefung'+(FDa().blank==='1'?' blanko':'')},get plk(){return'Protokoll Lehrerkonferenz'+(FDa().blank==='1'?' blanko':FDa().datum?' '+dNum(FDa().datum):'')},get pfk(){return'Protokoll Fachkonferenz'+(FDa().blank==='1'?' blanko':'')},get peg(){return'Protokoll Elterngespraech'+(FDa().blank==='1'?' blanko':'')},get pan(){return'Aktennotiz'+(FDa().blank==='1'?' blanko':'')},esbtt:'ESBT Terminzettel',get sab(){return({ges:'Einladung Gespraech Fehlzeiten',auf:'Aufforderung Schulbesuch',anh:'Anhoerung Bussgeld',zuf:'Letzte Aufforderung Zufuehrung',pro:FDa().pblank==='1'?'Protokoll Schulabsentismus blanko':'Protokoll Schulabsentismus'})[FDa().doc]||'Schulabsentismus'},ebt:'Einladung Beratungstag',mb:'Missbilligung',su:'Antrag Sonderurlaub',zkw:'Anlage Kurswechsel',kpf:'Klassenpflegschaft',nv:'Nichtversetzung',esbt:'Beratungstag',ausflug:'Ausflug-Projekt',ub:'Unterrichtsbesuch',fm:'Antrag Foerdermittel',get om(){return({pro:'Niederschrift',bes:'Bescheid'}[FDa().doc]||'Einladung')+' Ordnungsmassnahme'}};
 const foHas=()=>fo.id&&FKEY[fo.id]&&String(FDa()[FKEY[fo.id]]||'').trim();
 const foMappe=()=>[...(foSam[fo.id]||[]),...(foHas()?[FDa()]:[])];
 const foMappeHtml=m=>foMappe().map(d=>fPapersOf(fo.id,d,m)).join('');
@@ -3617,7 +3636,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20261217232213', later=false;
+  var APPV='20261217233742', later=false;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
