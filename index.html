@@ -226,6 +226,7 @@ label small{font-weight:400;color:var(--soft)}
 .paper .box b{font-weight:600;color:#0b2a4a}
 .paper ul{margin:0;padding-left:6mm}
 
+.paper .hj1{font-size:.82em;color:#4a5a6a;white-space:nowrap}
 .paper .sigs{display:flex;gap:6mm;margin-top:9mm}.paper .sigs.ss{margin-top:8mm}.paper .sigs .w2{flex:1.6}
 .paper .sigs>div{flex:1;max-width:68mm}
 .paper .sigs i{display:block;border-bottom:.3mm solid #0b2a4a;min-height:5mm;font-style:normal;font-weight:600}
@@ -1391,7 +1392,7 @@ const NOUN={'sinngemäß übertragen':'Übertragen ins Deutsche','vorspielen':'V
 const noun=o=>{const b=bare(o[0]);return NOUN[b]||b[0].toUpperCase()+b.slice(1)};
 function ftext(){
   const th=themen(),out=[];
-  if(th.length)out.push(`${fs.fach.startsWith('WPU')?'Im Wahlpflichtunterricht':'Im Fach '+fs.fach} ${th.length===1?'wurde das Thema':'wurden die Themen'} ${jl(th.map(x=>'„'+x+'“'))} behandelt.`);
+  if(th.length)out.push(`${fs.fach.startsWith('WPU')?'Im Wahlpflichtunterricht':(/^(.+) (Grundkurs|Erweiterungskurs)$/.test(fs.fach)?fs.fach.replace(/^(.+) (Grundkurs|Erweiterungskurs)$/,'Im $2 $1'):'Im Fach '+fs.fach)} ${th.length===1?'wurde das Thema':'wurden die Themen'} ${jl(th.map(x=>'„'+x+'“'))} behandelt.`);
   /* Name nur im ersten Satz, danach „Er“/„Sie“ (bei „beide Formen“: „Er/Sie“) */
   let named=false;const who=()=>{if(named)return'Er/Sie';named=true;return nameOf()};
   /* Kürzen: Inhalte mit gleicher Form (mündlich/schriftlich/praktisch) und gleicher Hilfe werden zu einem Satz verbunden;
@@ -2100,9 +2101,24 @@ function gate(btn,m,html){
 const NOPRINT=()=>true;
 async function ebPdf(btn,o={}){
   const m=o.msg||$('emsg'),say=t=>{m.classList.remove('bad');m.textContent=t};
+  const mail=Date.now()-(window._mail||0)<2000;window._mail=0;
   if(btn.disabled)return;btn.disabled=true;say('PDF wird erstellt …');
   try{
     const name=o.name||ebPdfName(),mk=()=>ebPdfBlob(o.html&&o.html());
+    if(mail){/* 17.12.: „Per Mail senden“ – PDF als Anhang, Betreff und kurzer Text vorbereitet */
+      const blob=await mk(),file=new File([blob],name,{type:'application/pdf'}),subj=name.replace(/\.pdf$/i,''),
+        body='Guten Tag,\n\nim Anhang finden Sie „'+subj+'“ als PDF-Datei.\n\nMit freundlichen Grüßen\n';
+      m.innerHTML='';
+      if(navigator.canShare&&navigator.canShare({files:[file]})){
+        const sb=document.createElement('button');sb.type='button';sb.textContent='Mail öffnen …';sb.style.cssText='background:var(--blue);color:#fff;margin-left:6px';
+        const hint=document.createElement('span');hint.textContent=' Fertig – tippe auf „Mail öffnen …“ und wähle im Menü „Mail“. Das PDF ist schon angehängt, du musst nur noch die Adresse eintragen.';
+        sb.onclick=async()=>{try{await navigator.share({files:[file],title:subj,text:body})}catch(e){if(!(e&&e.name==='AbortError'))ebDownload(blob,name)}m.textContent=''};
+        m.append(hint,sb);return}
+      /* Gerät kann keine Dateien an Mail übergeben (z. B. Firefox): PDF speichern und Mail mit Betreff/Text öffnen – Anhang dann selbst hinzufügen */
+      if(typeof ebSaveArt==='function'&&window.claude){say('Bitte das Speichern bestätigen …');await ebSaveArt(name,blob)}else ebDownload(blob,name);
+      const a=document.createElement('a');a.href='mailto:?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);a.textContent='Mail öffnen';a.className='lnk';a.style.cssText='font-weight:600;margin-left:6px';
+      const hint=document.createElement('span');hint.textContent=' Dieser Browser kann das PDF nicht direkt anhängen. Das PDF wurde gespeichert (Ordner „Downloads“). Tippe auf „Mail öffnen“ und hänge die Datei „'+name+'“ an.';
+      m.append(hint,a);return}
     if(typeof ebSaveArt==='function'&&window.claude){const blob=await mk();say('Bitte das Speichern bestätigen …');await ebSaveArt(name,blob);say(o.done||'PDF gespeichert');setTimeout(()=>say(''),o.done?15000:3000);return}
     /* Offline-Datei: Speicherort wählen lassen.
        Computer mit Chrome/Edge: Speichern-Dialog sofort beim Klick öffnen, danach das PDF hineinschreiben.
@@ -2633,7 +2649,7 @@ const FORMS={
      fxRow('1fr 1fr',[['Fehlstunden',esc(opt0(d.fehl))],['davon unentschuldigt',esc(opt0(d.unent))]])]));
    B.push(fH('Arbeits- und Sozialverhalten')+`<div class="fbox">${opt0(d.asv)?esc(d.asv.trim()).replace(/\n/g,'<br>'):'&nbsp;'}</div>`);
    B.push(fH('Leistungsstand in den Fächern')+fxT([fxRow('1.9fr .5fr 3fr .75fr',[['Fach',''],['Note',''],['Bemerkung',''],['Blauer Brief','']])],'fsh'));
-   d.S.forEach((s,i)=>B.push(fxT([fxRow('1.9fr .5fr 3fr .75fr',[['',esc(eL(s.f)+(s.f==='WPU'&&s.d?' – '+s.d:''))],['',esc(s.n||'')],['',esc(s.b||'')],['',xbx(s.bb,'')]])],'fsr'+(i===d.S.length-1?' fsl':''))));
+   d.S.forEach((s,i)=>B.push(fxT([fxRow('1.9fr .5fr 3fr .75fr',[['',esc(eL(s.f)+(s.f==='WPU'&&s.d?' – '+s.d:''))+(s.wf?' <i class="hj1">(1. Halbjahr)</i>':'')],['',esc(s.n||'')],['',esc(s.b||'')],['',xbx(s.bb,'')]])],'fsr'+(i===d.S.length-1?' fsl':''))));
    B.push(fSigs([['','Schülerin/Schüler'],['','Eltern/Erziehungsberechtigte'],['',`Klassenleitung${opt0(d.lk)?' · '+esc(opt0(d.lk)):''}`]],'f3'));
    return{t,B,sl:'',datum:d.datum}}},
 
@@ -2710,7 +2726,7 @@ function fFld([k,l,t,o={}],d){
   if(t==='subj')return`<div class="w"><span class="flab">${esc(l)}</span><div class="chips lquick" id="fosq"><span>Fach hinzufügen:</span>${LSUBJ.map(s=>`<button type="button" data-fsa="${esc(s)}" aria-pressed="${d.S.some(x=>x.f===s)}">${esc(eL(s))}</button>`).join('')}</div><div id="fosr" style="margin-top:12px">${fSubjRows(d)}</div></div>`;
   return`<label><span>${esc(l)}${r}</span><input data-fk="${k}" id="${id}" type="${t==='num'?'number':t}"${t==='num'?' min="0" inputmode="numeric"':''} value="${esc(val||'')}" placeholder="${esc(o.ex||'')}" autocomplete="off">${hint}${warn}</label>`;
 }
-function fSubjRows(d){return d.S.map((s,i)=>`<div class="fsrow"><button type="button" class="ghost brm" data-fsr="${i}" aria-label="${esc(s.f)} entfernen" title="Fach entfernen">✕</button><b>${esc(eL(s.f))}</b>${s.f==='WPU'?`<label class="wpu fsw"><span>WPU – welches Fach genau?</span><input data-fsw="${i}" value="${esc(s.d||'')}" placeholder="z. B. Theater, Medien, Technik" autocomplete="off"></label>`:''}<input class="fsn" data-fsn="${i}" value="${esc(s.n)}" placeholder="Note" aria-label="Note ${esc(s.f)}" autocomplete="off"><input class="fsb" data-fsb="${i}" value="${esc(s.b)}" placeholder="Bemerkung" aria-label="Bemerkung ${esc(s.f)}" autocomplete="off"><label class="chk" style="margin:0;min-height:0"><input type="checkbox" data-fsx="${i}"${s.bb?' checked':''}> <span>Blauer Brief</span></label></div>`).join('')||'<p class="muted" style="margin:0">Noch kein Fach – bitte oben antippen.</p>'}
+function fSubjRows(d){return d.S.map((s,i)=>`<div class="fsrow"><button type="button" class="ghost brm" data-fsr="${i}" aria-label="${esc(s.f)} entfernen" title="Fach entfernen">✕</button><b>${esc(eL(s.f))}</b>${s.f==='WPU'?`<label class="wpu fsw"><span>WPU – welches Fach genau?</span><input data-fsw="${i}" value="${esc(s.d||'')}" placeholder="z. B. Theater, Medien, Technik" autocomplete="off"></label>`:''}<input class="fsn" data-fsn="${i}" value="${esc(s.n)}" placeholder="Note" aria-label="Note ${esc(s.f)}" autocomplete="off"><input class="fsb" data-fsb="${i}" value="${esc(s.b)}" placeholder="Bemerkung" aria-label="Bemerkung ${esc(s.f)}" autocomplete="off"><label class="chk" style="margin:0;min-height:0"><input type="checkbox" data-fsx="${i}"${s.bb?' checked':''}> <span>Blauer Brief</span></label>${/^(Deutsch|Englisch|Mathematik)/.test(s.f)?'':`<label class="chk" style="margin:0;min-height:0" title="Fach wird nur im 1. Halbjahr unterrichtet"><input type="checkbox" data-fsy="${i}"${s.wf?' checked':''}> <span>Wechselfach</span></label>`}</div>`).join('')||'<p class="muted" style="margin:0">Noch kein Fach – bitte oben antippen.</p>'}
 function fCheck(i){if(!fo.id)return'Bitte zuerst ein Formular auswählen.';const d=FDa(),st=FORMS[fo.id].steps[i];if(!st)return'';for(const f of st.f)if(f[3]&&f[3].req&&fShow(f,d)&&!String(d[f[0]]||'').trim())return`Bitte fülle „${f[1]}“ aus.`;return''}
 let foSam={};
 const FOFF=['om','kpf','nv'];/* om: vorerst ausgeblendet (Neubau); kpf, nv: jetzt unter Elternbriefe (FEB) */
@@ -2752,12 +2768,13 @@ function forender(){
   foprev();
 }
 function fogo(n){const F=FORMS[fo.id];if(!F)return;if(n>fo.step)for(let i=fo.step;i<n;i++){const e=fCheck(i);if(e){if(i!==fo.step){fo.step=i;forender()}$('foerr').textContent=e;return}}fo.step=Math.max(0,Math.min(F.steps.length,n));forender();$('v-formulare').scrollIntoView({block:'start',behavior:'smooth'})}
-function foNext(){const F=FORMS[fo.id],keep={};if(foHas())(foSam[fo.id]||(foSam[fo.id]=[])).push(FDa());for(const k of F.next||[])keep[k]=FDa()[k];if(fo.id==='esbt')keep.S=FDa().S.map(s=>({f:s.f,d:s.d,n:'',b:'',bb:false}));fo.D[fo.id]=Object.assign(F.init(),keep);if(fo.mode!=='p')fo.step=0;forender();const x=$('fostep').querySelector('input[type=text],input:not([type])');x&&x.focus();window.scrollTo({top:0,behavior:'smooth'})}
+function foNext(){const F=FORMS[fo.id],keep={};if(foHas())(foSam[fo.id]||(foSam[fo.id]=[])).push(FDa());for(const k of F.next||[])keep[k]=FDa()[k];if(fo.id==='esbt')keep.S=FDa().S.map(s=>({f:s.f,d:s.d,wf:s.wf,n:'',b:'',bb:false}));fo.D[fo.id]=Object.assign(F.init(),keep);if(fo.mode!=='p')fo.step=0;forender();const x=$('fostep').querySelector('input[type=text],input:not([type])');x&&x.focus();window.scrollTo({top:0,behavior:'smooth'})}
 $('fostep').addEventListener('input',e=>{const t=e.target,d=fo.id&&FDa();if(!d)return;
   if(t.dataset.fsn!=null){d.S[+t.dataset.fsn].n=t.value;foprev();return}
   if(t.dataset.fsb!=null){d.S[+t.dataset.fsb].b=t.value;foprev();return}
   if(t.dataset.fsw!=null){d.S[+t.dataset.fsw].d=t.value;foprev();return}
   if(t.dataset.fsx!=null){d.S[+t.dataset.fsx].bb=t.checked;foprev();return}
+  if(t.dataset.fsy!=null){d.S[+t.dataset.fsy].wf=t.checked;foprev();return}
   const k=t.dataset.fk;if(!k)return;d[k]=t.type==='checkbox'?t.checked:t.value;
   const f=FORMS[fo.id].steps.flatMap(s=>s.f),dep=t.type==='checkbox'||f.some(x=>x[3]&&(x[3].show||x[3].warn));
   if(t.type==='checkbox'){forender();return}
@@ -2946,6 +2963,12 @@ window.addEventListener('beforeunload',e=>{const used=[...document.querySelector
 /* 17.12. nachm.: Vorschläge zum Antippen (z. B. Gesprächsgründe) – werden ins Textfeld übernommen */
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-sug]');if(!b)return;const t=$(b.dataset.sug);if(!t)return;const x=b.dataset.v,cur=t.value.trim().replace(/[,.]+$/,'');
   if(cur.includes(x.trim()))return;t.value=cur?cur+', '+x:x;t.dispatchEvent(new Event('input',{bubbles:true}));if(/ $/.test(x)){t.focus();try{t.setSelectionRange(t.value.length,t.value.length)}catch(err){}}});
+/* 17.12. nachm.: neben jedem „Als PDF speichern“ / „Ganze Mappe als PDF“ ein Knopf „Per Mail senden“ */
+const MAILFOR=['epdf','bpdf','bmpdf','lpdf','lmpdf','fopdf','fompdf','nspdf'];
+function mailEnh(){for(const id of MAILFOR){const b=document.getElementById(id);if(!b||(b.nextElementSibling&&b.nextElementSibling.dataset.mfor===id))continue;
+  const x=document.createElement('button');x.type='button';x.className='ghost mailbtn';x.dataset.mfor=id;x.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Per Mail senden';b.after(x)}}
+document.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest('button.mailbtn');if(!x)return;e.stopPropagation();const b=document.getElementById(x.dataset.mfor);if(!b)return;window._mail=Date.now();b.click()},true);
+mailEnh();new MutationObserver(()=>mailEnh()).observe(document.body,{childList:true,subtree:true});
 /* 17.12. nachm.: Uhrzeit überall auch per Hand eintippen (zusätzlich zum Uhrrad) */
 const tmParse=v=>{v=String(v).trim().replace(/\s*uhr\s*$/i,'');const m=/^(\d{1,2})(?:\s*[:.,h]\s*|)(\d{2})?$/.exec(v);if(!m)return null;const h=+m[1],mi=m[2]?+m[2]:0;if(h>23||mi>59)return null;return String(h).padStart(2,'0')+':'+String(mi).padStart(2,'0')};
 function tmEnh(root){if(!root||!root.querySelectorAll)return;for(const tm of root.querySelectorAll('input[type=time]:not([data-tx])')){tm.dataset.tx='1';
@@ -2994,7 +3017,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20261217154334', later=false;
+  var APPV='20261217155042', later=false;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
