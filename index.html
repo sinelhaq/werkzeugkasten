@@ -1761,7 +1761,7 @@ const EVIEW=[
 ];
 const eActions=()=>`<div class="row2"><button type="button" id="epdf" style="background:var(--blue);color:#fff">Als PDF speichern</button><button type="button" class="ghost" id="eprint">Brief drucken</button><button type="button" class="ghost" id="ecopy">Text kopieren</button><span id="emsg" class="toast" role="status"></span><p id="eser" class="serinfo"></p></div>
 <div class="row2">${EA()&&EA().kind?'<button type="button" class="ghost" id="enext">Nächste/r Schüler/in</button>':''}<button type="button" class="ghost" id="enew">Neuer Brief</button></div>
-<p class="muted note">${window.claude?'Das PDF wird erstellt und zum Speichern angeboten. „Brief drucken“ macht hier dasselbe, weil direktes Drucken im Artefakt gesperrt ist: das PDF dann öffnen und drucken. ':'„Als PDF speichern“ lädt das PDF direkt herunter – genau wie in der Vorschau. Beim direkten Drucken im Druckfenster „Ränder: Keine“ und „Skalierung: 100 %“ wählen. '}${EA()&&EA().kind?'„Nächste/r Schüler/in“ behält alles außer Name und Adresse. ':''}Es wird nichts gespeichert.</p>`;
+<p class="muted note">${window.claude?'Das PDF wird erstellt und zum Speichern angeboten. „Brief drucken“ macht hier dasselbe, weil direktes Drucken im Artefakt gesperrt ist: das PDF dann öffnen und drucken. ':'„Als PDF speichern“ lädt das PDF direkt herunter – genau wie in der Vorschau. „Drucken“ erstellt zuerst das PDF; beim Drucken des PDFs „Tatsächliche Größe“ bzw. 100 % wählen. '}${EA()&&EA().kind?'„Nächste/r Schüler/in“ behält alles außer Name und Adresse. ':''}Es wird nichts gespeichert.</p>`;
 const EPRO=()=>`<h2>Profi-Ansicht</h2>
 <div class="esec"><h3>Anliegen</h3>${anlBtns()}</div>
 <div class="esec"><h3>Empfänger</h3><div class="eg">${fKind()}${fAdr()}${fAnrede()}</div></div>
@@ -1866,7 +1866,8 @@ function gate(btn,m,html){
   clearTimeout(btn._gt);btn._gt=setTimeout(()=>{btn.dataset.ok=''},15000);return false;
 }
 /* Direktes Drucken aus dem Browser: iPhone/iPad/Android-Browser fügen eigene Ränder, Kopf- und Fußzeilen hinzu, dann rutscht die Fußzeile auf ein zweites Blatt. Dort (und im Artefakt) wird deshalb immer über das PDF gedruckt. */
-const NOPRINT=()=>{const u=navigator.userAgent;return!!window.claude||(navigator.maxTouchPoints>0&&/iPhone|iPad|iPod|Android|Macintosh/.test(u))||(/Safari\//.test(u)&&!/Chrome|Chromium|Edg|OPR|Firefox/.test(u))};
+/* 17.12.: Auch am Computer (Safari, Chrome-App) nie direkt drucken – Browser verkleinern beim Drucken oft. Immer erst das PDF, das dann in tatsächlicher Größe gedruckt wird. */
+const NOPRINT=()=>true;
 async function ebPdf(btn,o={}){
   const m=o.msg||$('emsg'),say=t=>{m.classList.remove('bad');m.textContent=t};
   if(btn.disabled)return;btn.disabled=true;say('PDF wird erstellt …');
@@ -1878,6 +1879,12 @@ async function ebPdf(btn,o={}){
        iPhone/iPad/Tablet: nach dem Erstellen „Teilen“-Menü (dort „In Dateien sichern“) über einen zweiten Knopf, weil das Menü einen frischen Fingertipp braucht.
        Sonst: normaler Download. */
     const touch=navigator.maxTouchPoints>0&&/iPhone|iPad|iPod|Android|Macintosh/.test(navigator.userAgent);
+    if(o.done&&!touch){/* Drucken am Computer: PDF im neuen Tab öffnen (frischer Klick nötig), dort ⌘P / Strg+P in tatsächlicher Größe */
+      const blob=await mk(),u=URL.createObjectURL(blob);m.innerHTML='';
+      const ob=document.createElement('button');ob.type='button';ob.textContent='PDF öffnen und drucken';ob.style.cssText='background:var(--blue);color:#fff;margin-left:6px';
+      const hint=document.createElement('span');hint.innerHTML=' Fertig. Im PDF dann <b>'+(/Mac/.test(navigator.platform)?'⌘ P':'Strg + P')+'</b> drücken und bei Skalierung <b>„Tatsächliche Größe“ bzw. 100 %</b> wählen.';
+      ob.onclick=()=>{const w=window.open(u,'_blank');if(!w)ebDownload(blob,name)};
+      m.append(ob,hint);setTimeout(()=>URL.revokeObjectURL(u),600000);return}
     if(window.showSaveFilePicker&&!touch){
       let h;try{h=await showSaveFilePicker({suggestedName:name,types:[{description:'PDF-Dokument',accept:{'application/pdf':['.pdf']}}]})}
       catch(e){if(e&&e.name==='AbortError'){say('Speichern abgebrochen.');setTimeout(()=>say(''),3000);return}h=null}
@@ -1989,7 +1996,7 @@ ${lfld('sj','Schuljahr','text','z. B. '+sjNow(),true)}${lfld('datum','Datum','da
 <label class="chk" style="margin:0 0 12px;min-height:0"><input type="checkbox" id="l2x"${lf.x2?' checked':''}> <span>Jedes Blatt 2× ausgeben (PDF und Drucken)</span></label>
 <div id="lpaper" class="pw"></div><p class="muted note">Gelb markiert = fehlt noch.</p>
 <div class="row2"><button type="button" class="ghost" id="lnext">Nächste/r Schüler/in</button></div><div id="lsam"></div>
-<p class="muted note">„Nächste/r Schüler/in“ legt das Kind in die Sammelmappe (am Ende alle auf einmal als PDF oder drucken), behält Klasse, Schuljahr, Fächer und Lehrkräfte und leert Name und Auswahl.${window.claude?' „Drucken“ speichert hier zuerst das PDF (direktes Drucken ist im Artefakt gesperrt); das PDF dann öffnen und drucken.':' Beim direkten Drucken im Druckfenster „Ränder: Keine“ und „Skalierung: 100 %“ wählen.'}</p>`;
+<p class="muted note">„Nächste/r Schüler/in“ legt das Kind in die Sammelmappe (am Ende alle auf einmal als PDF oder drucken), behält Klasse, Schuljahr, Fächer und Lehrkräfte und leert Name und Auswahl.${window.claude?' „Drucken“ speichert hier zuerst das PDF (direktes Drucken ist im Artefakt gesperrt); das PDF dann öffnen und drucken.':' „Drucken“ erstellt zuerst das PDF; beim Drucken des PDFs „Tatsächliche Größe“ bzw. 100 % wählen.'}</p>`;
   lprev();
 }
 const lRefresh=()=>{$('lfach').innerHTML=lTabs();$('lq').innerHTML=lQuick()};
@@ -2681,7 +2688,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20261217060542', later=false;
+  var APPV='20261217071550', later=false;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
