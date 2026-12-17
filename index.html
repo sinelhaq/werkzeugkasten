@@ -3013,7 +3013,7 @@ const FORMS={
     return`<div class="tzs"><img class="tzl" src="${IMG_WFS}" alt=""><div class="tzk">Eltern-Schüler-Beratungstag</div><h2>Ihr Termin zum Eltern-Schüler-Beratungstag</h2>
      <p class="tzn">für <b>${H(v(opt0(r.n),'Name des Kindes'),m)}</b>, Klasse ${kl}</p>
      <div class="tzb"><div><i>Datum</i><b>${tg}</b></div><div><i>Uhrzeit</i><b>${zt}</b></div><div><i>Ort</i><b>Wilhelm-Ferdinand-Schüßler-Tagesschule, Rather Kreuzweg 21${opt0(d.raum)?', Raum '+esc(opt0(d.raum)):''}</b></div></div>
-     <p class="tzt">Das Gespräch dauert ca. ${du} Minuten. ${d.kind?'Bitte kommen Sie gemeinsam mit Ihrem Kind und seien Sie pünktlich. ':'Bitte seien Sie pünktlich. '}Wenn Sie den Termin nicht wahrnehmen können, melden Sie sich bitte rechtzeitig bei der Klassenleitung.</p>
+     <p class="tzt">Das Gespräch dauert ca. ${du} Minuten. ${d.kind?'Bitte kommen Sie gemeinsam mit Ihrem Kind und seien Sie pünktlich. ':'Bitte seien Sie pünktlich. '}Wenn Sie den Termin nicht wahrnehmen können, melden Sie sich bitte rechtzeitig im Sekretariat (Telefon 0211.89-92881, Mo–Fr 07:45–13:00 Uhr).</p>
      <p class="tzg">Mit freundlichen Grüßen<br>${kln.length?esc(kln.join(' und ')):H(v('','Klassenleitung'),m)} · Klassenleitung ${kl}</p></div>`};
    const L=R.length?R:[{n:'',z:''}],P=[];for(let i=0;i<L.length;i+=n)P.push(L.slice(i,i+n));
    return P.map(g=>`<div class="paper tzp tz${n}"><div class="pg">${g.map(slip).join('')}${'<div class="tzs tze"></div>'.repeat(n-g.length)}<i class="tzc tzv"></i>${n===4?'<i class="tzc tzh"></i>':''}</div></div>`).join('')}},
@@ -3371,7 +3371,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20261217222752', later=false;
+  var APPV='20261217224321', later=false;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
