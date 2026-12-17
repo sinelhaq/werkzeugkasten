@@ -253,6 +253,7 @@ label small{font-weight:400;color:var(--soft)}
 .paper .prg{display:grid;grid-template-columns:1fr 2.2fr;gap:3mm;margin:4mm 0 2mm}
 .paper .prg>div{border:.3mm solid #9fb3c6;border-radius:2mm;padding:2mm 3mm;line-height:1.5}
 .paper .prg>div:first-child{background:#eef4fa;font-weight:600;font-size:1.15em}
+.paper .prr.prt2{font-size:.82em}.paper .prr.prt2 span:nth-child(4){border-left:.3mm solid #c9d5e0;height:100%}
 .paper.ns0 .side,.paper.ns0 .dusw{display:none}.paper.ns0 .body,.paper.ns0 .slip{width:174mm}
 .paper .ft{position:absolute;left:18mm;right:18mm;top:283mm;border-top:.25mm solid #c9d6e2;padding-top:2.4mm;font-size:6.6pt;color:#555}
 .paper .fw{font-weight:800;color:#0b2a4a;letter-spacing:.1em}.paper .fs{color:#9aa4ae;margin:0 1.6mm}
@@ -3103,6 +3104,9 @@ const PF={
  vors:['vors','Vorsitz','text',{req:1,ex:'z. B. M. Mustermann'}],prot:['prot','Protokollführung','text',{req:1,ex:'z. B. A. Beispiel'}],
  einl:['einl','Es wurde ordnungsgemäß eingeladen','chk'],bfg:['bfg','Die Konferenz ist beschlussfähig','chk'],tln:['tln','Teilnehmerliste als 2. Blatt mit ausgeben','chk',{blankToo:1}],tnl:['tnl','Teilnehmende (eine Person pro Zeile)','area',{rows:6,show:d=>d.tln,ex:'z. B.\nM. Mustermann\nA. Beispiel\nB. Muster',hint:'Daraus wird die Teilnehmerliste mit Unterschriftsspalte. Leer lassen = leere Liste zum Eintragen.'}]};
 /* Teilnehmerliste als eigenes Blatt: eingetragene Namen + leere Zeilen (blanko: nur leere Zeilen) */
+function prTL2(d,sub,m){const N=d.blank==='1'?[]:lns(d.tnl),R=Math.max(PRTL2,Math.ceil((N.length+4)/2)),C='.3fr 1.75fr 1.25fr .22fr .3fr 1.75fr 1.25fr';
+  return{t:'Teilnehmerliste',B:[`<h1 class="bt">Teilnehmerliste</h1>${prFs(sub)}`+prHdr(C,['Nr.','Name','Unterschrift','','Nr.','Name','Unterschrift']),...Array.from({length:R},(x,i)=>prRow(C,[`${i+1}`,N[i]?esc(N[i]):'','','',`${i+R+1}`,N[i+R]?esc(N[i+R]):'',''],'pre prt2'))],datum:d.datum||todayISO(),side:false,zoom:false,fit:true}}
+const PRTL2=27;
 function prTL(d,sub,m){const N=d.blank==='1'?[]:lns(d.tnl),C='.35fr 2fr 2fr',n=N.length?N.length+4:22;
   return{t:'Teilnehmerliste',B:[`<h1 class="bt">Teilnehmerliste</h1>${prFs(sub)}`+prHdr(C,['Nr.','Name','Unterschrift']),...Array.from({length:n},(x,i)=>prRow(C,[`${i+1}`,N[i]?esc(N[i]):'',''],'pre'))],datum:d.datum||todayISO(),side:false,zoom:false,fit:true}}
 const prAnw=(d,w)=>d.anw?esc(d.anw)+' '+w:lns(d.tnl).length&&d.tln?lns(d.tnl).length+' laut Liste':'–';
@@ -3295,7 +3299,7 @@ const prKonf=(id,l,d0)=>({l,d:d0,
     if(!T.length)B.push(`<p>${H(v('','Tagesordnungspunkte'),m)}</p>`);bn=0;
     T.forEach((r,i)=>{const p=lns2(r.x);B.push(prSec(i+1,opt0(r.t)?String(r.t).trim():'Punkt '+(i+1))+(p.length?`<p>${esc(p[0])}</p>`:''));p.slice(1).forEach(x=>B.push(`<p>${esc(x)}</p>`));if(opt0(r.b))B.push(`<div class="prb"><b>B${++bn}:</b> ${esc(opt0(r.b))} ${prAbS(r)}</div>`)})}
    B.push(fSigs([['','Datum, Unterschrift Vorsitz',1],['','Datum, Unterschrift Protokollführung',1]]));
-   return[{t,B,datum:d.datum||todayISO(),side:false,zoom:false,fit:true},...(d.tln?[prTL(d,`${id==='pfk'?'Fachkonferenz '+(bl&&!fa?'______________':fa):'Lehrerkonferenz'} · ${bl?'Datum ______________':prV(d,dNum(d.datum),'Datum',m)}`,m)]:[])]}});
+   return[{t,B,datum:d.datum||todayISO(),side:false,zoom:false,fit:true},...(d.tln?[(id==='plk'?prTL2:prTL)(d,`${id==='pfk'?'Fachkonferenz '+(bl&&!fa?'______________':fa):'Lehrerkonferenz'} · ${bl?'Datum ______________':prV(d,dNum(d.datum),'Datum',m)}`,m)]:[])]}});
 FORMS.plk=prKonf('plk','Lehrerkonferenz','Tagesordnung mit Beschlüssen (B1, B2 …) und Abstimmung');
 FORMS.pfk=prKonf('pfk','Fachkonferenz','Fach, Tagesordnung, Beschlüsse und Abstimmung');
 let fo={id:'',mode:'g',step:0,D:{}};
@@ -3636,7 +3640,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20261217233742', later=false;
+  var APPV='20261217234118', later=false;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
