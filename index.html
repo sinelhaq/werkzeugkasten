@@ -400,7 +400,7 @@ a.tile[href="#foerdertext"],a.tile[href="#foerderempfehlung"]{--c:var(--lo)}
 a.tile[href="#formulare"]{--c:var(--lb)}
 a.tile[href="#notenschluessel"],a.tile[href="#zeugnisnote"]{--c:var(--lg)}
 .tiles .tile .ti,a.tile .ti{background:var(--c);color:#fff;border-radius:50%}
-.tiles .tile .go,a.tile .go{color:var(--c)}
+.tiles .tile .go,a.tile .go{color:var(--soft)}
 a.tile:hover{border-color:var(--c)}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -2048,7 +2048,7 @@ async function ebPdf(btn,o={}){
     if(touch&&navigator.canShare&&navigator.canShare({files:[file]})){
       m.innerHTML='';const sb=document.createElement('button');sb.type='button';sb.textContent=o.done?'Drucken …':'PDF sichern …';sb.style.cssText='background:var(--blue);color:#fff;margin-left:6px';
       const hint=document.createElement('span');hint.textContent=o.done?' Fertig – tippe auf „Drucken …“ und im Menü auf „Drucken“. So kommt jedes Blatt genau auf eine Seite.':' Fertig – tippe auf „PDF sichern …“ und wähle „In Dateien sichern“.';
-      sb.onclick=async()=>{try{await navigator.share({files:[file],title:name})}catch(e){if(!(e&&e.name==='AbortError'))ebDownload(blob,name)}m.textContent=''};
+      sb.onclick=async()=>{try{await navigator.share({files:[file]})}catch(e){if(!(e&&e.name==='AbortError'))ebDownload(blob,name)}m.textContent=''};
       m.append(hint,sb);return;
     }
     ebDownload(blob,name);say('PDF gespeichert (Ordner „Downloads“)');setTimeout(()=>say(''),4000);
@@ -2881,7 +2881,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20261217095217', later=false;
+  var APPV='20261217095820', later=false;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
