@@ -225,6 +225,7 @@ label small{font-weight:400;color:var(--soft)}
 .paper .side .dl{display:block;border-bottom:.25mm solid #7f97ad;width:30mm;min-height:4.6mm;padding-top:1.4mm}
 .paper .s2{top:197mm}
 .paper .dusw{position:absolute;left:170mm;top:141.5mm;width:34mm}
+.paper.ns0 .side,.paper.ns0 .dusw{display:none}.paper.ns0 .body,.paper.ns0 .slip{width:174mm}
 .paper .ft{position:absolute;left:18mm;right:18mm;top:283mm;border-top:.25mm solid #c9d6e2;padding-top:2.4mm;font-size:6.6pt;color:#555}
 .paper .fw{font-weight:800;color:#0b2a4a;letter-spacing:.1em}.paper .fs{color:#9aa4ae;margin:0 1.6mm}
 .paper .gs{font-weight:700;letter-spacing:.14em}.paper .gs i{font-style:normal}.paper .gs i:nth-child(1){color:#f0000f}.paper .gs i:nth-child(2){color:#ffa700}.paper .gs i:nth-child(3){color:#13a538}
@@ -1840,7 +1841,7 @@ function paper(mark=true){
   return __s+(eb.anl==='praktikum'&&vtrTyp()?vtrPage(mark):'');
 }
 /* A4-Seiten im Schulbriefkopf setzen (Elternbriefe und Lern- und Förderempfehlungen) */
-function sheet({blocks,sl='',adr=[],ftt='',datum='',mark=true,fit=true}){
+function sheet({blocks,sl='',adr=[],ftt='',datum='',mark=true,fit=true,side=true}){
   /* Rückmeldungen einheitlich wie beim Blauen Brief: blauer Kasten „… AN DIE SCHULE“, darüber die Abtrennlinie */
   if(sl)sl=sl.replace(/^<div class="slip( fslip)?"><div class="cut"><span>([^<]*)<\/span><\/div>([\s\S]*)<\/div>$/,(m0,f,t,inner)=>`<div class="slip nslip${f||''}"><div class="cut"><span>✂ HIER ABTRENNEN</span></div><div class="bslip"><div class="bsh">${t} AN DIE SCHULE<span>bitte ausgefüllt zurückgeben</span></div><div class="bsb">${inner}</div></div></div>`);
 
@@ -1867,7 +1868,7 @@ function sheet({blocks,sl='',adr=[],ftt='',datum='',mark=true,fit=true}){
   const headN=`<div class="lhn">Wilhelm-Ferdinand-Schüßler-Tagesschule · ${ftt}</div><div class="rule rn"><i></i><i></i><i></i></div>`;
   /* Anschriftfeld nach DIN 5008, Form B (Fensterumschlag DL/C6/5, C5, C4): 20 mm von links, 45 mm von oben, 85 × 45 mm; dazu Falz- und Lochmarken */
   const af=adr.length?`<div class="af"><div class="rs">Wilhelm-Ferdinand-Schüßler-Tagesschule · Rather Kreuzweg 21 · 40472 Düsseldorf</div><div class="an">${adr.map(esc).join('<br>')}</div></div><i class="fm" style="top:105mm"></i><i class="fm lm" style="top:148.5mm"></i><i class="fm" style="top:210mm"></i>`:'';
-  return`<div class="paper ${kc}${z<1?' kz':''}"${z<1?` style="--z:${z}"`:''}>${pages.map((pg,i)=>`<div class="pg${i?' cont':''}">${i?headN:head+af}<div class="body"${!i&&adr.length?` style="top:${ADRTOP}mm"`:''}>${pg.map(k=>blocks[k]).join('')}</div>${i===n-1&&sl?sl:''}${ft(i)}</div>`).join('')}</div>`;
+  return`<div class="paper ${kc}${z<1?' kz':''}${side?'':' ns0'}"${z<1?` style="--z:${z}"`:''}>${pages.map((pg,i)=>`<div class="pg${i?' cont':''}">${i?headN:head+af}<div class="body"${!i&&adr.length?` style="top:${ADRTOP}mm"`:''}>${pg.map(k=>blocks[k]).join('')}</div>${i===n-1&&sl?sl:''}${ft(i)}</div>`).join('')}</div>`;
 }
 /* Vorschau: A4-Blatt auf die verfügbare Breite verkleinern */
 function fitPaper(){for(const w of document.querySelectorAll('.pw')){const p=w.firstElementChild;if(!p||p.classList.contains('pwz'))continue;if(!w.querySelector(':scope>.pwz'))w.insertAdjacentHTML('beforeend','<button type="button" class="pwz" title="Vorschau groß anzeigen">🔍 Vergrößern</button>');const s=Math.min(1,w.clientWidth/p.offsetWidth);p.style.transform=`scale(${s})`;p.style.setProperty('--s',s);w.style.height=p.offsetHeight*s+'px'}}
@@ -2482,7 +2483,7 @@ const FSPS=['Nein','LE','ES','SQ','HK','SE','GG','KM'];
 /* 17.12. abends: Einladung Beratungstag, Missbilligung, Sonderurlaub, Kurswechsel */
 const tMin=v=>{const m=/^(\d\d?):(\d\d)/.exec(v||'');return m?+m[1]*60+ +m[2]:null};
 const mTxt=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
-function ebtSlots(d){const a=tMin(d.beg),e=tMin(d.end),du=Math.max(5,+d.dauer||20),ab=Math.max(0,+d.abst||0),pv=tMin(d.pvon),pb=tMin(d.pbis),R=[];if(a==null||e==null||e<=a)return R;
+function ebtSlots(d){const a=tMin(d.beg),e=tMin(d.end),du=Math.max(5,+d.dauer||20),ab=Math.max(0,+d.abst||0),pv=d.pause?tMin(d.pvon):null,pb=d.pause?tMin(d.pbis):null,R=[];if(a==null||e==null||e<=a)return R;
   for(let t=a;t+du<=e&&R.length<60;){if(pv!=null&&pb!=null&&pb>pv&&t<pb&&t+du>pv){t=pb;continue}R.push(mTxt(t)+' – '+mTxt(t+du)+' Uhr');t+=du+ab}return R}
 const EBTZR='8:00 – 10:00 Uhr\n10:00 – 12:00 Uhr\n12:00 – 13:00 Uhr Mittagspause\n13:00 – 15:00 Uhr\n15:00 – 18:00 Uhr';
 const SUART=[['mandat','Mandatsurlaub gemäß § 74 (3) LBG'],['amt','Wahrnehmung amtlicher Termine i. S. d. § 25 (1) FrUrlV, soweit nicht privat veranlasst (amtliche Ladung ist beigefügt)'],['pfl','Erfüllung allgemeiner staatsbürgerlicher Pflichten gemäß § 29 (2) TV-L'],['p33','wichtige persönliche Gründe gemäß § 33 FrUrlV i. V. m. § 29 (1) und (3) TV-L'],['p34','wichtige persönliche Gründe gemäß § 34 FrUrlV i. V. m. § 29 (1) und (3) TV-L (Zuständigkeit Bezirksregierung)'],['sonst','Sonstiges (z. B. §§ 28, 29 FrUrlV)']];
@@ -2732,10 +2733,10 @@ const FORMS={
    return{t,B,sl:'',datum:d.datum}}},
 
  ebt:{l:'Einladung zum Beratungstag',d:'Eltern-Schüler-Beratungstag: Zeiträume oder feste Termine zum Ankreuzen',
-  init:()=>({klasse:'',tag:'',art:'zr',zr:EBTZR,beg:'08:00',end:'15:30',dauer:'20',abst:'5',pvon:'11:30',pbis:'12:30',mehr:true,nein:true,sopaed:true,sl:true,slname:FSL,lk:'',lk2:'',bis:'',datum:todayISO()}),
+  init:()=>({klasse:'',tag:'',art:'zr',zr:EBTZR,beg:'08:00',end:'15:30',dauer:'20',abst:'5',pause:true,pvon:'11:30',pbis:'12:30',mehr:true,nein:true,sopaed:true,sl:true,slname:FSL,lk:'',lk2:'',bis:'',datum:todayISO()}),
   steps:[
    {t:'Termin',f:[['klasse','Klasse','text',{req:1,ex:'z. B. 7b'}],['tag','Datum des Beratungstags','date',{req:1}],['art','Wie sollen die Eltern wählen?','chips',{ch:[['zr','Zeiträume ankreuzen'],['tm','Feste Termine wählen']],hint:'Zeiträume: Die Eltern kreuzen an, wann sie können, und Sie teilen den Termin zu. Feste Termine: Die Eltern kreuzen einen oder mehrere Gesprächstermine an.'}],['dauer','Dauer eines Gesprächs (Minuten)','num',{ex:'z. B. 20'}],['datum','Datum des Schreibens','date',{req:1}]]},
-   {t:'Zeiten',f:[['zr','Zeiträume (einer pro Zeile)','area',{show:d=>d.art==='zr',rows:6,hint:'Zeilen mit „Pause“ erscheinen ohne Ankreuzkästchen.'}],['beg','Erster Termin beginnt um','time',{show:d=>d.art==='tm'}],['end','Letzter Termin endet spätestens um','time',{show:d=>d.art==='tm'}],['abst','Pause zwischen zwei Terminen (Minuten)','num',{show:d=>d.art==='tm',ex:'z. B. 5'}],['pvon','Mittagspause von','time',{show:d=>d.art==='tm'}],['pbis','Mittagspause bis','time',{show:d=>d.art==='tm'}],['mehr','Eltern dürfen mehrere Wunschtermine ankreuzen','chk',{show:d=>d.art==='tm'}],['nein','Ankreuzfeld „Ich nehme nicht teil, aber mein Kind kommt“','chk']]},
+   {t:'Zeiten',f:[['zr','Zeiträume (einer pro Zeile)','area',{show:d=>d.art==='zr',rows:6,hint:'Zeilen mit „Pause“ erscheinen ohne Ankreuzkästchen (nur wenn „Mittagspause einplanen“ angehakt ist).'}],['beg','Erster Termin beginnt um','time',{show:d=>d.art==='tm'}],['end','Letzter Termin endet spätestens um','time',{show:d=>d.art==='tm'}],['abst','Pause zwischen zwei Terminen (Minuten)','num',{show:d=>d.art==='tm',ex:'z. B. 5'}],['pause','Mittagspause einplanen','chk'],['pvon','Mittagspause von','time',{show:d=>d.art==='tm'&&d.pause}],['pbis','Mittagspause bis','time',{show:d=>d.art==='tm'&&d.pause}],['mehr','Eltern dürfen mehrere Wunschtermine ankreuzen','chk',{show:d=>d.art==='tm'}],['nein','Ankreuzfeld „Ich nehme nicht teil, aber mein Kind kommt“','chk']]},
    {t:'Absender',f:[['lk','Klassenleitung (Name)','text',{req:1,ex:'z. B. M. Mustermann'}],['lk2','2. Klassenleitung (Name)','text',{ex:'z. B. A. Beispiel'}],['sl','Unterschriftszeile für die Schulleitung','chk'],['slname','Name der Schulleitung','text',{show:d=>d.sl}],['sopaed','Hinweis: Sonderpädagogen können teilnehmen','chk'],['bis','Rückmeldung bis','date',{}]]}],
   out(d,m){
    const kl=H(v(opt0(d.klasse),'Klasse'),m),tg=H(v(dNum(d.tag),'Datum'),m),du=opt0(d.dauer)||'15–20',B=[],t='Einladung zum Eltern-Schüler-Beratungstag',tm=d.art==='tm';
@@ -2747,7 +2748,7 @@ const FORMS={
    B.push(`<p>Bitte geben Sie den unteren Abschnitt ${d.bis?'bis zum '+esc(dKurz(d.bis)):'möglichst bald'} ausgefüllt zurück. Wir danken Ihnen für Ihre Mitarbeit und Unterstützung.</p>`);
    const kln=[d.lk,d.lk2].map(opt0).filter(Boolean);
    B.push(`<p>Mit freundlichen Grüßen</p>${fSigs([...(d.sl?[['',esc(opt0(d.slname)||'')+' · Schulleitung']]:[]),...(kln.length?kln:[H(v('','Klassenleitung'),m)]).map(n=>['',`${n} · Klassenleitung ${kl}`])])}`);
-   const S=tm?ebtSlots(d).map(x=>[x,1]):lns(d.zr).map(x=>[x,!/pause/i.test(x)]);
+   const S=tm?ebtSlots(d).map(x=>[x,1]):lns(d.zr).filter(x=>d.pause||!/pause/i.test(x)).map(x=>[x,!/pause/i.test(x)]);
    const grid=S.length?`<div class="slots${tm?'':' s1'}">${S.map(([x,b])=>b?`<div class="cb"><i></i>${esc(x)}</div>`:`<div class="cb np"><i></i><span>${esc(x)}</span></div>`).join('')}</div>`:`<p>${H(v('',tm?'Termine (Beginn und Ende eintragen)':'Zeiträume eintragen'),m)}</p>`;
    const sl=fSlip('RÜCKMELDUNG',`${fSigs([['','Vor- und Nachname des Kindes'],['','Klasse '+kl]],'ss')}<p style="margin-top:3mm">${tm?`Wir kommen am ${tg} zu ${d.mehr?'einem der angekreuzten Termine':'dem angekreuzten Termin'} zum Beratungsgespräch${d.mehr?' (bitte alle passenden Termine ankreuzen)':''}:`:`Ich habe den Elternbrief zum Eltern-Schüler-Beratungstag gelesen und kann am ${tg} zu folgenden Zeiten teilnehmen (bitte <b>alle</b> Möglichkeiten ankreuzen):`}</p>${grid}${d.nein?`<div class="cb" style="margin-top:2mm"><i></i>Nein, ich nehme an diesem Gespräch nicht teil, aber mein Kind kommt zum ${tm?'angekreuzten':'genannten'} Termin.</div>`:''}${fSigs([['','Ort, Datum'],['','Unterschrift der/des Erziehungsberechtigten',1]],'ss')}`);
    return{t,B,sl,datum:d.datum}}},
@@ -2775,10 +2776,10 @@ const FORMS={
   steps:[
    {t:'Lehrkraft',f:[['name','Vor- und Zuname','text',{req:1,ex:'z. B. M. Mustermann'}],['amt','Dienst- / Amtsbezeichnung','text',{ex:'z. B. Lehrerin, StR, Lehrkraft im Tarifbeschäftigtenverhältnis'}],['sf','Schulform','text',{}],['akz','Aktenzeichen (Dezernat / Kennziffer / Personalaktennummer)','text',{ex:'z. B. 47.12-1234'}],['an','Antrag an','chips',{ch:[['sl','die Schulleitung'],['sa','das Schulamt'],['br','die Bezirksregierung']],hint:'Bei Sonderurlaub nach § 34 FrUrlV ist die Bezirksregierung zuständig. Der Antrag geht immer auf dem Dienstweg über die Schulleitung.'}],['dez','Dezernat 47.','text',{show:d=>d.an==='br',ex:'z. B. 2'}]]},
    {t:'Urlaub',f:[['von','Urlaub vom','date',{req:1}],['bis','bis einschließlich','date',{}],['zeitx','Uhrzeit oder Stunden (falls nur ein Teil des Tages)','text',{ex:'z. B. 3. bis 6. Stunde'}],['anlass','Anlass','area',{req:1,rows:3,ex:'z. B. Hochzeit meiner Schwester'}],['art','Es handelt sich um','chips',{ch:SUART.map(([k,l])=>[k,l.replace(/ \(.*$/,'')])}]]},
-   {t:'Weitere Angaben',f:[['bisher','Ich habe im laufenden Kalenderjahr schon Sonderurlaub erhalten','chk'],['tage','Anzahl der Tage (ohne Mandatsurlaub)','num',{show:d=>d.bisher,ex:'z. B. 2'}],['fort','Falls nach § 33 FrUrlV nicht möglich: Sonderurlaub nach § 34 FrUrlV ohne Besoldung/Entgelt','chk'],['begr','Weitere Begründung','area',{rows:3,ex:'z. B. Die Feier findet in Polen statt, die Anreise dauert einen Tag.'}],['sb','Hinweis Schwerbehinderung','chips',{ch:[['nein','kein Hinweis'],['sb','schwerbehinderter Mensch'],['gl','gleichgestellt']]}],['rs','Rückseite „Genehmigung“ mitdrucken','chk'],['datum','Datum des Antrags','date',{req:1}]]}],
+   {t:'Weitere Angaben',f:[['bisher','Ich habe im laufenden Kalenderjahr schon Sonderurlaub erhalten','chk'],['tage','Anzahl der Tage (ohne Mandatsurlaub)','num',{show:d=>d.bisher,ex:'z. B. 2'}],['fort','Falls nach § 33 FrUrlV nicht möglich: Sonderurlaub nach § 34 FrUrlV ohne Besoldung/Entgelt','chk'],['begr','Weitere Begründung','area',{rows:3,ex:'z. B. Die Feier findet in Polen statt, die Anreise dauert einen Tag.'}],['sb','Hinweis Schwerbehinderung','chips',{ch:[['nein','kein Hinweis'],['sb','schwerbehinderter Mensch'],['gl','gleichgestellt']]}],['rs','Seite 2 „Genehmigung“ mitdrucken','chk'],['datum','Datum des Antrags','date',{req:1}]]}],
   out(d,m){
    const B=[],t='Antrag auf Genehmigung von Sonderurlaub bzw. Arbeitsbefreiung',zr=d.von?(dNum(d.von)+(d.bis&&d.bis!==d.von?' bis '+dNum(d.bis):'')+(opt0(d.zeitx)?', '+String(d.zeitx).trim():'')):'';
-   B.push(`<h1 class="bt" style="font-size:17pt">${t}</h1><p class="fsub" style="text-transform:none;letter-spacing:0">(§§ 25, 33/34 FrUrlV; § 29 TV-L; § 74 LBG) · in doppelter Ausfertigung einreichen</p>`);
+   B.push(`<h1 class="bt" style="font-size:17pt">${t}</h1><p class="fsub" style="text-transform:none;letter-spacing:0">(§§ 25, 33/34 FrUrlV; § 29 TV-L; § 74 LBG) · in doppelter Ausfertigung einreichen${d.rs?' · Seite 1/2':''}</p>`);
    B.push(fxT([fxRow('1.5fr 1.3fr 1fr',[['Vor- und Zuname der Lehrkraft',H(v(opt0(d.name),'Name'),m)],['Dienst- / Amtsbezeichnung',esc(opt0(d.amt))],['Schulform',esc(opt0(d.sf))]]),
      fxRow('1.5fr 1fr',[['Anschrift der Schule','Wilhelm-Ferdinand-Schüßler-Tagesschule, Rather Kreuzweg 21, 40472 Düsseldorf'],['Aktenzeichen (Dez. / Kennz. / PA-Nr.)',esc(opt0(d.akz))]]),
      fxRow('1fr',[['Antrag an (auf dem Dienstweg)',`<span class="xbs">${xbx(d.an==='sl','die Schulleitung')}${xbx(d.an==='sa','das Schulamt')}${xbx(d.an==='br','die Bezirksregierung, Dezernat 47.'+(d.an==='br'&&opt0(d.dez)?opt0(d.dez):'___')+', Postfach 30 08 65, 40408 Düsseldorf')}</span>`]]),
@@ -2795,10 +2796,10 @@ const FORMS={
    B.push(`<div class="fint"><b>SCHULLEITUNG</b>${fxT([fxRow('1fr',[['Gesehen und mit Stellungnahme weitergeleitet (Stempel der Dienststelle + Unterschrift der Leitung)','&nbsp;<br>&nbsp;']])])}</div>`);
    return{t,B,sl:'',datum:d.datum}},
   out2(d,m){if(!d.rs)return null;const B=[],t='Genehmigung Sonderurlaub';
-   B.push(`<h1 class="bt" style="font-size:17pt">Antrag auf Genehmigung von Sonderurlaub bzw. Arbeitsbefreiung</h1><p class="fsub" style="text-transform:none;letter-spacing:0">Rückseite · wird von der Genehmigungsbehörde ausgefüllt</p>`);
+   B.push(`<h1 class="bt" style="font-size:17pt">Antrag auf Genehmigung von Sonderurlaub bzw. Arbeitsbefreiung</h1><p class="fsub" style="text-transform:none;letter-spacing:0">Seite 2/2 · wird von der Genehmigungsbehörde ausgefüllt</p>`);
    B.push(fxT([fxRow('1.4fr 1fr',[['Genehmigungsbehörde (Stempel)','&nbsp;<br>&nbsp;<br>&nbsp;'],['Ort, Datum','&nbsp;']])]));
    B.push(`<p>Sehr geehrte(r) Frau / Herr ${opt0(d.name)?esc(opt0(d.name)):'______________________'},</p>`);
-   B.push(`<div class="xbl suw"><div>${xbx(false,'Aufgrund Ihres umseitigen Antrags gewähre ich Ihnen für die Zeit / den Zeitraum ______________________ Urlaub gemäß')}</div>${['§ 74 (3) LBG bzw. § 29 (2) TV-L als Mandatsträger','§ 25 (1) FrUrlV bzw. § 29 (2) TV-L zur Wahrnehmung amtlicher Termine','§ 33 FrUrlV bzw. § 29 (1) TV-L aus wichtigen persönlichen Anlässen','§ 33 FrUrlV bzw. § 29 (3) Satz 1 TV-L aus einem sonstigen dringenden Fall','§ 34 FrUrlV bzw. § 29 (3) Satz 2 TV-L unter Fortfall der Besoldung / des Entgelts','__________________________________________'].map(x=>`<div style="margin-left:8mm">${xbx(false,x)}</div>`).join('')}<div>${xbx(false,'Die Genehmigung erfolgt mit der Auflage:')}<br>&nbsp;</div><div>${xbx(false,'Der umseitige Antrag kann nicht bearbeitet werden, da er nicht ordnungsgemäß ausgefüllt vorgelegt wurde (fehlende Angaben / Anlagen).')}</div><div>${xbx(false,'Ihrem Antrag kann leider nicht entsprochen werden.')}<br>Begründung:<br>&nbsp;<br>&nbsp;</div></div>`);
+   B.push(`<div class="xbl suw"><div>${xbx(false,'Aufgrund Ihres Antrags (Seite 1/2) gewähre ich Ihnen für die Zeit / den Zeitraum ______________________ Urlaub gemäß')}</div>${['§ 74 (3) LBG bzw. § 29 (2) TV-L als Mandatsträger','§ 25 (1) FrUrlV bzw. § 29 (2) TV-L zur Wahrnehmung amtlicher Termine','§ 33 FrUrlV bzw. § 29 (1) TV-L aus wichtigen persönlichen Anlässen','§ 33 FrUrlV bzw. § 29 (3) Satz 1 TV-L aus einem sonstigen dringenden Fall','§ 34 FrUrlV bzw. § 29 (3) Satz 2 TV-L unter Fortfall der Besoldung / des Entgelts','__________________________________________'].map(x=>`<div style="margin-left:8mm">${xbx(false,x)}</div>`).join('')}<div>${xbx(false,'Die Genehmigung erfolgt mit der Auflage:')}<br>&nbsp;</div><div>${xbx(false,'Der Antrag (Seite 1/2) kann nicht bearbeitet werden, da er nicht ordnungsgemäß ausgefüllt vorgelegt wurde (fehlende Angaben / Anlagen).')}</div><div>${xbx(false,'Ihrem Antrag kann leider nicht entsprochen werden.')}<br>Begründung:<br>&nbsp;<br>&nbsp;</div></div>`);
    B.push(`<p>Mit freundlichen Grüßen</p>${fSigs([['','Schule / ZfsL'],['','Im Auftrag · Bezirksregierung Düsseldorf']])}`);
    return{t,B,sl:'',datum:d.datum}}},
 
@@ -2814,7 +2815,7 @@ const FORMS={
    const n=d.leer?Math.max(R.length+3,12):R.length;
    B.push(`<table class="zkt"><tr><th>Name</th><th>Vorname</th><th>von</th><th>nach</th></tr>${Array.from({length:n},(_,i)=>{const r=R[i];return r?`<tr><td>${esc(opt0(r.n))}</td><td>${esc(opt0(r.v))}</td><td>${Z[r.w][0]}</td><td>${Z[r.w][1]}</td></tr>`:'<tr><td>&nbsp;</td><td></td><td></td><td></td></tr>'}).join('')}</table>`+(R.length?'':`<p>${H(v('','Schüler/innen eintragen'),m)}</p>`));
    B.push(fSigs([[esc(dNum(d.datum)),'Datum'],['','Unterschrift Klassenlehrkraft',1]]));
-   return{t,B,sl:'',datum:d.datum}}},
+   return{t,B,sl:'',datum:d.datum,side:false}}},
 
  fm:{l:'Fördermittel beantragen',d:'Antrag an den Förderverein',
   init:()=>({ant:'',iban:'',fuer:'',was:'',grund:'',summe:'',basis:'',verbl:'',zust:'',datum:todayISO()}),
@@ -2875,7 +2876,7 @@ function fPapersOf(id,d,m){if(FORMS[id].outs)return FORMS[id].outs(d,m).map(o=>s
     const L=['','fz1','fz1 fz2','fz1 fz2 fz3','fz1 fz2 fz3 fz4','fz1 fz2 fz3 fz4 fz5','fz1 fz2 fz3 fz4 fz5 fz6'];let h='';
     for(const z of L){h=sheet({blocks:o.B.map(x=>`<div class="blk"><div class="fz ${z}">${x}</div></div>`),sl:o.sl,adr:o.adr||[],ftt:o.t,datum:o.datum||todayISO(),mark:m});if(!/Seite 1 von/.test(h))break}
     return h}
-  return sheet({blocks:o.B.map(x=>`<div class="blk">${x.replace(/(§|Abs\.|Nr\.|Satz) (?=\d)/g,'$1&nbsp;')}</div>`),sl:o.sl,adr:o.adr||[],ftt:o.t,datum:o.datum||todayISO(),mark:m})+p2}
+  return sheet({blocks:o.B.map(x=>`<div class="blk">${x.replace(/(§|Abs\.|Nr\.|Satz) (?=\d)/g,'$1&nbsp;')}</div>`),sl:o.sl,adr:o.adr||[],ftt:o.t,datum:o.datum||todayISO(),mark:m,side:o.side!==false})+p2}
 function foprev(){foSamR();const p=$('fopaper');if(p){p.innerHTML=fo.id?`<div class="papers">${fPapers()}</div>`:'<p class="muted" style="padding:20px">Bitte links ein Formular auswählen.</p>';fitPaper()}if(fo.mode!=='p'&&$('fosteps'))fosteps()}
 function fosteps(){const S=FSTEPS();let ok=true;$('fosteps').innerHTML=S.map((n,i)=>{const can=fo.id&&(ok||i<=fo.step);if(i<S.length-1&&fCheck(i))ok=false;return`<button type="button" data-fs="${i}" class="${i===fo.step?'on':i<fo.step?'done':''}" ${can?'':'disabled'}><b>${i+1}</b><span>${esc(n)}</span></button>`}).join('');const on=$('fosteps').querySelector('.on');if(on){const r=on.getBoundingClientRect(),c=$('fosteps').getBoundingClientRect();$('fosteps').scrollLeft+=r.left-c.left-(c.width-r.width)/2}}
 function forender(){
@@ -3080,7 +3081,7 @@ function nsSheet(){
   if(NS.ab)B.push(blk(`<h3 class="lh3">Begründung der Abweichung vom Bewertungsschema</h3><p style="margin:0">${NS.abW.trim()?esc(NS.abW.trim()).replace(/\n/g,'<br>'):'<span class="ph">(Begründung)</span>'}</p>`));
   const sg=(w,d)=>`<div class="sigs lkl" style="margin-top:12mm"><div style="flex:0 0 32mm">${d?`<i>${heute}</i><span>Datum</span>`:''}</div><div style="flex:0 0 75mm;max-width:none"><i></i><span>Unterschrift ${w}</span></div></div>`;
   B.push(blk(sg('Fachlehrkraft',1)+sg('Schulleitung',0)));/* 17.12.: Datum nur bei der Fachlehrkraft */
-  return sheet({blocks:B,sl:'',adr:[],ftt:'Klassenarbeit Nr. '+NS.nr,datum:todayISO(),mark:false});
+  return sheet({blocks:B,sl:'',adr:[],ftt:'Klassenarbeit Nr. '+NS.nr,datum:todayISO(),mark:false,side:false});/* 17.12.: intern – ohne Infoleiste */
 }
 $('nsbox').addEventListener('input',e=>{const k=e.target.dataset.ns;if(!k)return;NS[k]=e.target.value;nsRender()});
 $('nsbox').addEventListener('change',e=>{const k=e.target.dataset.ns;if(!k)return;NS[k]=e.target.value;nsRender()});
@@ -3165,7 +3166,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20261217211851', later=false;
+  var APPV='20261217212330', later=false;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
