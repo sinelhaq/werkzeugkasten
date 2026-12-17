@@ -99,8 +99,8 @@ mark{background:var(--head);color:#fff;border-radius:6px;padding:1px 6px}
 mark.g{background:#00aa1e}
 .row2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px}
 /* 17.12.: Aktionsknöpfe schlanker (Lehrkraft: nicht so klobig) */
-.row2>button{min-height:36px;padding:5px 13px;font-size:15px;border-radius:8px;flex:0 0 auto}.row2>button.ghost{border-width:1px}
-@media (max-width:520px){.row2>button{min-height:34px;padding:4px 11px;font-size:14px;border-radius:8px}}.row2+.row2{margin-top:8px}
+.row2>button{min-height:32px;padding:4px 12px;font-size:14px;font-weight:400;line-height:1.2;border-radius:7px;flex:0 0 auto;gap:5px}.row2>button.ghost{border-width:1px}.row2>button svg{width:15px;height:15px}
+@media (max-width:520px){.row2>button{min-height:32px;padding:4px 11px;font-size:14px}}.row2+.row2{margin-top:8px}
 textarea{font:inherit;font-size:16px;font-weight:500;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:10px 12px;border-radius:10px;resize:vertical;line-height:1.5;min-height:46px;width:100%}
 textarea:focus-visible{outline:3px solid #ffa800;outline-offset:2px}
 .steps{display:flex;gap:6px;padding:12px;overflow-x:auto}
@@ -3028,7 +3028,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20261217161003', later=false;
+  var APPV='20261217161922', later=false;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
