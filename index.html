@@ -79,7 +79,7 @@ tr.hit td{background:light-dark(#e3f2fb,#12344d)}
 @media(max-width:520px){.ctl{grid-template-columns:repeat(2,minmax(0,1fr))}th,td{padding:9px 6px}td.pc,th.pc{display:none}}
 
 /* Menü */
-.hero{padding-block:32px 96px;text-align:center}
+.hero{padding-block:32px 62px;text-align:center}
 .hero .logo{width:clamp(150px,28vw,230px);padding:12px;border-radius:18px;margin:0 auto 18px;display:block}
 .hero p{margin:0 auto}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:-64px}
@@ -418,7 +418,7 @@ a.tile:hover{border-color:var(--c)}
 
 /* 17.12.: Startmenü am Computer reduziert – flache Kacheln, ab 1100 px drei Spalten */
 @media(min-width:821px){
- .hero{padding-block:26px 84px}.hero .logo{width:150px;padding:9px;border-radius:14px;margin-bottom:12px}
+ .hero{padding-block:26px 50px}.hero .logo{width:150px;padding:9px;border-radius:14px;margin-bottom:12px}
  .tiles{gap:14px;margin-top:-56px}
  .tiles .tile{padding:15px 18px;gap:4px 12px;border-radius:14px}
  .tiles .tile h2{font-size:20px;gap:12px}
@@ -2605,7 +2605,7 @@ const FORMS={
    if(!D.length)D.push({t:'Ordnungsmaßnahme',B:[`<p>${H(v('','Schriftstück auswählen'),m)}</p>`],datum:todayISO()});
    return D}},
  kpf:{l:'Einladung zur Klassenpflegschaft',d:'Brief an die Eltern mit Tagesordnung und Rückmeldung',
-  init:()=>({nr:'1',sj:sjahr(todayISO()),klasse:'',tag:'',zeit:'',raum:'',datum:todayISO(),top:[...KPFBASE],extra:'',spf:true,spfzeit:'18:15',spfort:'in der Mensa',lk:'',lk2:'',sl:true,slname:FSL,bis:''}),
+  init:()=>({nr:'1',sj:sjahr(todayISO()),klasse:'',tag:'',zeit:'',raum:'',datum:todayISO(),top:[],extra:'',spf:true,spfzeit:'18:15',spfort:'in der Mensa',lk:'',lk2:'',sl:true,slname:FSL,bis:''}),
   steps:[
    {t:'Termin',f:[['nr','Sitzung','chips',{ch:[['1','1. Sitzung'],['2','2. Sitzung'],['3','3. Sitzung'],['4','4. Sitzung']]}],['klasse','Klasse','text',{req:1,ex:'z. B. 7b'}],['sj','Schuljahr','text',{req:1,ex:'z. B. 2026/27'}],['tag','Datum der Sitzung','date',{req:1}],['zeit','Uhrzeit','time',{req:1}],['raum','Raum','text',{ex:'z. B. 2.04'}],['datum','Datum des Schreibens','date',{req:1}]]},
    {t:'Tagesordnung',f:[['top','Tagesordnung (antippen)','multi',{ch:KPFTOP.map(x=>[x,x]),hint:'Die ersten fünf Punkte sind die üblichen Punkte der Schule. Weitere Themen einfach dazu antippen.'}],['extra','Weitere Punkte (ein Punkt pro Zeile)','area',{ex:'z. B.\nKlassenfahrt\nPraktikum'}],['spf','Hinweis auf die Schulpflegschaftssitzung im Anschluss','chk'],['spfzeit','Uhrzeit der Schulpflegschaft','time',{show:d=>d.spf}],['spfort','Ort der Schulpflegschaft','text',{show:d=>d.spf,ex:'z. B. in der Mensa'}]]},
@@ -3042,7 +3042,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20261217173135', later=false;
+  var APPV='20261217173813', later=false;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
