@@ -317,7 +317,7 @@ body.zpadon{padding-bottom:190px}
 .lnk{background:none;border:0;padding:0;min-height:0;color:var(--blue);text-decoration:underline;font:inherit;cursor:pointer}.flab{display:block;font-weight:600;margin:0 0 6px}
 .fsrow{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:0 0 10px;padding:0 0 10px;border-bottom:1px solid var(--line)}.fsrow>b{flex:1 1 130px;overflow-wrap:anywhere}.fsrow .fsn{flex:0 0 76px;width:76px}.fsrow .fsb{flex:3 1 200px;min-width:0}.fsrow .chk{flex:0 0 auto;white-space:nowrap;margin:0}.fsrow .chk input{width:22px;height:22px;flex:none}.fsrow .brm{flex:0 0 auto;min-height:40px;padding:4px 12px}.fsrow .fsw{flex:1 1 100%;order:1;margin-top:2px;max-width:none}.fsrow .fsw span{font-size:14px;font-weight:600;display:block;margin-bottom:4px}.fsrow .fsw input{width:100%;max-width:420px}
 .paper .slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2mm 2mm;margin:2mm 0 1mm}.paper .slots.s1{grid-template-columns:1fr;max-width:95mm;margin-left:10mm}.paper .slots .cb{margin:0;font-size:.92em;white-space:nowrap}.paper .slots .cb.np i{visibility:hidden}.paper .slots .cb.np span{font-style:italic;color:#555}
-.paper .mbx{white-space:normal;line-height:1.45}.paper .suw>div{margin:0 0 1.6mm}.paper .suw .sux{display:block;font-size:.85em;color:#333;margin:.6mm 0 0 6.5mm}
+.paper .mbx{white-space:normal;line-height:1.45}.paper .satg{display:grid;grid-template-columns:repeat(5,1fr);gap:.3mm 2mm;margin:1mm 0 2.5mm;font-size:10pt;font-variant-numeric:tabular-nums}.paper .satg.sg6{font-size:9pt;gap:0 2mm}.paper .satg.sg7{grid-template-columns:repeat(7,1fr)}.paper .satg span::before{content:'• ';color:#6b8299}.paper .salns i{display:block;height:7mm;border-bottom:.3mm solid #9fb3c6}.paper .sapt td{height:6.5mm;font-size:9.5pt}.paper .sack>div{margin:0 0 1mm;font-size:10pt}.paper .suw>div{margin:0 0 1.6mm}.paper .suw .sux{display:block;font-size:.85em;color:#333;margin:.6mm 0 0 6.5mm}
 .paper .zkt{width:100%;border-collapse:collapse;margin:3mm 0 2mm;font-size:10.5pt}.paper .zkt th{text-align:left;font:600 9pt 'Fira Sans',sans-serif;color:#0b2a4a;border-bottom:.4mm solid #0b2a4a;padding:1.2mm 2mm}.paper .zkt td{border-bottom:.25mm solid #9fb3c8;padding:1.6mm 2mm;height:5.2mm}
 .zwrow input{flex:1 1 120px;min-width:0}.zwrow select{flex:1 1 170px;min-height:40px}
 .paper .fsub{font:600 10pt 'Fira Sans',sans-serif;color:#007fcb;letter-spacing:.06em;text-transform:uppercase;margin:-1mm 0 3mm}
@@ -2489,6 +2489,40 @@ const EBTZR='8:00 – 10:00 Uhr\n10:00 – 12:00 Uhr\n12:00 – 13:00 Uhr Mittag
 const SUART=[['mandat','Mandatsurlaub gemäß § 74 (3) LBG'],['amt','Wahrnehmung amtlicher Termine i. S. d. § 25 (1) FrUrlV, soweit nicht privat veranlasst (amtliche Ladung ist beigefügt)'],['pfl','Erfüllung allgemeiner staatsbürgerlicher Pflichten gemäß § 29 (2) TV-L'],['p33','wichtige persönliche Gründe gemäß § 33 FrUrlV i. V. m. § 29 (1) und (3) TV-L'],['p34','wichtige persönliche Gründe gemäß § 34 FrUrlV i. V. m. § 29 (1) und (3) TV-L (Zuständigkeit Bezirksregierung)'],['sonst','Sonstiges (z. B. §§ 28, 29 FrUrlV)']];
 const ZKW=[['mge','Mathe-G','Mathe-E'],['meg','Mathe-E','Mathe-G'],['ege','Englisch-G','Englisch-E'],['eeg','Englisch-E','Englisch-G']];
 function zwRows(d){return d.R.map((r,i)=>`<div class="fsrow zwrow"><button type="button" class="ghost brm" data-zwrm="${i}" aria-label="Zeile entfernen" title="Zeile entfernen">✕</button><input data-zwn="${i}" value="${esc(r.n)}" placeholder="Name" aria-label="Name" autocomplete="off"><input data-zwv="${i}" value="${esc(r.v)}" placeholder="Vorname" aria-label="Vorname" autocomplete="off"><select data-zww="${i}" aria-label="Wechsel">${ZKW.map(([k,a,b])=>`<option value="${k}"${r.w===k?' selected':''}>${a} → ${b}</option>`).join('')}</select></div>`).join('')+`<button type="button" class="ghost" data-zwadd="1" style="min-height:36px;padding:4px 12px">+ Schüler/in hinzufügen</button>`}
+/* 17.12. spät: Schulabsentismus – BASS 12-51 Nr. 5 Ziff. 3; §§ 41, 43, 53, 126 SchulG NRW; §§ 31, 55, 111 OWiG. Bußgeldbehörde für die WFS (Hauptschule): Schulamt für die Landeshauptstadt Düsseldorf */
+const SABEH='Schulamt für die Landeshauptstadt Düsseldorf',WTK=['So','Mo','Di','Mi','Do','Fr','Sa'];
+const isoOf=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
+function saTage(d){const ref=dObj(d.datum)||new Date(),T=[],bad=[];
+  for(const tok of String(d.tage||'').split(/[\s,;]+|\bund\b/).map(x=>x.trim()).filter(Boolean)){
+    const m=/^(\d{1,2})\.(\d{1,2})\.?(\d{4}|\d{2})?$/.exec(tok);if(!m){bad.push(tok);continue}
+    const y=m[3]?(m[3].length===2?2000+ +m[3]:+m[3]):ref.getFullYear();let x=new Date(y,m[2]-1,+m[1]);
+    if(x.getMonth()!==m[2]-1||x.getDate()!==+m[1]){bad.push(tok);continue}
+    if(!m[3]&&x>ref)x=new Date(y-1,m[2]-1,+m[1]);
+    const iso=isoOf(x);if(!T.some(t=>t.iso===iso))T.push({iso,x})}
+  T.sort((a,b)=>a.x-b.x);const lim=new Date(ref);lim.setMonth(lim.getMonth()-6);
+  for(const t of T){t.alt=t.x<lim;t.we=t.x.getDay()%6===0;t.s=WTK[t.x.getDay()]+' '+dNum(t.iso)}
+  return{T,bad,lim:isoOf(lim)}}
+function saWarn(d){const{T,bad,lim}=saTage(d),R=[],a=T.filter(t=>t.alt),w=T.filter(t=>t.we);
+  if(bad.length)R.push(`Nicht erkannt: ${bad.join(', ')} – bitte jedes Datum als TT.MM.JJJJ eingeben.`);
+  if(w.length)R.push(`Achtung: ${w.map(t=>t.s).join(', ')} ${w.length===1?'ist ein Wochenendtag':'sind Wochenendtage'}.`);
+  if(a.length)R.push(`${a.length===1?'1 Tag liegt':a.length+' Tage liegen'} mehr als sechs Monate zurück (vor dem ${dNum(lim)}). ${a.length===1?'Dieser Tag ist':'Diese Tage sind'} verjährt (§§ 31 ff. OWiG) und ${a.length===1?'wird':'werden'} in der Anhörung weggelassen.`);
+  return R.join(' ')}
+function saAlter(d){const g=dObj(d.geb),r=dObj(d.datum)||new Date();if(!g)return null;let a=r.getFullYear()-g.getFullYear();if(r.getMonth()<g.getMonth()||(r.getMonth()===g.getMonth()&&r.getDate()<g.getDate()))a--;return a}
+const saGrid=(L,m)=>L.length?`<div class="satg${L.length>10?' sg6':''}${L.length>20?' sg7':''}">${L.map(t=>`<span>${esc(L.length>20?dNum(t.iso):t.s)}</span>`).join('')}</div>`:`<p>${H(v('','unentschuldigte Fehltage'),m)}</p>`;
+const SAK={t:{n:'Ihre Tochter',d:'Ihrer Tochter',a:'Ihre Tochter',p:'sie',P:'Sie',s:'Schülerin'},s:{n:'Ihr Sohn',d:'Ihrem Sohn',a:'Ihren Sohn',p:'er',P:'Er',s:'Schüler'},k:{n:'Ihr Kind',d:'Ihrem Kind',a:'Ihr Kind',p:'es',P:'Es',s:'Schülerin / Schüler'}};
+const SADOC=[['ges','1 · Einladung zum Gespräch'],['auf','2 · Schriftliche Aufforderung zum Schulbesuch'],['anh','3 · Anhörung im Bußgeldverfahren'],['zuf','4 · Letzte Aufforderung (zwangsweise Zuführung)'],['pro','Protokoll der Maßnahmen (intern)']];
+const SAZU={ein:'Einwurf-Einschreiben',pzu:'Mit Postzustellungsurkunde'};
+function saAn(d,m,du){if(du==='du')return`${d.kg==='t'?'Liebe':d.kg==='s'?'Lieber':'Hallo'} ${H(v(opt0(d.kind),'Name'),m)},`;if(du==='sie'){const nn=opt0(d.kind).split(/\s+/).pop();return`${d.kg==='t'?'Sehr geehrte Frau':d.kg==='s'?'Sehr geehrter Herr':'Guten Tag'} ${H(v(nn,'Name'),m)},`}
+  return d.anr==='eltern'?'Sehr geehrte Eltern,<br>sehr geehrte Erziehungsberechtigte,':`${d.anr==='herr'?'Sehr geehrter Herr':d.anr==='frau'?'Sehr geehrte Frau':'Sehr geehrte Familie'} ${H(v(opt0(d.anrName),'Nachname'),m)},`}
+function saAdr(d,kid){const z=SAZU[d.zust];return[...(z?[z]:[]),...(kid?[opt0(d.kind),opt0(d.adrs),opt0(d.adro)]:[opt0(d.adrn),opt0(d.adrs),opt0(d.adro)])].filter(Boolean)}
+function saSteps(d){const A=Object.fromEntries(FORMS.sab.all.map(f=>[f[0],f])),F=(k,o)=>o?[A[k][0],A[k][1],A[k][2],{...(A[k][3]||{}),...o}]:A[k],S=(t,ks)=>({t,f:ks.map(k=>Array.isArray(k)?F(...k):F(k))});
+  const doc=d.doc,s0=S('Schriftstück & Schüler/in',['doc','kind','kg','klasse',['geb',doc==='anh'?{req:1}:null]]),adr=S('Anschrift',['anr','anrName','adrn','adrs','adro',...(doc==='auf'||doc==='anh'||doc==='zuf'?['zust']:[])]);
+  const tg=S('Fehltage',[['tage',doc==='auf'||doc==='anh'||doc==='zuf'?{req:1}:null],...(doc==='anh'?['ferien']:[])]);
+  if(doc==='ges')return[s0,adr,tg,S('Gespräch',['gtag','gzeit','graum','gmit','gkind','absn','rolle','ruck','datum'])];
+  if(doc==='auf')return[s0,adr,tg,S('Aufforderung',['attest','hilfe','absn','slname','ruck','datum'])];
+  if(doc==='anh')return[s0,adr,tg,S('Anhörung',['wer','du','info','frist','gesp','slname','datum'])];
+  if(doc==='zuf')return[s0,adr,tg,S('Zuführung',['aufDat','zab','jug','slname','ruck','datum'])];
+  return[s0,S('Fehltage & Maßnahmen',['tage','bisher','absn','jug','datum'])]}
 const UBKOP=['Frau Dincklage','Herr Jacob','Ausbildungslehrkraft','alle Lehrkräfte, deren Unterricht von diesem Unterrichtsbesuch betroffen ist','Frau Friedrich (ABB)'];
 
 const lns2=v=>String(v||'').split(/\n+/).map(x=>x.trim()).filter(Boolean);
@@ -2732,7 +2766,7 @@ const FORMS={
    B.push(fSigs([['','Ort, Datum'],['','Unterschrift Lehramtsanwärter/in',1]]));
    return{t,B,sl:'',datum:d.datum}}},
 
- ebt:{l:'Einladung zum Beratungstag',d:'Eltern-Schüler-Beratungstag: Zeiträume oder feste Termine zum Ankreuzen',
+ ebt:{l:'Einladung zum Beratungstag (ESBT)',d:'Eltern-Schüler-Beratungstag: Zeiträume oder feste Termine zum Ankreuzen',
   init:()=>({klasse:'',tag:'',art:'zr',zr:EBTZR,beg:'08:00',end:'15:30',dauer:'20',abst:'5',pause:true,pvon:'11:30',pbis:'12:30',mehr:true,nein:true,sopaed:true,sl:true,slname:FSL,lk:'',lk2:'',bis:'',datum:todayISO()}),
   steps:[
    {t:'Termin',f:[['klasse','Klasse','text',{req:1,ex:'z. B. 7b'}],['tag','Datum des Beratungstags','date',{req:1}],['art','Wie sollen die Eltern wählen?','chips',{ch:[['zr','Zeiträume ankreuzen'],['tm','Feste Termine wählen']],hint:'Zeiträume: Die Eltern kreuzen an, wann sie können, und Sie teilen den Termin zu. Feste Termine: Die Eltern kreuzen einen oder mehrere Gesprächstermine an.'}],['dauer','Dauer eines Gesprächs (Minuten)','num',{ex:'z. B. 20'}],['datum','Datum des Schreibens','date',{req:1}]]},
@@ -2817,6 +2851,108 @@ const FORMS={
    B.push(fSigs([[esc(dNum(d.datum)),'Datum'],['','Unterschrift Klassenlehrkraft',1]]));
    return{t,B,sl:'',datum:d.datum,side:false}}},
 
+ sab:{l:'Schulabsentismus',d:'Gespräch, schriftliche Aufforderung, Anhörung im Bußgeldverfahren, Zuführung, Protokoll',
+  init:()=>({doc:'ges',kind:'',kg:'k',klasse:'',geb:'',anr:'eltern',anrName:'',adrn:'',adrs:'',adro:'',zust:'ein',tage:'',ferien:false,
+   gtag:'',gzeit:'',graum:'',gmit:[],gkind:true,absn:'',rolle:'Klassenleitung',ruck:true,bisher:'',attest:false,hilfe:true,
+   wer:'eltern',du:'du',info:true,frist:'',gesp:true,slname:FSL,aufDat:'',zab:'',jug:'',datum:todayISO()}),
+  get steps(){return saSteps(fo.id==='sab'?FDa():FORMS.sab.init())},
+  all:[
+   ['doc','Welches Schriftstück?','chips',{ch:SADOC,hint:'Reihenfolge nach BASS 12-51 Nr. 5: zuerst das Gespräch (erzieherische Einwirkung, § 53 Abs. 2 SchulG). Bleibt es ohne Erfolg, wird eine Ordnungsmaßnahme geprüft (§ 53 Abs. 3). Dann folgt die schriftliche Aufforderung mit Hinweis auf das Bußgeld. Die Anhörung kann direkt nach der ersten schriftlichen Aufforderung kommen. Zuständig für das Bußgeld ist bei uns das Schulamt für die Landeshauptstadt Düsseldorf. Alle Schritte im Protokoll festhalten.'}],
+   ['kind','Vor- und Nachname der Schülerin / des Schülers','text',{req:1,ex:'z. B. M. Mustermann'}],['kg','Das Kind ist','chips',{ch:[['t','Tochter'],['s','Sohn'],['k','ohne Angabe']]}],['klasse','Klasse','text',{req:1,ex:'z. B. 8c'}],
+   ['geb','Geburtsdatum','date',{hint:'Für die Anhörung Pflicht: Ab 14 Jahren wird die Schülerin / der Schüler selbst angehört.'}],
+   ['anr','Anrede der Eltern','chips',{ch:[['eltern','Sehr geehrte Eltern …'],['frau','Frau …'],['herr','Herr …'],['fam','Familie …']]}],['anrName','Nachname','text',{show:d=>d.anr!=='eltern',req:1,ex:'z. B. Mustermann'}],
+   ['adrn','Empfänger (Fensterumschlag)','text',{ex:'z. B. Familie Mustermann'}],['adrs','Straße und Hausnummer','text',{ex:'z. B. Musterweg 1'}],['adro','PLZ und Ort','text',{ex:'z. B. 40472 Düsseldorf'}],
+   ['zust','Versand','chips',{ch:[['','normaler Brief'],['ein','Einwurf-Einschreiben'],['pzu','Postzustellungsurkunde']],hint:'Die Bezirksregierung empfiehlt für die Anhörung Einwurf-Einschreiben oder Postzustellungsurkunde – so lässt sich der Zugang nachweisen. Für die Ankündigung der Zuführung: Postzustellungsurkunde.'}],
+   ['tage','Unentschuldigte Fehltage (ein Datum pro Zeile oder mit Komma)','area',{rows:5,ex:'z. B.\n03.11.2026\n04.11.2026\n10.11.2026',hint:'Nur ganze Tage, jeden Tag einzeln (keine Einzelstunden, keine Zeiträume). Die Tage werden sortiert und mit Wochentag ausgegeben. In der Anhörung müssen es genau die Tage sein, die später dem Schulamt gemeldet werden.',warn:saWarn}],
+   ['ferien','Die Fehltage hängen mit den Ferien zusammen (Ferienverlängerung)','chk'],
+   ['gtag','Gesprächstermin','date',{req:1}],['gzeit','Uhrzeit','time',{req:1}],['graum','Raum','text',{ex:'z. B. 116'}],
+   ['gmit','Außerdem nehmen teil','multi',{ch:[['Schulleitung','Schulleitung'],['Schulsozialarbeit','Schulsozialarbeit'],['Beratungslehrkraft','Beratungslehrkraft'],['Sonderpädagogik','Sonderpädagogik']]}],
+   ['gkind','Das Kind soll zum Gespräch mitkommen','chk'],
+   ['absn','Klassenleitung (Name)','text',{req:1,ex:'z. B. M. Mustermann'}],['rolle','Funktion','chips',{ch:[['Klassenleitung','Klassenleitung'],['Beratungslehrkraft','Beratungslehrkraft'],['Schulleitung','Schulleitung']]}],
+   ['ruck','Rückmeldeabschnitt anhängen','chk'],
+   ['bisher','Bisherige Maßnahmen (eine pro Zeile, mit Datum)','area',{rows:4,ex:'z. B.\n05.10.2026 Telefonat mit der Mutter\n14.10.2026 Gespräch mit Eltern und Schulsozialarbeit',hint:'Gespräche, Telefonate, Hausbesuche, Schulsozialarbeit, Ordnungsmaßnahmen. Das Schulamt fragt im Bußgeldantrag nach allen erzieherischen Maßnahmen und ihrer Wirkung.'}],
+   ['attest','Ab sofort ärztliches Attest bei Krankheit verlangen','chk',{hint:'Nur bei begründeten Zweifeln, ob wirklich Krankheit der Grund ist (§ 43 Abs. 2 SchulG), und nach Rücksprache mit der Schulleitung.'}],
+   ['hilfe','Hinweis auf Unterstützung (Klassenleitung, Schulsozialarbeit, Jugendamt)','chk'],
+   ['wer','Wer wird angehört?','chips',{ch:[['eltern','die Eltern'],['sch','die Schülerin / der Schüler (ab 14)'],['beide','beide']],hint:'Unter 14 Jahren: nur die Eltern. Ab 14 Jahren: die Schülerin / der Schüler selbst, die Eltern bekommen ein Informationsschreiben; sind die Eltern für das Fehlen verantwortlich, werden sie zusätzlich angehört. Bei Ferienverlängerung in der Regel die Eltern.',warn:d=>{const a=saAlter(d);if(a==null)return'';if(a<14&&d.wer!=='eltern')return`Die Schülerin / der Schüler ist erst ${a} Jahre alt. Unter 14 Jahren dürfen nur die Eltern angehört werden.`;if(a>=14&&d.wer==='eltern'&&!d.ferien)return`Die Schülerin / der Schüler ist ${a} Jahre alt. Ab 14 Jahren ist sie / er selbst anzuhören (§ 126 SchulG); die Eltern zusätzlich, wenn sie das Fehlen zu verantworten haben.`;return''}}],
+   ['du','Anrede der Schülerin / des Schülers','chips',{show:d=>d.wer!=='eltern',ch:[['du','du'],['sie','Sie']]}],
+   ['info','Informationsschreiben an die Eltern mitdrucken','chk',{show:d=>d.wer==='sch'}],
+   ['frist','Äußerung bis','date',{req:1,hint:'In der Regel 14 Tage.',warn:d=>d.frist&&d.datum&&(dObj(d.frist)-dObj(d.datum))/864e5<14?'Die Frist ist kürzer als 14 Tage. Die Bezirksregierung empfiehlt in der Regel 14 Tage.':''}],
+   ['gesp','Hinweis: persönliche Äußerung in der Schule möglich','chk'],
+   ['slname','Name der Schulleitung','text',{req:1}],
+   ['aufDat','Datum der schriftlichen Aufforderung (Schritt 2)','date',{req:1}],
+   ['zab','Regelmäßiger Schulbesuch spätestens ab','date',{hint:'Leer lassen für „spätestens ab dem dritten Unterrichtstag nach Zustellung dieses Schreibens“.'}],
+   ['jug','Jugendamt unterrichtet am','date',{hint:'Vor einer zwangsweisen Zuführung muss das Jugendamt unterrichtet werden (§ 41 Abs. 4 SchulG).'}],
+   ['datum','Datum des Schreibens','date',{req:1}]],
+  outs(d,m){
+   const K=SAK[d.kg]||SAK.k,nm=H(v(opt0(d.kind),'Name des Kindes'),m),kl=H(v(opt0(d.klasse),'Klasse'),m),gb=d.geb?' (geb. am '+esc(dNum(d.geb))+')':(d.doc==='anh'?' (geb. am '+H(v('','Geburtsdatum'),m)+')':''),{T}=saTage(d),TA=T.filter(t=>!t.alt),dat=esc(dNum(d.datum));
+   const P=(t,B,o={})=>({t,B,sl:o.sl||'',adr:o.adr||[],datum:d.datum,side:o.side,fit:true});
+   const sub=x=>`<p class="fsub" style="margin:0 0 1mm;text-transform:none;letter-spacing:0">${x}</p>`;
+   const sl=(name)=>H(v(opt0(name),'Name'),m);
+   const kenn=t=>d.ruck?fSlip('KENNTNISNAHME',`<p>Ich habe das Schreiben „${t}“ für <b>${nm}</b>, Klasse ${kl}, vom ${dat} zur Kenntnis genommen.</p>${fSigs([['','Ort, Datum'],['','Unterschrift der/des Erziehungsberechtigten',1]],'ss')}`):'';
+   const bis=lns(d.bisher);
+   if(d.doc==='ges'){const t='Einladung zu einem Gespräch',B=[];
+    B.push(sub('Erzieherische Einwirkung gemäß § 53 Abs. 2 SchulG NRW')+`<h1 class="bt">${t}</h1>`,`<p>${saAn(d,m)}</p>`);
+    B.push(`<p>${K.n} <b>${nm}</b>, Klasse ${kl}, hat in letzter Zeit ${T.length?'an folgenden Tagen ':'mehrfach '}unentschuldigt im Unterricht gefehlt${T.length?':':'.'}</p>`+(T.length?saGrid(T,m):''));
+    B.push(`<p>Der regelmäßige Schulbesuch ist für den Schulabschluss und die Zukunft Ihres Kindes sehr wichtig. Als Eltern sind Sie nach § 41 Abs. 1 SchulG NRW verpflichtet, dafür zu sorgen, dass Ihr Kind regelmäßig am Unterricht und an den verbindlichen Veranstaltungen der Schule teilnimmt. Ich möchte gemeinsam mit Ihnen${d.gkind?' und Ihrem Kind':''} über die Gründe für das Fehlen sprechen und überlegen, wie wir Ihr Kind unterstützen können. Deshalb lade ich Sie herzlich zu einem Gespräch ein:</p>`);
+    B.push(`<p class="fbox mbx" style="min-height:0;font-size:inherit;line-height:inherit"><b>${H(v(dLang(d.gtag),'Termin'),m)}</b>, ${H(v(d.gzeit?uhr(d.gzeit):'','Uhrzeit'),m)}${opt0(d.graum)?', Raum '+esc(opt0(d.graum)):''}${d.gmit.length?`<br>Außerdem nehmen teil: ${esc(d.gmit.join(', ').replace(/, ([^,]*)$/,' und $1'))}`:''}</p>`);
+    B.push(`<p>Wenn Sie den Termin nicht wahrnehmen können, melden Sie sich bitte umgehend in der Schule, damit wir einen anderen Termin vereinbaren können.</p>`);
+    B.push(`<p>Mit freundlichen Grüßen</p>${fSigs([['',`${sl(d.absn)} · ${esc(d.rolle)}${d.rolle==='Klassenleitung'&&opt0(d.klasse)?' '+esc(opt0(d.klasse)):''}`]])}`);
+    const s=d.ruck?fSlip('RÜCKMELDUNG',`<p>Gespräch am ${H(v(dNum(d.gtag),'Termin'),m)} über die Fehlzeiten von <b>${nm}</b>, Klasse ${kl}:</p><div class="cb"><i></i>Wir kommen zum Gespräch.</div><div class="cb"><i></i>Wir können nicht. Bitte rufen Sie uns an unter: ______________________</div>${fSigs([['','Ort, Datum'],['','Unterschrift der/des Erziehungsberechtigten',1]],'ss')}`):'';
+    return[P(t,B,{sl:s,adr:saAdr(d)})]}
+   if(d.doc==='auf'){const t='Schriftliche Aufforderung zum regelmäßigen Schulbesuch',B=[];
+    B.push(sub('gemäß § 41 SchulG NRW')+`<h1 class="bt" style="font-size:16pt">${t}</h1>`,`<p>${saAn(d,m)}</p>`);
+    B.push(`<p>${K.n} <b>${nm}</b>, Klasse ${kl}, hat an folgenden Tagen unentschuldigt im Unterricht gefehlt:</p>`+saGrid(T,m)+`<p>Unsere bisherigen Gespräche und Hinweise haben leider nicht zu einem regelmäßigen Schulbesuch geführt. Als Eltern sind Sie verpflichtet, dafür zu sorgen, dass Ihr Kind regelmäßig am Unterricht und an den verbindlichen Schulveranstaltungen teilnimmt (§ 41 Abs. 1 SchulG NRW). <b>Ich fordere Sie hiermit auf, ab sofort für den regelmäßigen Schulbesuch ${K.a==='Ihr Kind'?'Ihres Kindes':K.a==='Ihre Tochter'?'Ihrer Tochter':'Ihres Sohnes'} zu sorgen.</b>${d.attest?' <b>Wegen begründeter Zweifel verlangt die Schule ab sofort für jedes Fehlen wegen Krankheit ein ärztliches Attest (§ 43 Abs. 2 SchulG NRW).</b>':''}</p>`);
+    B.push(`<p class="fbox mbx" style="min-height:0;font-size:inherit;line-height:inherit"><b>Bitte beachten Sie:</b> Unentschuldigtes Fehlen ist eine Ordnungswidrigkeit und kann mit einer Geldbuße bis zu 1.000 Euro geahndet werden, ab 14 Jahren auch gegenüber der Schülerin / dem Schüler selbst (§ 126 SchulG NRW). Bleibt diese Aufforderung ohne Erfolg, kann die Schule beim ${SABEH} ein Bußgeldverfahren beantragen und die Ordnungsbehörde um zwangsweise Zuführung zur Schule ersuchen (§ 41 Abs. 4 SchulG NRW); die Schulaufsicht kann ein Zwangsgeld festsetzen (§ 41 Abs. 5 SchulG NRW).</p>`);
+    B.push(`<p>${d.hilfe?'Wenn es Schwierigkeiten gibt, unterstützen Sie die Klassenleitung, die Schulsozialarbeit unserer Schule und das Jugendamt gern.<br>':''}Mit freundlichen Grüßen</p>${fSigs([['',`${sl(d.absn)} · Klassenleitung ${kl}`],['',`${sl(d.slname)} · Schulleitung`]])}`);
+    return[P(t,B,{sl:kenn('Schriftliche Aufforderung zum regelmäßigen Schulbesuch'),adr:saAdr(d)})]}
+   if(d.doc==='anh'){const R=[],fr=H(v(dNum(d.frist),'Frist'),m),n=TA.length;
+    const brief=kid=>{const du=kid?d.du:'',D=du==='du',t='Anhörung im Bußgeldverfahren',B=[];
+     B.push(sub('Anhörung gemäß § 55 OWiG wegen Verletzung der Schulpflicht (§ 126 SchulG NRW)')+`<h1 class="bt">${t}</h1>`,`<p>${saAn(d,m,du)}</p>`);
+     B.push(kid?`<p>nach den Unterlagen der Schule ${D?'hast du':'haben Sie'} an den folgenden Tagen unentschuldigt im Unterricht gefehlt (Klasse ${kl}):</p>`:`<p>nach den Unterlagen der Schule hat ${K.n.replace(/^I/,'i')} <b>${nm}</b>${gb}, Klasse ${kl}, an den folgenden Tagen unentschuldigt im Unterricht gefehlt:</p>`);
+     B.push(saGrid(TA,m));
+     B.push(kid?`<p>${D?'Dir':'Ihnen'} wird vorgeworfen, an diesen Tagen ${D?'deine':'Ihre'} Schulpflicht verletzt zu haben, indem ${D?'du':'Sie'} nicht am Unterricht teilgenommen ${D?'hast':'haben'} (§ 43 Abs. 1 SchulG NRW). Nach Vollendung des 14. Lebensjahres ist dies eine Ordnungswidrigkeit nach § 126 Abs. 1 SchulG NRW, die mit einer Geldbuße bis zu 1.000 Euro geahndet werden kann.</p>`:`<p>Ihnen wird vorgeworfen, als Eltern nicht dafür gesorgt zu haben, dass Ihr Kind an diesen Tagen am Unterricht teilnimmt (§ 41 Abs. 1 SchulG NRW). Dies ist eine Ordnungswidrigkeit nach § 126 Abs. 1 SchulG NRW, die mit einer Geldbuße bis zu 1.000 Euro geahndet werden kann.</p>`);
+     B.push(`<p>Hiermit ${D?'bekommst du':'erhalten Sie'} Gelegenheit, ${D?'dich':'sich'} zu diesem Vorwurf zu äußern (§ 55 OWiG). Es steht ${D?'dir':'Ihnen'} frei, ${D?'dich':'sich'} zur Sache zu äußern oder nichts zur Sache auszusagen. Bitte ${D?'fülle den beiliegenden Anhörungsbogen aus und gib ihn':'füllen Sie den beiliegenden Anhörungsbogen aus und senden Sie ihn'} <b>bis zum ${fr}</b> an die Schule zurück. Entschuldigungen oder ärztliche Atteste für die genannten Tage ${D?'leg bitte bei':'legen Sie bitte bei'}.${d.gesp?` ${D?'Du kannst dich':'Sie können sich'} auch persönlich in der Schule äußern; ${D?'vereinbare':'vereinbaren Sie'} dafür bitte einen Termin.`:''}</p>`);
+     B.push(`<p>Nach Ablauf der Frist entscheide ich unter Berücksichtigung ${D?'deiner':'Ihrer'} Angaben, ob der Vorgang dem ${SABEH} zur Entscheidung über eine Geldbuße vorgelegt wird. Geht bis dahin keine Äußerung ein, wird nach Aktenlage entschieden.${kid?'':' Sind mehrere Personen für den Schulbesuch verantwortlich, kann gegen jede von ihnen ein Verfahren eingeleitet werden.'}</p>`);
+     B.push(`<p>Mit freundlichen Grüßen</p>${fSigs([['',`${sl(d.slname)} · Schulleitung`]])}<p class="fanl" style="margin-top:2mm;font-size:9.5pt">Anlage: Anhörungsbogen</p>`);
+     return P(t,B,{adr:saAdr(d,kid)})};
+    const bogen=kid=>{const t='Anhörungsbogen',B=[],E=(l,w)=>[l,'&nbsp;'];
+     B.push(sub(`im Bußgeldverfahren wegen Verletzung der Schulpflicht (§ 55 OWiG) · bitte bis zum ${fr} an die Schule zurück`)+`<h1 class="bt">${t}</h1>`);
+     B.push(fxT([fxRow('1.6fr .9fr .6fr',[['Schülerin / Schüler',nm],['Geburtsdatum',d.geb?esc(dNum(d.geb)):H(v('','Geburtsdatum'),m)],['Klasse',kl]]),fxRow('1fr',[['Vorwurf',`unentschuldigtes Fehlen an ${n} ${n===1?'Tag':'Tagen'} (siehe Anhörungsschreiben vom ${dat}) · Anhörung ${kid?'der Schülerin / des Schülers':'der Eltern'}`]])]));
+     B.push(fH('1. Angaben zur Person (Pflichtangaben)')+fxT([fxRow('1fr 1fr 1fr',[E('Familienname'),E('Vorname'),E('Geburtsname')]),fxRow('1fr 1fr 1fr',[E('Geburtsdatum'),E('Geburtsort'),E('Staatsangehörigkeit')]),fxRow('1fr',[E('Anschrift (Wohnort und Wohnung)')]),fxRow('1fr 1fr',[E('Familienstand'),E(kid?'Beruf (z. B. Schülerin / Schüler)':'Beruf')])])+`<p style="font-size:9pt;margin:.8mm 0 0">Diese Angaben sind vollständig und richtig zu machen (§ 111 OWiG).</p>`);
+     B.push(fH('2. Freiwillige Angaben zu den wirtschaftlichen Verhältnissen')+fxT([fxRow('1fr 1fr',kid?[E('Eigenes monatliches Einkommen (z. B. Nebenjob, Taschengeld)'),E('Sonstiges')]:[E('Monatliches Nettoeinkommen'),E('Anzahl unterhaltsberechtigter Kinder')])])+`<p style="font-size:9pt;margin:.8mm 0 0">Diese Angaben sind freiwillig. Sie helfen, eine mögliche Geldbuße angemessen festzusetzen.</p>`);
+     B.push(fH('3. Angaben zur Sache (freiwillig)')+`<div class="xbl suw"><div>${xbx(false,'Ich mache keine Angaben zur Sache.')}</div><div>${xbx(false,'Ich räume die genannten Fehltage ein.')}</div><div>${xbx(false,'Ich äußere mich wie folgt (Entschuldigungen oder Atteste bitte beifügen):')}</div></div><div class="salns">${'<i></i>'.repeat(7)}</div>`);
+     B.push(fSigs([['','Ort, Datum'],['',kid?'Unterschrift der Schülerin / des Schülers':'Unterschrift der/des Erziehungsberechtigten',1]]));
+     return P(t,B)};
+    const info=()=>{const t='Information über die Anhörung Ihres Kindes',B=[];
+     B.push(sub('Bußgeldverfahren wegen Verletzung der Schulpflicht (§ 126 SchulG NRW)')+`<h1 class="bt">${t}</h1>`,`<p>${saAn(d,m)}</p>`);
+     B.push(`<p>${K.n} <b>${nm}</b>${gb}, Klasse ${kl}, hat an den folgenden Tagen unentschuldigt im Unterricht gefehlt:</p>`+saGrid(TA,m));
+     B.push(`<p>Da ${K.n.replace(/^I/,'i')} das 14. Lebensjahr vollendet hat, kann ${K.p} für Schulversäumnisse selbst mit einer Geldbuße bis zu 1.000 Euro belegt werden (§ 126 Abs. 1 SchulG NRW). ${K.P} hat deshalb ein Anhörungsschreiben mit Anhörungsbogen erhalten und kann sich bis zum ${fr} äußern.</p>`);
+     B.push(`<p>Bitte sprechen Sie mit Ihrem Kind darüber und sorgen Sie dafür, dass es künftig regelmäßig am Unterricht teilnimmt. Als Eltern bleiben Sie nach § 41 Abs. 1 SchulG NRW für den regelmäßigen Schulbesuch verantwortlich. Gibt es Anhaltspunkte dafür, dass Sie die Versäumnisse zu verantworten haben, kann auch gegen Sie ein Bußgeldverfahren eingeleitet werden.</p>`);
+     B.push(`<p>Für ein Gespräch stehen wir Ihnen gern zur Verfügung.</p><p>Mit freundlichen Grüßen</p>${fSigs([['',`${sl(d.slname)} · Schulleitung`]])}`);
+     return P(t,B,{adr:saAdr(d)})};
+    if(d.wer!=='sch')R.push(brief(false),bogen(false));
+    if(d.wer!=='eltern')R.push(brief(true),bogen(true));
+    if(d.wer==='sch'&&d.info)R.push(info());
+    return R}
+   if(d.doc==='zuf'){const t='Letzte Aufforderung zum Schulbesuch',B=[];
+    B.push(sub('Ankündigung der zwangsweisen Zuführung gemäß § 41 Abs. 4 SchulG NRW')+`<h1 class="bt">${t}</h1>`,`<p>${saAn(d,m)}</p>`);
+    B.push(`<p>mit Schreiben vom ${H(v(dNum(d.aufDat),'Datum der Aufforderung'),m)} habe ich Sie aufgefordert, für den regelmäßigen Schulbesuch ${K.a==='Ihr Kind'?'Ihres Kindes':K.a==='Ihre Tochter'?'Ihrer Tochter':'Ihres Sohnes'} zu sorgen. Trotzdem hat ${K.n.replace(/^I/,'i')} <b>${nm}</b>, Klasse ${kl}, an folgenden Tagen erneut unentschuldigt gefehlt:</p>`+saGrid(T,m));
+    B.push(`<p><b>Ich fordere Sie hiermit letztmalig auf, dafür zu sorgen, dass ${K.n.replace(/^I/,'i')} ${d.zab?'spätestens ab dem '+esc(dKurz(d.zab)):'spätestens ab dem dritten Unterrichtstag nach Zustellung dieses Schreibens'} wieder regelmäßig am Unterricht teilnimmt.</b></p>`);
+    B.push(`<p class="fbox mbx" style="min-height:0;font-size:inherit;line-height:inherit">Geschieht dies nicht, werde ich die zuständige Ordnungsbehörde ersuchen, ${K.a.replace(/^I/,'i')} der Schule zwangsweise zuzuführen (§ 41 Abs. 4 SchulG NRW i. V. m. §§ 66 bis 75 VwVG NRW).${d.jug?' Das Jugendamt ist über die Schulversäumnisse unterrichtet.':''} Unabhängig davon kann wegen der Schulversäumnisse eine Geldbuße bis zu 1.000 Euro festgesetzt werden (§ 126 SchulG NRW).</p>`);
+    B.push(`<p>Wenn Sie Unterstützung brauchen, wenden Sie sich bitte an die Klassenleitung oder die Schulsozialarbeit unserer Schule.</p>`);
+    B.push(`<p>Mit freundlichen Grüßen</p>${fSigs([['',`${sl(d.slname)} · Schulleitung`]])}`);
+    return[P(t,B,{sl:kenn('Letzte Aufforderung zum Schulbesuch'),adr:saAdr(d)})]}
+   /* Protokoll (intern) */
+   const t='Protokoll der Maßnahmen bei Schulabsentismus',B=[],{lim}=saTage(d),first=T[0];
+   B.push(sub('Dokumentation nach BASS 12-51 Nr. 5 · intern, nicht an die Eltern')+`<h1 class="bt" style="font-size:16pt">${t}</h1>`);
+   B.push(fxT([fxRow('1.5fr .9fr .6fr 1.2fr',[['Schülerin / Schüler',nm],['Geburtsdatum',d.geb?esc(dNum(d.geb)):''],['Klasse',kl],['Klassenleitung',esc(opt0(d.absn))]]),
+     fxRow('.7fr 1fr 1.6fr',[['Unentschuldigte Tage',T.length?String(T.length):''],['Erster Fehltag',first?esc(first.s):''],['Verjährt (älter als 6 Monate)',first?`Tage vor dem ${esc(dNum(lim))}${T.some(x=>x.alt)?' – '+T.filter(x=>x.alt).length+' Tag(e) betroffen':''}`:'']])]));
+   if(T.length)B.push(`<p style="margin:0 0 1mm;font-size:10pt"><b>Fehltage:</b></p>`+saGrid(T,m));
+   const rows=bis.map(x=>{const mm=/^(\d{1,2}\.\d{1,2}\.(?:\d{2,4})?)\s*[-–:]?\s*(.*)$/.exec(x);return mm?[mm[1],mm[2]]:['',x]});const nR=Math.max(rows.length+2,T.length>16?6:9);
+   B.push(`<table class="zkt sapt"><tr><th style="width:17%">Datum</th><th>Maßnahme</th><th style="width:16%">durch</th><th style="width:30%">Ergebnis / Reaktion</th></tr>${Array.from({length:nR},(_,i)=>{const r=rows[i];return`<tr><td>${r?esc(r[0]):'&nbsp;'}</td><td>${r?esc(r[1]):''}</td><td></td><td></td></tr>`}).join('')}</table>`);
+   B.push(fH('Für den Bußgeldantrag an das Schulamt')+`<div class="xbl suw sack">${['Fehlzeitenübersicht (nur ganze Tage, einzeln, nicht älter als 6 Monate)','Kopien aller Schreiben an die Eltern / die Schülerin / den Schüler','Anhörungsschreiben und – falls zurückgekommen – ausgefüllter Anhörungsbogen','Stellungnahme der Schule zu den Einlassungen (z. B. warum Atteste nicht anerkannt werden)',`Jugendamt informiert am ${d.jug?esc(dNum(d.jug)):'__________'}`,'Bei Antrag gegen die Schülerin / den Schüler: Eltern über den Antrag informiert am __________'].map(x=>`<div>${xbx(false,x)}</div>`).join('')}</div>`);
+   B.push(fSigs([[dat,'Datum'],['','Unterschrift Klassenleitung',1]]));
+   return[P(t,B,{side:false})]}},
  fm:{l:'Fördermittel beantragen',d:'Antrag an den Förderverein',
   init:()=>({ant:'',iban:'',fuer:'',was:'',grund:'',summe:'',basis:'',verbl:'',zust:'',datum:todayISO()}),
   steps:[
@@ -2849,9 +2985,9 @@ function fFld([k,l,t,o={}],d){
   const r=o.req?'':' <small>(optional)</small>',id='fo_'+k,val=d[k],w=(t==='area'||t==='chips'||t==='multi'||t==='chk'||t==='subj'||t==='zw')?'w':'';
   const hint=o.hint?`<p class="muted" style="margin:4px 0 0;font-size:14px">${esc(o.hint)}</p>`:'',warn=o.warn&&o.warn(d)?`<p class="nwarn" style="margin:6px 0 0">${esc(o.warn(d))}</p>`:'';
   if(t==='chk')return`<label class="chk w" style="margin-top:0"><input type="checkbox" data-fk="${k}" id="${id}"${val?' checked':''}> <span>${esc(l)}</span></label>`;
-  if(t==='chips')return`<div class="w"><span class="flab">${esc(l)}</span><div class="chips">${o.ch.map(([x,y])=>`<button type="button" data-fc="${k}" data-v="${esc(x)}" aria-pressed="${val===x}">${esc(y)}</button>`).join('')}</div>${hint}</div>`;
+  if(t==='chips')return`<div class="w"><span class="flab">${esc(l)}</span><div class="chips">${o.ch.map(([x,y])=>`<button type="button" data-fc="${k}" data-v="${esc(x)}" aria-pressed="${val===x}">${esc(y)}</button>`).join('')}</div>${hint}${warn}</div>`;
   if(t==='multi')return`<div class="w"><span class="flab">${esc(l)} <small>(mehrere möglich)</small></span><div class="chips">${o.ch.map(([x,y])=>`<button type="button" data-fm="${k}" data-v="${esc(x)}" aria-pressed="${val.includes(x)}">${esc(y)}</button>`).join('')}</div>${hint}</div>`;
-  if(t==='area')return`<label class="w"><span>${esc(l)}${r}</span><textarea data-fk="${k}" id="${id}" rows="${o.rows||4}" placeholder="${esc(o.ex||'').replace(/\n/g,'&#10;')}">${esc(val||'')}</textarea>${hint}</label>`;
+  if(t==='area')return`<label class="w"><span>${esc(l)}${r}</span><textarea data-fk="${k}" id="${id}" rows="${o.rows||4}" placeholder="${esc(o.ex||'').replace(/\n/g,'&#10;')}">${esc(val||'')}</textarea>${warn}${hint}</label>`;
   if(t==='zw')return`<div class="w"><span class="flab">${esc(l)}</span><div id="fozw">${zwRows(d)}</div></div>`;
   if(t==='subj')return`<div class="w"><span class="flab">${esc(l)}</span><div class="chips lquick" id="fosq"><span>Fach hinzufügen:</span>${LSUBJ.map(s=>`<button type="button" data-fsa="${esc(s)}" aria-pressed="${d.S.some(x=>x.f===s)}">${esc(eL(s))}</button>`).join('')}</div><div id="fosr" style="margin-top:12px">${fSubjRows(d)}</div></div>`;
   return`<label><span>${esc(l)}${r}</span><input data-fk="${k}" id="${id}" type="${t==='num'?'number':t}"${t==='num'?' min="0" inputmode="numeric"':''} value="${esc(val||'')}" placeholder="${esc(o.ex||'')}" autocomplete="off">${hint}${warn}</label>`;
@@ -2859,17 +2995,17 @@ function fFld([k,l,t,o={}],d){
 function fSubjRows(d){return d.S.map((s,i)=>`<div class="fsrow"><button type="button" class="ghost brm" data-fsr="${i}" aria-label="${esc(s.f)} entfernen" title="Fach entfernen">✕</button><b>${esc(eL(s.f))}</b>${s.f==='WPU'?`<label class="wpu fsw"><span>WPU – welches Fach genau?</span><input data-fsw="${i}" value="${esc(s.d||'')}" placeholder="z. B. Theater, Medien, Technik" autocomplete="off"></label>`:''}<input class="fsn" data-fsn="${i}" value="${esc(s.n)}" placeholder="Note" aria-label="Note ${esc(s.f)}" autocomplete="off"><input class="fsb" data-fsb="${i}" value="${esc(s.b)}" placeholder="Bemerkung" aria-label="Bemerkung ${esc(s.f)}" autocomplete="off"><label class="chk" style="margin:0;min-height:0"><input type="checkbox" data-fsx="${i}"${s.bb?' checked':''}> <span>Blauer Brief</span></label>${/^(Deutsch|Englisch|Mathematik)/.test(s.f)?'':`<label class="chk" style="margin:0;min-height:0" title="Fach wird nur im 1. Halbjahr unterrichtet"><input type="checkbox" data-fsy="${i}"${s.wf?' checked':''}> <span>Wechselfach</span></label>`}</div>`).join('')||'<p class="muted" style="margin:0">Noch kein Fach – bitte oben antippen.</p>'}
 function fCheck(i){if(!fo.id)return'Bitte zuerst ein Formular auswählen.';const d=FDa(),st=FORMS[fo.id].steps[i];if(!st)return'';for(const f of st.f)if(f[3]&&f[3].req&&fShow(f,d)&&!String(d[f[0]]||'').trim())return`Bitte fülle „${f[1]}“ aus.`;return''}
 let foSam={};
-const FOFF=['om','kpf','nv','ebt','mb'];/* om: vorerst ausgeblendet (Neubau); kpf, nv: jetzt unter Elternbriefe (FEB) */
-const FEB=['kpf','nv','ebt','mb'];let foEB=false;
+const FOFF=['om','kpf','nv','ebt','mb','sab'];/* om: vorerst ausgeblendet (Neubau); kpf, nv: jetzt unter Elternbriefe (FEB) */
+const FEB=['kpf','nv','ebt','mb','sab'];let foEB=false;
 function foSetEB(on){foEB=on;if(!on&&FOFF.includes(fo.id)){fo.id='';fo.step=0}const V=$('v-formulare'),a=V.querySelector('.back'),h=V.querySelector('h1');a.href=on?'#elternbrief':'#menu';a.innerHTML=on?'<span aria-hidden="true" style="font-size:20px;line-height:1;margin-top:-2px">‹</span>Elternbriefe':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Menü';a.setAttribute('aria-label',on?'Zurück zu den Elternbriefen':'Zurück zum Menü');h.textContent=on?'Elternbriefe':'Formulare';const sp=h.nextElementSibling;if(sp&&sp.tagName==='P')sp.textContent=on?'Brief mit Rückmeldung im Briefkopf der Schule – als PDF oder zum Drucken.':'Die Formulare der Schule am Gerät ausfüllen – im Briefkopf des Werkzeugkastens, als PDF oder zum Drucken.';forender()}
-const FKEY={nv:'kind',esbt:'name',mb:'kind'},FNAME={ebt:'Einladung Beratungstag',mb:'Missbilligung',su:'Antrag Sonderurlaub',zkw:'Anlage Kurswechsel',kpf:'Klassenpflegschaft',nv:'Nichtversetzung',esbt:'Beratungstag',ausflug:'Ausflug-Projekt',ub:'Unterrichtsbesuch',fm:'Antrag Foerdermittel',get om(){return({pro:'Niederschrift',bes:'Bescheid'}[FDa().doc]||'Einladung')+' Ordnungsmassnahme'}};
+const FKEY={nv:'kind',esbt:'name',mb:'kind',sab:'kind'},FNAME={get sab(){return({ges:'Einladung Gespraech Fehlzeiten',auf:'Aufforderung Schulbesuch',anh:'Anhoerung Bussgeld',zuf:'Letzte Aufforderung Zufuehrung',pro:'Protokoll Schulabsentismus'})[FDa().doc]||'Schulabsentismus'},ebt:'Einladung Beratungstag',mb:'Missbilligung',su:'Antrag Sonderurlaub',zkw:'Anlage Kurswechsel',kpf:'Klassenpflegschaft',nv:'Nichtversetzung',esbt:'Beratungstag',ausflug:'Ausflug-Projekt',ub:'Unterrichtsbesuch',fm:'Antrag Foerdermittel',get om(){return({pro:'Niederschrift',bes:'Bescheid'}[FDa().doc]||'Einladung')+' Ordnungsmassnahme'}};
 const foHas=()=>fo.id&&FKEY[fo.id]&&String(FDa()[FKEY[fo.id]]||'').trim();
 const foMappe=()=>[...(foSam[fo.id]||[]),...(foHas()?[FDa()]:[])];
 const foMappeHtml=m=>foMappe().map(d=>fPapersOf(fo.id,d,m)).join('');
 function foSamR(){const el=$('fosam');if(!el)return;const S=foSam[fo.id]||[],M=foMappe();
   el.innerHTML=S.length?`<div class="sam"><b>Sammelmappe: ${M.length} ${M.length===1?'Formular':'Formulare'}</b><span class="muted">${esc(M.map(d=>String(d[FKEY[fo.id]]).trim()).join(', '))}</span><div class="row2" style="margin:8px 0 0"><button type="button" id="fompdf" style="background:var(--blue);color:#fff">Ganze Mappe als PDF</button><button type="button" class="ghost" id="fomprint">Ganze Mappe drucken</button><button type="button" class="ghost" id="fomclear">Mappe leeren</button></div><span id="fommsg" class="toast" role="status"></span></div>`:''}
 function fPapers(m=true){return fo.id?fPapersOf(fo.id,FDa(),m):''}
-function fPapersOf(id,d,m){if(FORMS[id].outs)return FORMS[id].outs(d,m).map(o=>sheet({blocks:o.B.map(x=>`<div class="blk">${x.replace(/(§|Abs\.|Nr\.|Satz) (?=\d)/g,'$1&nbsp;')}</div>`),sl:o.sl||'',adr:o.adr||[],ftt:o.t,datum:o.datum||todayISO(),mark:m,fit:false})).join('');
+function fPapersOf(id,d,m){if(FORMS[id].outs)return FORMS[id].outs(d,m).map(o=>sheet({blocks:o.B.map(x=>`<div class="blk">${x.replace(/(§|Abs\.|Nr\.|Satz) (?=\d)/g,'$1&nbsp;')}</div>`),sl:o.sl||'',adr:o.adr||[],ftt:o.t,datum:o.datum||todayISO(),mark:m,fit:!!o.fit,side:o.side!==false})).join('');
   const o2=FORMS[id].out2&&FORMS[id].out2(d,m),p2=o2?sheet({blocks:o2.B.map(x=>`<div class="blk">${x.replace(/(§|Abs\.|Nr\.|Satz) (?=\d)/g,'$1&nbsp;')}</div>`),sl:o2.sl||'',adr:[],ftt:o2.t,datum:o2.datum||todayISO(),mark:m}):'';
   const o=FORMS[id].out(d,m);
   if(id==='esbt'){/* Beratungstag immer auf EINER Seite: notfalls Zeilen und Schrift stufenweise verkleinern */
@@ -3166,7 +3302,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20261217212330', later=false;
+  var APPV='20261217214854', later=false;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
