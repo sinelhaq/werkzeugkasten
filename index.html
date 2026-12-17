@@ -442,8 +442,8 @@ a.tile.kt{--c:#e57373;background:light-dark(#fdecec,#3a2224);border-color:light-
 <meta name="apple-mobile-web-app-title" content="Werkzeugkasten">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#ffffff">
-<link rel="apple-touch-icon" href="icon-180-c83dac63.png">
-<link rel="icon" type="image/png" href="icon-192-c83dac63.png">
+<link rel="apple-touch-icon" href="icon-180-f63a030d.png">
+<link rel="icon" type="image/png" href="icon-192-f63a030d.png">
 </head>
 <body>
 <button type="button" id="thm" title="Ansicht wechseln: Automatisch (wie das Gerät), Hell oder Dunkel – jetzt: Automatisch" aria-label="Ansicht: Automatisch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span>Ansicht</span></button>
@@ -2955,8 +2955,8 @@ function nsSheet(){
   const anz=(on,n)=>on?(String(n).trim()?esc(String(n).trim()):'<span class="ph">(Anzahl)</span>'):'keine';
   B.push(blk(`<div class="box"><b>DaZ-Schüler/-innen ohne Note:</b><span>${anz(NS.daz,NS.dazN)}</span><b>Förderschüler/-innen ohne Note:</b><span>${anz(NS.fs,NS.fsN)}</span><b>Bewertungsschema:</b><span>${NS.ab?'abgewichen':'eingehalten'}</span></div>`));
   if(NS.ab)B.push(blk(`<h3 class="lh3">Begründung der Abweichung vom Bewertungsschema</h3><p style="margin:0">${NS.abW.trim()?esc(NS.abW.trim()).replace(/\n/g,'<br>'):'<span class="ph">(Begründung)</span>'}</p>`));
-  const sg=w=>`<div class="sigs lkl" style="margin-top:12mm"><div style="flex:0 0 32mm"><i>${heute}</i><span>Datum</span></div><div style="flex:0 0 75mm;max-width:none"><i></i><span>Unterschrift ${w}</span></div></div>`;
-  B.push(blk(sg('Fachlehrkraft')+sg('Schulleitung')));
+  const sg=(w,d)=>`<div class="sigs lkl" style="margin-top:12mm"><div style="flex:0 0 32mm">${d?`<i>${heute}</i><span>Datum</span>`:''}</div><div style="flex:0 0 75mm;max-width:none"><i></i><span>Unterschrift ${w}</span></div></div>`;
+  B.push(blk(sg('Fachlehrkraft',1)+sg('Schulleitung',0)));/* 17.12.: Datum nur bei der Fachlehrkraft */
   return sheet({blocks:B,sl:'',adr:[],ftt:'Klassenarbeit Nr. '+NS.nr,datum:todayISO(),mark:false});
 }
 $('nsbox').addEventListener('input',e=>{const k=e.target.dataset.ns;if(!k)return;NS[k]=e.target.value;nsRender()});
@@ -3042,7 +3042,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20261217172852', later=false;
+  var APPV='20261217173135', later=false;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
