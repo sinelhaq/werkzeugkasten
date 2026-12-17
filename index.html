@@ -418,7 +418,7 @@ body.zpadon{padding-bottom:190px}
 </a>
 <a class="tile" href="#elternbrief">
 <h2><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></span><span>Elternbriefe schreiben</span></h2>
-<p class="tsub">Ausflug · Elternabend · Gespräch · Praktikum · Unterrichtsausfall · Individuell …</p>
+<p class="tsub">Ausflug · Elternabend · Gespräch · Klassenpflegschaft · Nichtversetzung · Praktikum …</p>
 <p>Anliegen wählen, Angaben eintragen – fertiger Brief mit Schullogo und Rücklaufzettel, als PDF oder zum Kopieren.</p>
 <div class="sample">Ausflug · Elternabend · Unterrichtszeiten · Praktikum · Gespräch · Verspätungen · Material · Hausaufgaben · Individuell</div>
 <span class="go">Zu den Elternbriefen</span>
@@ -432,8 +432,8 @@ body.zpadon{padding-bottom:190px}
 </a>
 <a class="tile" href="#formulare">
 <h2><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/><path d="m14 16 1.5 1.5L18 15"/></svg></span><span>Formulare</span></h2>
-<p class="tsub">Beratungstag · Klassenpflegschaft · Nichtversetzung · Ausflug · Unterrichtsbesuch · Fördermittel</p>
-<p>Die Formulare der Schule ausfüllen: Klassenpflegschaft, Nichtversetzung, Beratungstag, Ausflug, Unterrichtsbesuch, Fördermittel – fertig als PDF.</p>
+<p class="tsub">Beratungstag · Ausflug · Unterrichtsbesuch · Fördermittel</p>
+<p>Die Formulare der Schule ausfüllen: Beratungstag, Ausflug, Unterrichtsbesuch, Fördermittel – fertig als PDF.</p>
 <div class="sample">☒ Ausflug &nbsp;☐ Projekt · Klasse 7b · 12.03.2027</div>
 <span class="go">Zu den Formularen</span>
 </a>
@@ -1070,6 +1070,7 @@ const VIEWS=['menu','notenschluessel','zeugnisnote','foerdertext','elternbrief',
 function show(){
   const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'menu';
   for(const x of VIEWS)$('v-'+x).hidden=x!==v;
+  if(v==='formulare'&&typeof foSetEB==='function'){const e=!!window._foEB;window._foEB=false;try{foSetEB(e)}catch(err){}}
   if((v==='elternbrief'||v==='foerderempfehlung'||v==='blauerbrief'||v==='formulare')&&typeof fitPaper==='function')requestAnimationFrame(fitPaper);
   window.scrollTo(0,0);
 }
@@ -1775,7 +1776,7 @@ function fld(k,label,type='text',ex='',req=false,cls=''){
   const q=k.startsWith('d.')&&(type==='date'||type==='time')?`<span class="qd">${(type==='date'?qDates():QTIMES.map(t=>[t,t])).map(([l,v])=>`<button type="button" data-qk="${k}" data-qv="${v}">${esc(l)}</button>`).join('')}</span>`:'';
   return`<label class="${cls}"><span>${esc(label)}${r}</span><input id="${id}" data-k="${k}" type="${type==='number'?'number':type}"${type==='number'?' min="1" max="99" inputmode="numeric"':''} value="${x}"${p} autocomplete="off">${q}</label>`;
 }
-const anlBtns=()=>`<div class="anl" role="group" aria-label="Anliegen">${Object.entries(ANL).map(([k,a])=>`<button type="button" data-anl="${k}" aria-pressed="${eb.anl===k}">${esc(a.l)}</button>`).join('')}</div>`;
+const anlBtns=()=>`<div class="anl" role="group" aria-label="Anliegen">${[...Object.entries(ANL).map(([k,a])=>[a.l,`<button type="button" data-anl="${k}" aria-pressed="${eb.anl===k}">${esc(a.l)}</button>`,k==='individuell']),...FEB.map(k=>[FORMS[k].l,`<button type="button" data-fanl="${k}" aria-pressed="false">${esc(FORMS[k].l)}</button>`,false])].sort((a,b)=>(a[2]-b[2])||a[0].localeCompare(b[0],'de')).map(x=>x[1]).join('')}</div>`;
 const ANR=['auto','Sehr geehrte Eltern, sehr geehrte Erziehungsberechtigte,','Liebe Eltern,','Sehr geehrte Eltern,','Liebe Eltern und Erziehungsberechtigte,','Sehr geehrte Erziehungsberechtigte,'];
 const fAnrede=()=>`<label>Anrede<select data-k="anrede" id="e_anrede">${ANR.map(a=>`<option value="${esc(a)}"${eb.anrede===a?' selected':''}>${a==='auto'?'automatisch (passend zur Adresse)':esc(a)}</option>`).join('')}</select></label>`;
 const fKind=()=>EA()&&EA().kind?`${fld('kind','Vorname des Kindes','text','z. B. '+pick(NAMES),true)}<label>Das Kind ist<select data-k="kg" id="e_kg">${Object.entries(KIND).map(([k,x])=>`<option value="${k}"${eb.kg===k?' selected':''}>${k==='k'?'ohne Angabe (Ihr Kind)':x.n.replace('Ihre ','die ').replace('Ihr ','der ')}</option>`).join('')}</select></label>${fld('serie','Mehrere Kinder auf einmal (nur ohne Adresse)? Ein Vorname pro Zeile','area','z. B.\nLena\nTim\nElif',false,'w')}<p class="muted w" style="margin:-4px 0 0;font-size:14px">Ohne Adresse (zum Mitgeben): ein Brief pro Kind, alle in einem PDF. <b>Mit Adresse:</b> Brief fertig machen und am Ende „Nächste/r Schüler/in“ tippen – jedes Kind kommt mit seiner eigenen Adresse in die Mappe.</p>`:'';
@@ -1863,6 +1864,7 @@ async function eClick(e){
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.qk){const el=$('e_'+b.dataset.qk.replace(/\./g,'_'));if(el){el.value=b.dataset.qv;el.dispatchEvent(new Event('input',{bubbles:true}))}return}
   if(b.dataset.s!=null&&eb.mode!=='p'){if(!b.disabled)ego(+b.dataset.s);return}
+  if(b.dataset.fanl){fo.id=b.dataset.fanl;fo.step=0;window._foEB=true;location.hash='formulare';return}
   if(b.dataset.anl){if(eb.anl!==b.dataset.anl){eb.anl=b.dataset.anl;eb.d={}}for(const x of b.parentNode.querySelectorAll('button'))x.setAttribute('aria-pressed',x===b);
     if(eb.mode==='p')erender();else{$('eerr').textContent='';eprev();esteps()}return}
   if(b.dataset.vtr){eb.d.vtr=b.dataset.vtr;for(const x of b.parentNode.querySelectorAll('button'))x.setAttribute('aria-pressed',x===b);eprev();return}
@@ -2607,7 +2609,9 @@ function fFld([k,l,t,o={}],d){
 function fSubjRows(d){return d.S.map((s,i)=>`<div class="fsrow"><button type="button" class="ghost brm" data-fsr="${i}" aria-label="${esc(s.f)} entfernen" title="Fach entfernen">✕</button><b>${esc(eL(s.f))}</b>${s.f==='WPU'?`<input data-fsw="${i}" value="${esc(s.d||'')}" placeholder="welches Fach? z. B. Theater" autocomplete="off">`:''}<input class="fsn" data-fsn="${i}" value="${esc(s.n)}" placeholder="Note" aria-label="Note ${esc(s.f)}" autocomplete="off"><input class="fsb" data-fsb="${i}" value="${esc(s.b)}" placeholder="Bemerkung" aria-label="Bemerkung ${esc(s.f)}" autocomplete="off"><label class="chk" style="margin:0;min-height:0"><input type="checkbox" data-fsx="${i}"${s.bb?' checked':''}> <span>Blauer Brief</span></label></div>`).join('')||'<p class="muted" style="margin:0">Noch kein Fach – bitte oben antippen.</p>'}
 function fCheck(i){if(!fo.id)return'Bitte zuerst ein Formular auswählen.';const d=FDa(),st=FORMS[fo.id].steps[i];if(!st)return'';for(const f of st.f)if(f[3]&&f[3].req&&fShow(f,d)&&!String(d[f[0]]||'').trim())return`Bitte fülle „${f[1]}“ aus.`;return''}
 let foSam={};
-const FOFF=['om'];/* om: vorerst ausgeblendet, wird neu gestaltet */
+const FOFF=['om','kpf','nv'];/* om: vorerst ausgeblendet (Neubau); kpf, nv: jetzt unter Elternbriefe (FEB) */
+const FEB=['kpf','nv'];let foEB=false;
+function foSetEB(on){foEB=on;if(!on&&FOFF.includes(fo.id)){fo.id='';fo.step=0}const V=$('v-formulare'),a=V.querySelector('.back'),h=V.querySelector('h1');a.href=on?'#elternbrief':'#menu';a.textContent=on?'← Zurück zu den Elternbriefen':'← Zurück zum Menü';h.textContent=on?'Elternbriefe':'Formulare';const sp=h.nextElementSibling;if(sp&&sp.tagName==='P')sp.textContent=on?'Brief mit Rückmeldung im Briefkopf der Schule – als PDF oder zum Drucken.':'Die Formulare der Schule am Gerät ausfüllen – im Briefkopf des Werkzeugkastens, als PDF oder zum Drucken.';forender()}
 const FKEY={nv:'kind',esbt:'name'},FNAME={kpf:'Klassenpflegschaft',nv:'Nichtversetzung',esbt:'Beratungstag',ausflug:'Ausflug-Projekt',ub:'Unterrichtsbesuch',fm:'Antrag Foerdermittel',get om(){return({pro:'Niederschrift',bes:'Bescheid'}[FDa().doc]||'Einladung')+' Ordnungsmassnahme'}};
 const foHas=()=>fo.id&&FKEY[fo.id]&&String(FDa()[FKEY[fo.id]]||'').trim();
 const foMappe=()=>[...(foSam[fo.id]||[]),...(foHas()?[FDa()]:[])];
@@ -2628,13 +2632,15 @@ function forender(){
   const pro=fo.mode==='p',V=$('v-formulare'),F=fo.id&&FORMS[fo.id],d=fo.id?FDa():null,last=!pro&&F&&fo.step===F.steps.length;
   for(const b of $('fomode').querySelectorAll('button'))b.setAttribute('aria-pressed',(b.dataset.mode==='p')===pro);
   V.classList.toggle('pro',pro);V.classList.toggle('last',!!last);
-  const choose=`<div class="esec"><h3>Welches Formular?</h3><div class="anl fochoose">${Object.entries(FORMS).filter(([k])=>!FOFF.includes(k)).sort((a,b)=>a[1].l.localeCompare(b[1].l,'de')).map(([k,x])=>`<button type="button" data-form="${k}" aria-pressed="${fo.id===k}"><span>${esc(x.l)}</span><small>${esc(x.d)}</small></button>`).join('')}</div></div>`;
+  let choose=`<div class="esec"><h3>Welches Formular?</h3><div class="anl fochoose">${Object.entries(FORMS).filter(([k])=>!FOFF.includes(k)).sort((a,b)=>a[1].l.localeCompare(b[1].l,'de')).map(([k,x])=>`<button type="button" data-form="${k}" aria-pressed="${fo.id===k}"><span>${esc(x.l)}</span><small>${esc(x.d)}</small></button>`).join('')}</div></div>`;
+  const chooseEB=F?`<div class="esec"><p class="muted" style="margin:0;font-size:15px">Elternbrief: <b>${esc(F.l)}</b> · <a class="lnk" href="#elternbrief">anderes Anliegen wählen</a></p></div>`:'';
+  if(foEB)choose=chooseEB;
   let h='';
   if(!F)h=choose;
   else if(pro)h=choose+F.steps.map((s,i)=>`<div class="esec"><h3>${i+1}. ${esc(s.t)}</h3><div class="eg">${s.f.filter(f=>fShow(f,d)).map(f=>fFld(f,d)).join('')}</div></div>`).join('');
   else if(last)h=`<p class="sn">Schritt ${fo.step+1} von ${fo.step+1}</p><h2>Fertig!</h2><p class="lead">Formular prüfen, dann <b>„Als PDF speichern“</b> oder <b>„Drucken“</b> antippen.${F.next?' Für eine ganze Klasse: <b>„Nächste/r Schüler/in“</b> – das Formular kommt in die Sammelmappe, am Ende alles auf einmal drucken.':''}</p>`;
   else{const s=F.steps[fo.step];h=(fo.step===0?choose:'')+`<div class="esec"><p class="sn">Schritt ${fo.step+1} von ${F.steps.length+1}</p><h2>${esc(s.t)}</h2><div class="eg">${s.f.filter(f=>fShow(f,d)).map(f=>fFld(f,d)).join('')}</div></div>`}
-  if(F&&!pro&&fo.step)h=`<p class="muted" style="margin:0 0 10px;font-size:15px">Formular: <b>${esc(F.l)}</b> · <button type="button" class="lnk" id="foswitch">anderes Formular wählen</button></p>`+h;
+  if(F&&!pro&&fo.step&&!foEB)h=`<p class="muted" style="margin:0 0 10px;font-size:15px">Formular: <b>${esc(F.l)}</b> · <button type="button" class="lnk" id="foswitch">anderes Formular wählen</button></p>`+h;
   if(F&&!pro)h+=`<p class="err" id="foerr" role="alert"></p><div class="nav">${fo.step?'<button type="button" class="ghost" id="foback">‹ Zurück</button>':'<span></span>'}${!last?'<button type="button" class="fw" id="fofw">Weiter ›</button>':F.next?'<button type="button" class="fw" id="fonext2">Nächste/r Schüler/in ›</button>':'<span></span>'}</div>`;
   $('fostep').innerHTML=h;
   $('foprev').innerHTML=`<h2>Vorschau</h2>${F?`<div class="row2" style="margin:0 0 14px"><button type="button" id="fopdf" style="background:var(--blue);color:#fff">Als PDF speichern</button><button type="button" class="ghost" id="foprint">Drucken</button><span id="fomsg" class="toast" role="status"></span></div>`:''}${F?'<div id="fopaper" class="pw"></div>':'<p class="muted">Bitte zuerst ein Formular auswählen.</p>'}${F?`<p class="muted note">Gelb markiert = fehlt noch.${window.claude?' „Drucken“ speichert hier zuerst das PDF (direktes Drucken ist im Artefakt gesperrt).':''}</p>${F.next?'<div class="row2"><button type="button" class="ghost" id="fonext">Nächste/r Schüler/in</button></div><p class="muted note">„Nächste/r Schüler/in“ legt das fertige Formular in die <b>Sammelmappe</b> und leert nur die Angaben zum Kind. Am Ende kannst du die ganze Klasse auf einmal als PDF speichern oder drucken.</p><div id="fosam"></div>':''}`:''}`;
@@ -2858,7 +2864,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20261217083551', later=false;
+  var APPV='20261217095112', later=false;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
