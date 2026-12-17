@@ -131,7 +131,8 @@ textarea::placeholder,input::placeholder{font:400 15px/1.6 'Fira Sans',system-ui
 .li.miss{border-color:var(--red)}
 .prev{font-size:14px;color:var(--soft);border-left:3px solid var(--blue);padding-left:10px}
 .nsq{margin:10px 0 0}.nsq>span{display:block;font-size:15px;font-weight:600;margin-bottom:5px}.nsn{display:inline-flex!important;align-items:center;gap:6px;font-size:14px;margin-left:6px}.nsn input{width:5.5em;min-height:40px}
-.tmw{display:flex;gap:8px;align-items:center}.tmw .tmx{flex:1 1 7em;min-width:0}.tmw input[type=time]{flex:0 0 auto;width:auto}.tmx.bad{border-color:#d93025!important}
+/* 17.12. abends: EIN Uhrzeit-Feld – tippen oder rechts auf die Uhr tippen (Rad) */
+.tmw{position:relative;display:block}.tmw .tmx{width:100%;padding-right:48px}.tmw .tmi{position:absolute;right:0;top:0;bottom:0;width:46px;display:flex;align-items:center;justify-content:center;color:var(--blue);pointer-events:none}.tmw input[type=time]{position:absolute;right:0;top:0;bottom:0;width:46px;height:100%;min-height:0;padding:0;margin:0;opacity:0;cursor:pointer;border:0;-webkit-appearance:none;appearance:none}.tmx.bad{border-color:#d93025!important}
 .sugs .chips{gap:5px}.sugs .chips button{min-height:30px;padding:3px 10px;font-size:13px;border-width:1px;border-radius:15px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .chips>span{font-size:13px;font-weight:600;color:var(--soft);margin-right:4px;min-width:5em}
@@ -230,7 +231,7 @@ label small{font-weight:400;color:var(--soft)}
 .paper .box b{font-weight:600;color:#0b2a4a}
 .paper ul{margin:0;padding-left:6mm}
 
-.paper .hj1{font-size:.82em;color:#4a5a6a;white-space:nowrap}
+.paper .hj1{display:inline!important;font-size:.82em;font-style:italic;font-weight:400;color:#6b7a88;white-space:nowrap}
 .paper .sigs{display:flex;gap:6mm;margin-top:9mm}.paper .sigs.ss{margin-top:8mm}.paper .sigs .w2{flex:1.6}
 .paper .sigs>div{flex:1;max-width:68mm}
 .paper .sigs i{display:block;border-bottom:.3mm solid #0b2a4a;min-height:5mm;font-style:normal;font-weight:600}
@@ -1185,9 +1186,12 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[data-bau]');if
 
 /* Zweimal tippen zum Löschen */
 function arm(btn,fn){
-  if(btn.classList.contains('arm')){clearTimeout(btn._t);btn.classList.remove('arm');btn.textContent=btn._l;fn();return}
-  btn._l=btn.textContent;btn.classList.add('arm');btn.textContent='Wirklich alles löschen?';
-  btn._t=setTimeout(()=>{btn.classList.remove('arm');btn.textContent=btn._l},4000);
+  const off=()=>{btn.classList.remove('arm');btn.textContent=btn._l;btn.style.width=btn.style.whiteSpace=btn.style.overflow=''};
+  if(btn.classList.contains('arm')){clearTimeout(btn._t);off();fn();return}
+  /* 17.12.: Knopf behält seine Breite – nichts rutscht in die nächste Zeile */
+  btn._l=btn.textContent;btn.style.width=btn.getBoundingClientRect().width+'px';btn.style.whiteSpace='nowrap';btn.style.overflow='hidden';btn.classList.add('arm');
+  btn.textContent='Wirklich löschen?';if(btn.scrollWidth>btn.clientWidth+1)btn.textContent='Wirklich?';
+  btn._t=setTimeout(off,4000);
 }
 /* ---------- Notenschlüssel ---------- */
 const st=load('nsr2',{fach:'Englisch',max:'',sys:'n',step:'1',look:''});
@@ -2460,7 +2464,7 @@ const KPFBASE=['Informationen zum Schuljahr','Wahl der/des Klassenpflegschaftsvo
 /* 17.12. nachm.: weitere übliche Themen zum Antippen (Elternabend = Klassenpflegschaft) */
 const KPFTOP=[...KPFBASE,'Leistungsbewertung und Klassenarbeiten','Termine im Schulhalbjahr (z. B. Elternsprechtag, Zeugnisse)','Klassenfahrt und Ausflüge','Berufsorientierung und Praktikum','Klassenregeln und Umgang miteinander','Handy- und Mediennutzung','Klassenkasse','Verschiedenes'];
 const FSPS=['Nein','LE','ES','SQ','HK','SE','GG','KM'];
-const UBKOP=['Frau Dincklage','Herr Jacob','Ausbildungslehrkraft','alle Lehrkräfte, deren Unterricht von diesem Unterrichtsbesuch betroffen ist','Frau Friedrich'];
+const UBKOP=['Frau Dincklage','Herr Jacob','Ausbildungslehrkraft','alle Lehrkräfte, deren Unterricht von diesem Unterrichtsbesuch betroffen ist','Frau Friedrich (ABB)'];
 
 const lns2=v=>String(v||'').split(/\n+/).map(x=>x.trim()).filter(Boolean);
 const OMART=[['pv','Pflichtverletzung'],['tp','Verletzung der Teilnahmepflicht (§ 43 SchulG)'],['so','Verstoß gegen die Schulordnung']];
@@ -2653,22 +2657,22 @@ const FORMS={
      fxRow('1fr 1fr',[['Fehlstunden',esc(opt0(d.fehl))],['davon unentschuldigt',esc(opt0(d.unent))]])]));
    B.push(fH('Arbeits- und Sozialverhalten')+`<div class="fbox">${opt0(d.asv)?esc(d.asv.trim()).replace(/\n/g,'<br>'):'&nbsp;'}</div>`);
    B.push(fH('Leistungsstand in den Fächern')+fxT([fxRow('1.9fr .5fr 3fr .75fr',[['Fach',''],['Note',''],['Bemerkung',''],['Blauer Brief','']])],'fsh'));
-   d.S.forEach((s,i)=>B.push(fxT([fxRow('1.9fr .5fr 3fr .75fr',[['',esc(eL(s.f)+(s.f==='WPU'&&s.d?' – '+s.d:''))+(s.wf?' <i class="hj1">(1. Halbjahr)</i>':'')],['',esc(s.n||'')],['',esc(s.b||'')],['',xbx(s.bb,'')]])],'fsr'+(i===d.S.length-1?' fsl':''))));
+   d.S.forEach((s,i)=>B.push(fxT([fxRow('1.9fr .5fr 3fr .75fr',[['',esc(eL(s.f)+(s.f==='WPU'&&s.d?' – '+s.d:''))+(s.wf?' <span class="hj1">(1. Halbjahr)</span>':'')],['',esc(s.n||'')],['',esc(s.b||'')],['',xbx(s.bb,'')]])],'fsr'+(i===d.S.length-1?' fsl':''))));
    B.push(fSigs([['','Schülerin/Schüler'],['','Eltern/Erziehungsberechtigte'],['',`Klassenleitung${opt0(d.lk)?' · '+esc(opt0(d.lk)):''}`]],'f3'));
    return{t,B,sl:'',datum:d.datum}}},
 
  ausflug:{l:'Ausflug / Projekt anmelden',d:'Interne Anmeldung – mindestens eine Woche vorher',
-  init:()=>({art:'Ausflug',klasse:'',tag:'',von:'',bis:'',leit:'',begl:'',fin:'',thema:'',ort:'in',ortx:'',u15:'',o15:'',datum:todayISO()}),
+  init:()=>({art:'Ausflug',klasse:'',tag:'',von:'',bis:'',leit:'',leit2:'',begl:'',fin:'',thema:'',ort:'in',ortx:'',u15:'',o15:'',datum:todayISO()}),
   steps:[
    {t:'Was & wann',f:[['art','Art','chips',{ch:[['Ausflug','Ausflug'],['Projekt','Projekt']]}],['klasse','Klasse','text',{req:1,ex:'z. B. 7b'}],['tag','Datum','date',{req:1,warn:d=>d.tag&&d.tag<isoAdd(todayISO(),7)?'Achtung: Bitte mindestens eine Woche vorher anmelden!':''}],['von','Beginn','time',{}],['bis','Ende','time',{}]]},
-   {t:'Personen & Geld',f:[['leit','Verantwortliche Leitung','text',{req:1,ex:'z. B. M. Mustermann'}],['begl','Begleitungen','area',{ex:'z. B. A. Beispiel, Schulbegleitung'}],['fin','Finanziert durch','text',{ex:'z. B. Klassenkasse, Förderverein'}]]},
+   {t:'Personen & Geld',f:[['leit','Verantwortliche Leitung','text',{req:1,ex:'z. B. M. Mustermann'}],['leit2','2. verantwortliche Lehrkraft','text',{ex:'z. B. A. Beispiel'}],['begl','Begleitungen','area',{ex:'z. B. A. Beispiel, Schulbegleitung'}],['fin','Finanziert durch','text',{ex:'z. B. Klassenkasse, Förderverein'}]]},
    {t:'Thema & Ort',f:[['thema','Thema','area',{req:1,ex:'z. B. Besuch im Neanderthal Museum: Leben in der Steinzeit'}],['ort','Ort','chips',{ch:[['in','in der Schule'],['aus','außerhalb der Schule']]}],['ortx','Wo genau?','text',{show:d=>d.ort==='aus',ex:'z. B. Neanderthal Museum, Mettmann'}],['u15','Tickets: SuS unter 15 Jahren','num',{show:d=>d.ort==='aus'}],['o15','Tickets: SuS über 15 Jahren','num',{show:d=>d.ort==='aus'}]]}],
   out(d,m){
    const B=[],t='Anmeldung eines Ausflugs / Projekts';
    B.push(`<h1 class="bt">${t}</h1><p class="fsub">Bitte mindestens <u>eine Woche</u> vorher anmelden!</p><p class="xbs fart">${xbx(d.art==='Ausflug','Ausflug')}${xbx(d.art==='Projekt','Projekt')}</p>`);
    const zr=[uhr(d.von),uhr(d.bis)].filter(Boolean).join(' – ');
    B.push(fxT([fxRow('1fr 1.3fr 1.3fr',[['Klasse',H(v(opt0(d.klasse),'Klasse'),m)],['Datum',H(v(dNum(d.tag),'Datum'),m)],['Zeitrahmen',esc(zr)]]),
-     fxRow('1fr',[['Verantwortliche Leitung des Ausflugs/Projekts',H(v(opt0(d.leit),'Leitung'),m)]]),
+     fxRow('1fr',[['Verantwortliche Leitung des Ausflugs/Projekts',H(v(opt0(d.leit),'Leitung'),m)+(opt0(d.leit2)?', '+esc(opt0(d.leit2)):'')]]),
      fxRow('1fr',[['Begleitungen',esc(opt0(d.begl)).replace(/\n/g,'<br>')]]),
      fxRow('1fr',[['Finanziert durch',esc(opt0(d.fin))]]),
      fxRow('1fr',[['Thema',H(v(opt0(d.thema),'Thema'),m).replace(/\n/g,'<br>')]]),
@@ -2710,6 +2714,7 @@ const FORMS={
      fxRow('1fr',[['Bei Anschaffungen: Wo verbleiben die angeschafften Gegenstände?',esc(opt0(d.verbl))]]),
      fxRow('1fr',[['Wer ist für die ordentliche Verwendung/Verwahrung zuständig?',esc(opt0(d.zust))]])]));
    B.push(fSigs([[esc(dNum(d.datum)),'Ort, Datum'],['','Unterschrift Antragstellerin/Antragsteller',1]]));
+   B.push(`<div class="box fnote"><span>!</span><span>Bitte geben Sie den ausgefüllten und unterschriebenen Antrag an Herrn Hahn weiter. Gern können Sie ihn auch einfach in sein Fach legen.</span></div>`);
    B.push(`<div class="fint"><b>INTERN</b>${fxT([fxRow('1fr 1.4fr',[['Antrag genehmigt am','&nbsp;'],['Antrag genehmigt durch (Unterschrift)','&nbsp;']]),fxRow('1fr',[['Sonstiges/Bemerkungen','&nbsp;<br>&nbsp;']])])}</div>`);
    return{t,B,sl:'',datum:d.datum}}}
 };
@@ -2976,7 +2981,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button[data-sug]
 document.addEventListener('input',e=>{if(e.target&&e.target.id&&document.querySelector(`button[data-sug="${e.target.id}"]`))sugMark(e.target)});
 /* 17.12. nachm.: neben jedem „Als PDF speichern“ / „Ganze Mappe als PDF“ ein Knopf „Per Mail senden“ */
 const MAILFOR=['epdf','bpdf','bmpdf','lpdf','lmpdf','fopdf','fompdf','nspdf'];
-function mailEnh(){for(const id of MAILFOR){const b=document.getElementById(id);if(!b||(b.nextElementSibling&&b.nextElementSibling.dataset.mfor===id))continue;
+function mailEnh(){for(const id of MAILFOR){const b0=document.getElementById(id);if(!b0)continue;const pr=document.getElementById(id.replace(/pdf$/,'print')),b=pr&&pr.parentNode===b0.parentNode?pr:b0;if(b.nextElementSibling&&b.nextElementSibling.dataset.mfor===id)continue;const old=b0.parentNode.querySelector(`.mailbtn[data-mfor="${id}"]`);if(old)old.remove();
   const x=document.createElement('button');x.type='button';x.className='ghost mailbtn';x.dataset.mfor=id;x.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:5px;flex:none"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Mail';x.title='Per Mail senden';x.setAttribute('aria-label','Per Mail senden');b.after(x)}}
 document.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest('button.mailbtn');if(!x)return;e.stopPropagation();const b=document.getElementById(x.dataset.mfor);if(!b)return;window._mail=Date.now();b.click()},true);
 mailEnh();new MutationObserver(()=>mailEnh()).observe(document.body,{childList:true,subtree:true});
@@ -2991,7 +2996,9 @@ function tmEnh(root){if(!root||!root.querySelectorAll)return;for(const tm of roo
   t.addEventListener('blur',()=>{const p=tmParse(t.value);if(p){t.value=p;t.classList.remove('bad')}else if(t.value.trim())t.classList.add('bad')});
   tm.addEventListener('input',()=>{if(document.activeElement!==t){t.value=tm.value;t.classList.remove('bad')}});
   tm.addEventListener('change',()=>{if(document.activeElement!==t){t.value=tm.value;t.classList.remove('bad')}});
-  w.appendChild(t);w.appendChild(tm)}}
+  const ic=document.createElement('span');ic.className='tmi';ic.setAttribute('aria-hidden','true');ic.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+  tm.setAttribute('aria-label','Uhrzeit am Rad auswählen');tm.tabIndex=-1;tm.addEventListener('click',()=>{try{tm.showPicker&&tm.showPicker()}catch(err){}});
+  w.appendChild(t);w.appendChild(ic);w.appendChild(tm)}}
 tmEnh(document.body);new MutationObserver(R=>{for(const r of R)for(const n of r.addedNodes)if(n.nodeType===1)tmEnh(n)}).observe(document.body,{childList:true,subtree:true});
 render();zrender();erender();lrender();show();
 }
@@ -3028,7 +3035,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20261217161922', later=false;
+  var APPV='20261217172000', later=false;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
