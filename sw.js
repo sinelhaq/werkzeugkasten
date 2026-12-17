@@ -1,6 +1,6 @@
 /* Werkzeugkasten - Service Worker. Speichert NUR die App-Dateien, keine Eingaben. */
-var V='20261217172706', CACHE='wk-'+V;
-var FILES=['./','./index.html','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png'];
+var V='20261217172852', CACHE='wk-'+V;
+var FILES=['./','./index.html','./manifest.webmanifest','./icon-180-c83dac63.png','./icon-192-c83dac63.png','./icon-512-c83dac63.png'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){
     return Promise.all(FILES.map(function(f){return fetch(f,{cache:'no-store'}).then(function(r){if(r.ok)return c.put(f,r)})}));
