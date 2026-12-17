@@ -232,6 +232,9 @@ label small{font-weight:400;color:var(--soft)}
 .paper ul{margin:0;padding-left:6mm}
 
 .paper .hj1{display:inline!important;font-size:.82em;font-style:italic;font-weight:400;color:#6b7a88;white-space:nowrap}
+.paper .nsb{width:100%;border-collapse:collapse;font-size:11pt}.paper .nsb td{background:none!important;padding:1.4mm 2mm;border-bottom:.25mm solid #dbe3ea;vertical-align:middle}.paper .nsb .g span{display:inline-block;text-align:center;line-height:7mm;width:7mm;height:7mm;border-radius:1.5mm;font-weight:700}.paper .nsb .w{width:30mm;color:#4a5a6a}.paper .nsb .bar{width:70mm}.paper .nsb .bar i{display:block;box-shadow:none;height:4mm;border-radius:1mm;min-width:.6mm}.paper .nsb .k{text-align:right;font-weight:700;width:10mm}.paper .nsb .p{text-align:right;color:#4a5a6a;width:14mm}
+.paper .nsc{display:grid;grid-template-columns:repeat(6,1fr);gap:2mm}.paper .nsc>div{border:.3mm solid #c9d5e0;border-radius:2mm;text-align:center;padding:0 0 2mm;overflow:hidden}.paper .nsc b{display:block;padding:1.2mm 0;font-size:11pt}.paper .nsc .k{display:block;font:700 20pt/1.1 'Fira Sans',sans-serif;margin-top:1.5mm;color:#0b2a4a}.paper .nsc .p{display:block;font-size:10pt;color:#4a5a6a}.paper .nsc small{display:block;font-size:7.5pt;color:#6b7a88;margin-top:.8mm}
+.paper .nsd{width:100%;border-collapse:collapse;font-size:11pt;text-align:center}.paper .nsd th,.paper .nsd td{padding:1.6mm 1mm;border-bottom:.25mm solid #dbe3ea}.paper .nsd th{font-weight:400;vertical-align:top;padding-top:1.4mm}.paper .nsd th b,.paper .nsd th small{display:block;text-align:center;font-size:13pt}.paper .nsd th small{font-size:7.5pt}.paper .nsd th small{display:block;font-size:7.5pt;color:#6b7a88;margin-top:.6mm}.paper .nsd td:first-child,.paper .nsd th:first-child{text-align:left;color:#4a5a6a;font-size:9.5pt}.paper .nsd .s{border-left:.3mm solid #9fb3c6;background:#f2f6fa}
 .paper .sigs{display:flex;gap:6mm;margin-top:9mm}.paper .sigs.ss{margin-top:8mm}.paper .sigs .w2{flex:1.6}
 .paper .sigs>div{flex:1;max-width:68mm}
 .paper .sigs i{display:block;border-bottom:.3mm solid #0b2a4a;min-height:5mm;font-style:normal;font-weight:600}
@@ -2657,7 +2660,7 @@ const FORMS={
      fxRow('1fr 1fr',[['Fehlstunden',esc(opt0(d.fehl))],['davon unentschuldigt',esc(opt0(d.unent))]])]));
    B.push(fH('Arbeits- und Sozialverhalten')+`<div class="fbox">${opt0(d.asv)?esc(d.asv.trim()).replace(/\n/g,'<br>'):'&nbsp;'}</div>`);
    B.push(fH('Leistungsstand in den Fächern')+fxT([fxRow('1.9fr .5fr 3fr .75fr',[['Fach',''],['Note',''],['Bemerkung',''],['Blauer Brief','']])],'fsh'));
-   d.S.forEach((s,i)=>B.push(fxT([fxRow('1.9fr .5fr 3fr .75fr',[['',esc(eL(s.f)+(s.f==='WPU'&&s.d?' – '+s.d:''))+(s.wf?' <span class="hj1">(1. Halbjahr)</span>':'')],['',esc(s.n||'')],['',esc(s.b||'')],['',xbx(s.bb,'')]])],'fsr'+(i===d.S.length-1?' fsl':''))));
+   d.S.forEach((s,i)=>B.push(fxT([fxRow('1.9fr .5fr 3fr .75fr',[['',esc(eL(s.f)+(s.f==='WPU'&&s.d?' – '+s.d:''))+(s.wf?' <span class="hj1">(1.&nbsp;HJ)</span>':'')],['',esc(s.n||'')],['',esc(s.b||'')],['',xbx(s.bb,'')]])],'fsr'+(i===d.S.length-1?' fsl':''))));
    B.push(fSigs([['','Schülerin/Schüler'],['','Eltern/Erziehungsberechtigte'],['',`Klassenleitung${opt0(d.lk)?' · '+esc(opt0(d.lk)):''}`]],'f3'));
    return{t,B,sl:'',datum:d.datum}}},
 
@@ -2943,7 +2946,11 @@ function nsSheet(){
   const komp=[...NS.komp,...lns(NS.kompX)];
   B.push(blk(`<h1 class="bt" style="margin-bottom:0">Klassenarbeit Nr. ${esc(NS.nr)} – ${kl?esc(kl):'<span class="ph">(Klasse/Kurs)</span>'} – ${esc(st.fach)}</h1><p class="lsub">Notenspiegel zur Vorlage bei der Schulleitung</p>`));
   B.push(blk(`<div class="box"><b>Thema:</b><span>${NS.thema.trim()?esc(NS.thema.trim()):'<span class="ph">(Thema)</span>'}</span><b>Datum der Arbeit:</b><span>${NS.datum?esc(dNum(NS.datum)):'<span class="ph">(Datum der Arbeit)</span>'}</span><b>Fachlehrkraft:</b><span>${NS.lk.trim()?esc(NS.lk.trim()):'<span class="ph">(Fachlehrkraft)</span>'}</span><b>${esc(K.t==='Aufgabentyp'&&!lns(NS.kompX).length?(NS.komp.length>1?'Aufgabentypen':'Aufgabentyp'):'Kompetenzen')}:</b><span>${komp.length?komp.map(esc).join('<br>'):'–'}</span></div>`));
-  B.push(blk(`<h3 class="lh3">Notenspiegel</h3><table class="nkt nks"><tr><th>Note</th>${[1,2,3,4,5,6].map(g=>`<th>${g}</th>`).join('')}</tr><tr><td>Anzahl</td>${c.cnt.map(k=>`<td><b>${k}</b></td>`).join('')}</tr><tr><td>Anteil</td>${c.cnt.map(k=>`<td>${c.n?Math.round(k/c.n*100)+' %':''}</td>`).join('')}</tr></table>`));
+  const V=window.NSV||'a',GN=['sehr gut','gut','befriedigend','ausreichend','mangelhaft','ungenügend'],pc=k=>c.n?Math.round(k/c.n*100)+' %':'–',mx=Math.max(1,...c.cnt);
+  if(V==='b')B.push(blk(`<h3 class="lh3">Notenspiegel</h3><table class="nsb">${c.cnt.map((k,i)=>`<tr><td class="g"><span style="background:${col(i+1)};color:${fg(i+1)}">${i+1}</span></td><td class="w">${GN[i]}</td><td class="bar"><i style="width:${Math.round(k/mx*100)}%;background:${col(i+1)}"></i></td><td class="k">${k}</td><td class="p">${pc(k)}</td></tr>`).join('')}</table>`));
+  else if(V==='c')B.push(blk(`<h3 class="lh3">Notenspiegel</h3><div class="nsc">${c.cnt.map((k,i)=>`<div><b style="background:${col(i+1)};color:${fg(i+1)}">${i+1}</b><span class="k">${k}</span><span class="p">${pc(k)}</span><small>${GN[i]}</small></div>`).join('')}</div>`));
+  else if(V==='d')B.push(blk(`<h3 class="lh3">Notenspiegel</h3><table class="nsd"><tr><th>Note</th>${GN.map((n,i)=>`<th style="border-top:1.6mm solid ${col(i+1)}"><b>${i+1}</b><small>${n}</small></th>`).join('')}<th class="s">gesamt</th></tr><tr><td>Anzahl</td>${c.cnt.map(k=>`<td><b>${k}</b></td>`).join('')}<td class="s"><b>${c.n}</b></td></tr><tr><td>Anteil</td>${c.cnt.map(k=>`<td>${pc(k)}</td>`).join('')}<td class="s">100 %</td></tr></table>`));
+  else B.push(blk(`<h3 class="lh3">Notenspiegel</h3><table class="nkt nks"><tr><th>Note</th>${[1,2,3,4,5,6].map(g=>`<th>${g}</th>`).join('')}</tr><tr><td>Anzahl</td>${c.cnt.map(k=>`<td><b>${k}</b></td>`).join('')}</tr><tr><td>Anteil</td>${c.cnt.map(k=>`<td>${c.n?Math.round(k/c.n*100)+' %':''}</td>`).join('')}</tr></table>`));
   B.push(blk(`<div class="box"><b>Arbeiten gesamt:</b><span>${c.n}</span><b>Durchschnitt:</b><span><b>${c.n?fmt(c.avg,2):'–'}</b></span><b>davon mangelhaft/ungenügend:</b><span>${c.low}${c.n?` (${Math.round(c.low/c.n*100)} %)`:''}${c.low*3>c.n&&c.n?' – mehr als ein Drittel, Entscheidung der Schulleitung erforderlich':''}</span></div>`));
   const anz=(on,n)=>on?(String(n).trim()?esc(String(n).trim()):'<span class="ph">(Anzahl)</span>'):'keine';
   B.push(blk(`<div class="box"><b>DaZ-Schüler/-innen ohne Note:</b><span>${anz(NS.daz,NS.dazN)}</span><b>Förderschüler/-innen ohne Note:</b><span>${anz(NS.fs,NS.fsN)}</span><b>Bewertungsschema:</b><span>${NS.ab?'abgewichen':'eingehalten'}</span></div>`));
@@ -3035,7 +3042,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20261217172000', later=false;
+  var APPV='20261217172559', later=false;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
