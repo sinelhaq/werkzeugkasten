@@ -317,7 +317,7 @@ body.zpadon{padding-bottom:190px}
 .lnk{background:none;border:0;padding:0;min-height:0;color:var(--blue);text-decoration:underline;font:inherit;cursor:pointer}.flab{display:block;font-weight:600;margin:0 0 6px}
 .fsrow{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:0 0 10px;padding:0 0 10px;border-bottom:1px solid var(--line)}.fsrow>b{flex:1 1 130px;overflow-wrap:anywhere}.fsrow .fsn{flex:0 0 76px;width:76px}.fsrow .fsb{flex:3 1 200px;min-width:0}.fsrow .chk{flex:0 0 auto;white-space:nowrap;margin:0}.fsrow .chk input{width:22px;height:22px;flex:none}.fsrow .brm{flex:0 0 auto;min-height:40px;padding:4px 12px}.fsrow .fsw{flex:1 1 100%;order:1;margin-top:2px;max-width:none}.fsrow .fsw span{font-size:14px;font-weight:600;display:block;margin-bottom:4px}.fsrow .fsw input{width:100%;max-width:420px}
 .paper .slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2mm 2mm;margin:2mm 0 1mm}.paper .slots.s1{grid-template-columns:1fr;max-width:95mm;margin-left:10mm}.paper .slots .cb{margin:0;font-size:.92em;white-space:nowrap}.paper .slots .cb.np i{visibility:hidden}.paper .slots .cb.np span{font-style:italic;color:#555}
-.paper .mbx{white-space:normal;line-height:1.45}.paper .satg{display:grid;grid-template-columns:repeat(5,1fr);gap:.3mm 2mm;margin:1mm 0 2.5mm;font-size:10pt;font-variant-numeric:tabular-nums}.paper .satg.sg6{font-size:9pt;gap:0 2mm}.paper .satg.sg7{grid-template-columns:repeat(7,1fr)}.paper .satg span::before{content:'• ';color:#6b8299}.paper .salns i{display:block;height:7mm;border-bottom:.3mm solid #9fb3c6}.paper .sapt td{height:6.5mm;font-size:9.5pt}.paper .sack>div{margin:0 0 1mm;font-size:10pt}.paper .sablk{display:grid;grid-template-columns:repeat(7,1fr);gap:1.2mm;margin:0 0 3mm}.paper .sablk i{display:block;height:6.5mm;border:.3mm solid #9fb3c6;border-radius:1mm}.paper .sabt td{height:7mm}.paper .sag{color:#6b8299;font-style:italic}.paper .suw>div{margin:0 0 1.6mm}.paper .suw .sux{display:block;font-size:.85em;color:#333;margin:.6mm 0 0 6.5mm}
+.paper .mbx{white-space:normal;line-height:1.45}.paper .satg{display:grid;grid-template-columns:repeat(5,1fr);gap:.3mm 2mm;margin:1mm 0 2.5mm;font-size:10pt;font-variant-numeric:tabular-nums}.paper .satg.sg6{font-size:9pt;gap:0 2mm}.paper .satg.sg7{grid-template-columns:repeat(7,1fr)}.paper .satg span::before{content:'• ';color:#6b8299}.paper .salns i{display:block;height:7mm;border-bottom:.3mm solid #9fb3c6}.paper .sapt td{height:6.5mm;font-size:9.5pt}.paper .sack>div{margin:0 0 1mm;font-size:10pt}.paper .sabx{min-height:0;font-size:inherit;line-height:inherit}.paper .sabx>b.sah{display:block;margin-bottom:1mm}.paper .saul{margin:1mm 0 2mm;padding-left:5mm}.paper .saul li{margin:0 0 1mm}.paper .sarg{font-size:8.5pt;color:#555;margin:2mm 0 0}.paper .sablk{display:grid;grid-template-columns:repeat(7,1fr);gap:1.2mm;margin:0 0 3mm}.paper .sablk i{display:block;height:6.5mm;border:.3mm solid #9fb3c6;border-radius:1mm}.paper .sabt td{height:7mm}.paper .sag{color:#6b8299;font-style:italic}.paper .suw>div{margin:0 0 1.6mm}.paper .suw .sux{display:block;font-size:.85em;color:#333;margin:.6mm 0 0 6.5mm}
 .paper .zkt{width:100%;border-collapse:collapse;margin:3mm 0 2mm;font-size:10.5pt}.paper .zkt th{text-align:left;font:600 9pt 'Fira Sans',sans-serif;color:#0b2a4a;border-bottom:.4mm solid #0b2a4a;padding:1.2mm 2mm}.paper .zkt td{border-bottom:.25mm solid #9fb3c8;padding:1.6mm 2mm;height:5.2mm}
 .zwrow input{flex:1 1 120px;min-width:0}.zwrow select{flex:1 1 170px;min-height:40px}
 .paper .fsub{font:600 10pt 'Fira Sans',sans-serif;color:#007fcb;letter-spacing:.06em;text-transform:uppercase;margin:-1mm 0 3mm}
@@ -1841,7 +1841,7 @@ function paper(mark=true){
   return __s+(eb.anl==='praktikum'&&vtrTyp()?vtrPage(mark):'');
 }
 /* A4-Seiten im Schulbriefkopf setzen (Elternbriefe und Lern- und Förderempfehlungen) */
-function sheet({blocks,sl='',adr=[],ftt='',datum='',mark=true,fit=true,side=true}){
+function sheet({blocks,sl='',adr=[],ftt='',datum='',mark=true,fit=true,side=true,pnum=false}){
   /* Rückmeldungen einheitlich wie beim Blauen Brief: blauer Kasten „… AN DIE SCHULE“, darüber die Abtrennlinie */
   if(sl)sl=sl.replace(/^<div class="slip( fslip)?"><div class="cut"><span>([^<]*)<\/span><\/div>([\s\S]*)<\/div>$/,(m0,f,t,inner)=>`<div class="slip nslip${f||''}"><div class="cut"><span>✂ HIER ABTRENNEN</span></div><div class="bslip"><div class="bsh">${t} AN DIE SCHULE<span>bitte ausgefüllt zurückgeben</span></div><div class="bsb">${inner}</div></div></div>`);
 
@@ -1859,7 +1859,7 @@ function sheet({blocks,sl='',adr=[],ftt='',datum='',mark=true,fit=true,side=true
     /* passt die Rückmeldung nicht mehr darunter: Gruß und Unterschriften wandern mit auf die nächste Seite */
     const last=pages[pages.length-1];pages.push(last.length>1?[last.pop()]:[]);
   }
-  const n=pages.length,ft=i=>`<div class="ft"><b class="fw">WFS</b><span class="fs">|</span><span class="gs"><i>GEMEINSAM</i> <i>SIND WIR</i> <i>STARK</i></span>${n>1?` · Seite ${i+1} von ${n}`:''}</div>`;
+  const n=pages.length,ft=i=>`<div class="ft"><b class="fw">WFS</b><span class="fs">|</span><span class="gs"><i>GEMEINSAM</i> <i>SIND WIR</i> <i>STARK</i></span>${n>1||pnum?` · Seite ${i+1} von ${n}`:''}</div>`;
   const head=`<div class="lh"><img class="dus" src="${IMG_DUS}" alt=""><div class="sn_">Wilhelm-Ferdinand-Schüßler-Tagesschule<br>Landeshauptstadt Düsseldorf</div><img class="wfs" src="${IMG_WFS}" alt=""></div>
 <div class="rule"><i></i><i></i><i></i></div>
 <aside class="side"><b>Landeshauptstadt<br>Düsseldorf</b>Wilhelm-Ferdinand-<br>Schüßler-Tagesschule<br>Städt. Gemeinschafts-<br>hauptschule<br>Sekundarstufe I<br><br>Rather Kreuzweg 21<br>40472 Düsseldorf<br><br><b>Telefon</b>0211.89-92881<br><b>Fax</b>0211.89-29305<br><b>E-Mail</b>gh.ratherkreuzweg@wfs<br>-tagesschule.nrw.schule<br><b>Datum</b><span class="dl">${H(v(dKurzZ(datum),'Datum'),mark)}</span></aside>
@@ -2520,9 +2520,9 @@ function saSteps(d){const A=Object.fromEntries(FORMS.sab.all.map(f=>[f[0],f])),F
   const s0=S('Schriftstück & Schüler/in',['doc',...(doc==='pro'?['pblank']:[]),'kind','kg','klasse',['geb',doc==='anh'?{req:1}:null]]),adr=S('Anschrift',['anr','anrName','adrn','adrs','adro',...(doc==='auf'||doc==='anh'||doc==='zuf'?['zust']:[])]);
   const tg=S('Fehltage',[['tage',doc==='auf'||doc==='anh'||doc==='zuf'?{req:1}:null],...(doc==='anh'?['ferien']:[])]);
   if(doc==='ges')return[s0,adr,tg,S('Gespräch',['gtag','gzeit','graum','gmit','gkind','absn','absn2','rolle','slsig','ruck','datum'])];
-  if(doc==='auf')return[s0,adr,tg,S('Aufforderung',['attest','hilfe','absn','absn2','slname','ruck','datum'])];
+  if(doc==='auf')return[s0,adr,tg,S('Aufforderung',['bisher','attest','hilfe','absn','absn2','slname','ruck','datum'])];
   if(doc==='anh')return[s0,adr,tg,S('Anhörung',['wer','du','info','frist','gesp','slname','datum'])];
-  if(doc==='zuf')return[s0,adr,tg,S('Zuführung',['aufDat','zab','jug','slname','ruck','datum'])];
+  if(doc==='zuf')return[s0,adr,tg,S('Zuführung',['aufDat','zab','bisher','jug','slname','ruck','datum'])];
   return[s0,S('Fehltage & Maßnahmen',['tage','bisher','absn','absn2','jug','datum'])]}
 const UBKOP=['Frau Dincklage','Herr Jacob','Ausbildungslehrkraft','alle Lehrkräfte, deren Unterricht von diesem Unterrichtsbesuch betroffen ist','Frau Friedrich (ABB)'];
 
@@ -2887,51 +2887,73 @@ const FORMS={
    ['datum','Datum des Schreibens','date',{req:1}]],
   outs(d,m){
    const K=SAK[d.kg]||SAK.k,nm=H(v(opt0(d.kind),'Name des Kindes'),m),kl=H(v(opt0(d.klasse),'Klasse'),m),gb=d.geb?' (geb. am '+esc(dNum(d.geb))+')':(d.doc==='anh'?' (geb. am '+H(v('','Geburtsdatum'),m)+')':''),{T}=saTage(d),TA=T.filter(t=>!t.alt),dat=esc(dNum(d.datum));
-   const P=(t,B,o={})=>({t,B,sl:o.sl||'',adr:o.adr||[],datum:d.datum,side:o.side,fit:true});
+   const kn=K.n.replace(/^I/,'i'),ka=K.a.replace(/^I/,'i'),kg={t:'Ihrer Tochter',s:'Ihres Sohnes',k:'Ihres Kindes'}[d.kg]||'Ihres Kindes',nT=n=>n===1?'einem Tag':n+' Tagen';
+   const P=(t,B,o={})=>({t,B,sl:o.sl||'',adr:o.adr||[],datum:d.datum,side:o.side,fit:!!o.fit,pnum:!o.fit});
    const sub=x=>`<p class="fsub" style="margin:0 0 1mm;text-transform:none;letter-spacing:0">${x}</p>`;
    const sl=(name)=>H(v(opt0(name),'Name'),m);
-   const kenn=t=>d.ruck?fSlip('KENNTNISNAHME',`<p>Ich habe das Schreiben „${t}“ für <b>${nm}</b>, Klasse ${kl}, vom ${dat} zur Kenntnis genommen.</p>${fSigs([['','Ort, Datum'],['','Unterschrift der/des Erziehungsberechtigten',1]],'ss')}`):'';
-   const bis=lns(d.bisher);
+   const box=(h,x)=>`<div class="fbox mbx sabx"><b class="sah">${h}</b>${x}</div>`,ul=L=>`<ul class="saul">${L.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+   const rg=x=>`<p class="sarg">Rechtsgrundlagen: ${x} – jeweils in der aktuell geltenden Fassung.</p>`;
+   const kenn=t=>d.ruck?fSlip('KENNTNISNAHME',`<p>Ich habe das Schreiben „${t}“ für <b>${nm}</b>, Klasse ${kl}, vom ${dat} erhalten und zur Kenntnis genommen.</p>${fSigs([['','Ort, Datum'],['','Unterschrift der/des Erziehungsberechtigten',1]],'ss')}`):'';
+   const bis=lns(d.bisher),kls=[d.absn,d.absn2].map(opt0).filter(Boolean);
+   const ENT=`Kann ${kn} wegen Krankheit oder aus einem anderen nicht vorhersehbaren Grund nicht zur Schule kommen, benachrichtigen Sie die Schule bitte unverzüglich – am besten am ersten Fehltag morgens – und teilen Sie den Grund schriftlich mit (§ 43 Abs. 2 SchulG NRW). Eine Befreiung oder Beurlaubung vom Unterricht ist nur auf vorherigen Antrag möglich; eine Verlängerung der Ferien ist grundsätzlich nicht erlaubt (§ 43 SchulG NRW).`;
    if(d.doc==='ges'){const t='Einladung zu einem Gespräch',B=[],W=!!opt0(d.absn2)||(d.slsig&&d.rolle!=='Schulleitung');
     B.push(sub('Erzieherische Einwirkung gemäß § 53 Abs. 2 SchulG NRW')+`<h1 class="bt">${t}</h1>`,`<p>${saAn(d,m)}</p>`);
-    B.push(`<p>${K.n} <b>${nm}</b>, Klasse ${kl}, hat in letzter Zeit ${T.length?'an folgenden Tagen ':'mehrfach '}unentschuldigt im Unterricht gefehlt${T.length?':':'.'}</p>`+(T.length?saGrid(T,m):''));
-    B.push(`<p>Der regelmäßige Schulbesuch ist für den Schulabschluss und die Zukunft Ihres Kindes sehr wichtig. Als Eltern sind Sie nach § 41 Abs. 1 SchulG NRW verpflichtet, dafür zu sorgen, dass Ihr Kind regelmäßig am Unterricht und an den verbindlichen Veranstaltungen der Schule teilnimmt. ${W?'Wir möchten':'Ich möchte'} gemeinsam mit Ihnen${d.gkind?' und Ihrem Kind':''} über die Gründe für das Fehlen sprechen und überlegen, wie wir Ihr Kind unterstützen können. Deshalb ${W?'laden wir':'lade ich'} Sie herzlich zu einem Gespräch ein:</p>`);
-    B.push(`<p class="fbox mbx" style="min-height:0;font-size:inherit;line-height:inherit"><b>${H(v(dLang(d.gtag),'Termin'),m)}</b>, ${H(v(d.gzeit?uhr(d.gzeit):'','Uhrzeit'),m)}${opt0(d.graum)?', Raum '+esc(opt0(d.graum)):''}${d.gmit.length?`<br>Außerdem nehmen teil: ${esc(d.gmit.join(', ').replace(/, ([^,]*)$/,' und $1'))}`:''}</p>`);
+    B.push(`<p>${K.n} <b>${nm}</b>, Klasse ${kl}, hat in letzter Zeit ${T.length?`an ${nT(T.length)} unentschuldigt im Unterricht gefehlt:`:'mehrfach unentschuldigt im Unterricht gefehlt.'}</p>`+(T.length?saGrid(T,m):''));
+    B.push(`<p>Für ${T.length===1?'diesen Tag':'diese Tage'} liegt der Schule keine Entschuldigung vor. Falls Sie bereits eine Entschuldigung abgegeben haben oder es sich um ein Versehen handelt, bringen Sie die Entschuldigung bitte zum Gespräch mit.</p>`);
+    B.push(`<p>Der regelmäßige Schulbesuch ist für den Schulabschluss und die Zukunft Ihres Kindes sehr wichtig. Als Eltern sind Sie nach § 41 Abs. 1 SchulG NRW verpflichtet, dafür zu sorgen, dass Ihr Kind regelmäßig am Unterricht und an den verbindlichen Veranstaltungen der Schule teilnimmt. Ihr Kind selbst ist nach § 43 Abs. 1 SchulG NRW verpflichtet, regelmäßig und pünktlich am Unterricht teilzunehmen.</p>`);
+    B.push(`<p>Oft stecken hinter dem Fehlen Schwierigkeiten, bei denen wir gemeinsam helfen können – in der Schule, in der Familie oder im Freundeskreis. ${W?'Wir möchten':'Ich möchte'} deshalb mit Ihnen${d.gkind?' und Ihrem Kind':''} über die Gründe sprechen und gemeinsam überlegen, wie wir Ihr Kind unterstützen können. ${W?'Wir laden':'Ich lade'} Sie herzlich zu einem Gespräch ein:</p>`);
+    B.push(`<div class="fbox mbx sabx"><b>${H(v(dLang(d.gtag),'Termin'),m)}</b>, ${H(v(d.gzeit?uhr(d.gzeit):'','Uhrzeit'),m)}${opt0(d.graum)?', Raum '+esc(opt0(d.graum)):''}${d.gmit.length?`<br>Außerdem nehmen teil: ${esc(d.gmit.join(', ').replace(/, ([^,]*)$/,' und $1'))}`:''}${d.gkind?`<br>Bitte bringen Sie ${ka} mit.`:''}</div>`);
     B.push(`<p>Wenn Sie den Termin nicht wahrnehmen können, melden Sie sich bitte umgehend in der Schule, damit wir einen anderen Termin vereinbaren können.</p>`);
+    B.push(`<p>Bitte denken Sie daran: ${ENT}</p>`);
+    B.push(`<p>Wir hoffen, dass wir gemeinsam eine gute Lösung finden. Sollte ${kn} weiterhin unentschuldigt fehlen, muss die Schule die weiteren Schritte einleiten, die das Schulgesetz vorsieht.</p>`);
     const rz=`${esc(d.rolle)}${d.rolle==='Klassenleitung'&&opt0(d.klasse)?' '+esc(opt0(d.klasse)):''}`;
     B.push(`<p>Mit freundlichen Grüßen</p>${fSigs([['',`${sl(d.absn)} · ${rz}`],...(opt0(d.absn2)?[['',`${esc(opt0(d.absn2))} · ${rz}`]]:[]),...(d.slsig&&d.rolle!=='Schulleitung'?[['',`${sl(d.slname)} · Schulleitung`]]:[])])}`);
     const s=d.ruck?fSlip('RÜCKMELDUNG',`<p>Gespräch am ${H(v(dNum(d.gtag),'Termin'),m)} über die Fehlzeiten von <b>${nm}</b>, Klasse ${kl}:</p><div class="cb"><i></i>Wir kommen zum Gespräch.</div><div class="cb"><i></i>Wir können nicht. Bitte rufen Sie uns an unter: ______________________</div>${fSigs([['','Ort, Datum'],['','Unterschrift der/des Erziehungsberechtigten',1]],'ss')}`):'';
     return[P(t,B,{sl:s,adr:saAdr(d)})]}
    if(d.doc==='auf'){const t='Schriftliche Aufforderung zum regelmäßigen Schulbesuch',B=[];
     B.push(sub('gemäß § 41 SchulG NRW')+`<h1 class="bt" style="font-size:16pt">${t}</h1>`,`<p>${saAn(d,m)}</p>`);
-    B.push(`<p>${K.n} <b>${nm}</b>, Klasse ${kl}, hat an folgenden Tagen unentschuldigt im Unterricht gefehlt:</p>`+saGrid(T,m)+`<p>Unsere bisherigen Gespräche und Hinweise haben leider nicht zu einem regelmäßigen Schulbesuch geführt. Als Eltern sind Sie verpflichtet, dafür zu sorgen, dass Ihr Kind regelmäßig am Unterricht und an den verbindlichen Schulveranstaltungen teilnimmt (§ 41 Abs. 1 SchulG NRW). <b>Wir fordern Sie hiermit auf, ab sofort für den regelmäßigen Schulbesuch ${K.a==='Ihr Kind'?'Ihres Kindes':K.a==='Ihre Tochter'?'Ihrer Tochter':'Ihres Sohnes'} zu sorgen.</b>${d.attest?' <b>Wegen begründeter Zweifel verlangt die Schule ab sofort für jedes Fehlen wegen Krankheit ein ärztliches Attest (§ 43 Abs. 2 SchulG NRW).</b>':''}</p>`);
-    B.push(`<p class="fbox mbx" style="min-height:0;font-size:inherit;line-height:inherit"><b>Bitte beachten Sie:</b> Unentschuldigtes Fehlen ist eine Ordnungswidrigkeit und kann mit einer Geldbuße bis zu 1.000 Euro geahndet werden, ab 14 Jahren auch gegenüber der Schülerin / dem Schüler selbst (§ 126 SchulG NRW). Bleibt diese Aufforderung ohne Erfolg, kann die Schule beim ${SABEH} ein Bußgeldverfahren beantragen und die Ordnungsbehörde um zwangsweise Zuführung zur Schule ersuchen (§ 41 Abs. 4 SchulG NRW); die Schulaufsicht kann ein Zwangsgeld festsetzen (§ 41 Abs. 5 SchulG NRW).</p>`);
-    B.push(`<p>${d.hilfe?'Wenn es Schwierigkeiten gibt, unterstützen Sie die Klassenleitung, die Schulsozialarbeit unserer Schule und das Jugendamt gern.<br>':''}Mit freundlichen Grüßen</p>${fSigs([['',`${sl(d.absn)} · Klassenleitung ${kl}`],...(opt0(d.absn2)?[['',`${esc(opt0(d.absn2))} · Klassenleitung ${kl}`]]:[]),['',`${sl(d.slname)} · Schulleitung`]])}`);
+    B.push(`<p>${K.n} <b>${nm}</b>, Klasse ${kl}, hat trotz bestehender Schulpflicht an ${nT(T.length)} unentschuldigt im Unterricht gefehlt:</p>`+saGrid(T,m));
+    B.push(bis.length?`<p>Die Schule hat bereits versucht, gemeinsam mit Ihnen eine Lösung zu finden:</p>${ul(bis.map(esc))}<p>Diese Bemühungen haben leider nicht dazu geführt, dass ${kn} wieder regelmäßig am Unterricht teilnimmt.</p>`:`<p>Unsere bisherigen Gespräche und Hinweise haben leider nicht dazu geführt, dass ${kn} wieder regelmäßig am Unterricht teilnimmt.</p>`);
+    B.push(`<p>Nach § 41 Abs. 1 SchulG NRW sind Sie als Eltern verpflichtet, dafür zu sorgen, dass Ihr Kind regelmäßig am Unterricht und an den verbindlichen Veranstaltungen der Schule teilnimmt. Ihr Kind selbst ist nach § 43 Abs. 1 SchulG NRW zur regelmäßigen Teilnahme verpflichtet.</p><p><b>Wir fordern Sie hiermit auf, ab sofort für den regelmäßigen Schulbesuch ${kg} zu sorgen.</b></p>`);
+    B.push(`<p>${ENT}${d.attest?` <b>Da begründete Zweifel bestehen, ob ${kn} wegen Krankheit fehlt, verlangt die Schule ab sofort für jedes Fehlen wegen Krankheit ein ärztliches Attest (§ 43 Abs. 2 SchulG NRW).</b> Ohne Attest wird das Fehlen als unentschuldigt gewertet.`:''}</p>`);
+    B.push(box('Was geschieht, wenn das unentschuldigte Fehlen weitergeht?',ul([
+     `Unentschuldigtes Fehlen ist eine <b>Ordnungswidrigkeit</b>. Sie kann mit einer <b>Geldbuße bis zu 1.000 Euro</b> geahndet werden (§ 126 SchulG NRW). Über das Bußgeld entscheidet das ${SABEH}. Ab 14 Jahren kann auch gegen die Schülerin / den Schüler selbst eine Geldbuße festgesetzt werden.`,
+     `Vor einem Antrag auf ein Bußgeld werden Sie – und ab 14 Jahren auch Ihr Kind – schriftlich angehört (§ 55 OWiG).`,
+     `Die Schule kann die zuständige Ordnungsbehörde ersuchen, Ihr Kind der Schule <b>zwangsweise zuzuführen</b> (§ 41 Abs. 4 SchulG NRW).`,
+     `Die Schulaufsicht kann <b>Zwangsmittel</b>, z. B. ein Zwangsgeld, gegen Sie festsetzen (§ 41 Abs. 5 SchulG NRW).`,
+     `Außerdem kann die Schule <b>Ordnungsmaßnahmen</b> nach § 53 Abs. 3 SchulG NRW treffen.`])));
+    if(d.hilfe)B.push(`<p>Wenn es Schwierigkeiten gibt, die den Schulbesuch erschweren, sprechen Sie uns bitte an. Die Klassenleitung und die Schulsozialarbeit unserer Schule unterstützen Sie gern. Auch das Jugendamt bietet Familien Beratung und Hilfe an.</p>`);
+    B.push(`<p>Wir hoffen sehr, dass weitere Schritte nicht nötig werden.</p><p>Mit freundlichen Grüßen</p>${fSigs([...(kls.length?kls.map(n=>['',`${esc(n)} · Klassenleitung ${kl}`]):[['',`${sl('')} · Klassenleitung ${kl}`]]),['',`${sl(d.slname)} · Schulleitung`]])}`);
+    B.push(rg('§§ 41, 43, 53, 126 SchulG NRW; § 55 OWiG; Runderlass „Überwachung der Schulpflicht“ (BASS 12-51 Nr. 5)'));
     return[P(t,B,{sl:kenn('Schriftliche Aufforderung zum regelmäßigen Schulbesuch'),adr:saAdr(d)})]}
    if(d.doc==='anh'){const R=[],fr=H(v(dNum(d.frist),'Frist'),m),n=TA.length;
-    const brief=kid=>{const du=kid?d.du:'',D=du==='du',t='Anhörung im Bußgeldverfahren',B=[];
+    const brief=kid=>{const du=kid?d.du:'',D=du==='du',t='Anhörung im Bußgeldverfahren',B=[],S=(a,b)=>D?a:b;
      B.push(sub('Anhörung gemäß § 55 OWiG wegen Verletzung der Schulpflicht (§ 126 SchulG NRW)')+`<h1 class="bt">${t}</h1>`,`<p>${saAn(d,m,du)}</p>`);
-     B.push(kid?`<p>nach den Unterlagen der Schule ${D?'hast du':'haben Sie'} an den folgenden Tagen unentschuldigt im Unterricht gefehlt (Klasse ${kl}):</p>`:`<p>nach den Unterlagen der Schule hat ${K.n.replace(/^I/,'i')} <b>${nm}</b>${gb}, Klasse ${kl}, an den folgenden Tagen unentschuldigt im Unterricht gefehlt:</p>`);
+     B.push(kid?`<p>nach den Unterlagen der Schule ${S('hast du','haben Sie')} an den folgenden ${n===1?'Tag':n+' Tagen'} unentschuldigt im Unterricht gefehlt (Klasse ${kl}):</p>`:`<p>nach den Unterlagen der Schule hat ${kn} <b>${nm}</b>${gb}, Klasse ${kl}, an den folgenden ${n===1?'Tag':n+' Tagen'} unentschuldigt im Unterricht gefehlt:</p>`);
      B.push(saGrid(TA,m));
-     B.push(kid?`<p>${D?'Dir':'Ihnen'} wird vorgeworfen, an diesen Tagen ${D?'deine':'Ihre'} Schulpflicht verletzt zu haben, indem ${D?'du':'Sie'} nicht am Unterricht teilgenommen ${D?'hast':'haben'} (§ 43 Abs. 1 SchulG NRW). Nach Vollendung des 14. Lebensjahres ist dies eine Ordnungswidrigkeit nach § 126 Abs. 1 SchulG NRW, die mit einer Geldbuße bis zu 1.000 Euro geahndet werden kann.</p>`:`<p>Ihnen wird vorgeworfen, als Eltern nicht dafür gesorgt zu haben, dass Ihr Kind an diesen Tagen am Unterricht teilnimmt (§ 41 Abs. 1 SchulG NRW). Dies ist eine Ordnungswidrigkeit nach § 126 Abs. 1 SchulG NRW, die mit einer Geldbuße bis zu 1.000 Euro geahndet werden kann.</p>`);
-     B.push(`<p>Hiermit ${D?'bekommst du':'erhalten Sie'} Gelegenheit, ${D?'dich':'sich'} zu diesem Vorwurf zu äußern (§ 55 OWiG). Es steht ${D?'dir':'Ihnen'} frei, ${D?'dich':'sich'} zur Sache zu äußern oder nichts zur Sache auszusagen. Bitte ${D?'fülle den beiliegenden Anhörungsbogen aus und gib ihn':'füllen Sie den beiliegenden Anhörungsbogen aus und senden Sie ihn'} <b>bis zum ${fr}</b> an die Schule zurück. Entschuldigungen oder ärztliche Atteste für die genannten Tage ${D?'leg bitte bei':'legen Sie bitte bei'}.${d.gesp?` ${D?'Du kannst dich':'Sie können sich'} auch persönlich in der Schule äußern; ${D?'vereinbare':'vereinbaren Sie'} dafür bitte einen Termin.`:''}</p>`);
-     B.push(`<p>Nach Ablauf der Frist entscheide ich unter Berücksichtigung ${D?'deiner':'Ihrer'} Angaben, ob der Vorgang dem ${SABEH} zur Entscheidung über eine Geldbuße vorgelegt wird. Geht bis dahin keine Äußerung ein, wird nach Aktenlage entschieden.${kid?'':' Sind mehrere Personen für den Schulbesuch verantwortlich, kann gegen jede von ihnen ein Verfahren eingeleitet werden.'}</p>`);
-     B.push(`<p>Mit freundlichen Grüßen</p>${fSigs([['',`${sl(d.slname)} · Schulleitung`]])}<p class="fanl" style="margin-top:2mm;font-size:9.5pt">Anlage: Anhörungsbogen</p>`);
+     B.push(kid?`<p><b>Zur Sache:</b> ${S('Dir','Ihnen')} wird vorgeworfen, an diesen Tagen ${S('deine','Ihre')} Schulpflicht verletzt zu haben, weil ${S('du','Sie')} ohne Entschuldigung nicht am Unterricht teilgenommen ${S('hast','haben')} (§ 43 Abs. 1 SchulG NRW). Nach Vollendung des 14. Lebensjahres ist dies eine Ordnungswidrigkeit nach § 126 Abs. 1 SchulG NRW, die mit einer Geldbuße bis zu 1.000 Euro geahndet werden kann.</p>`:`<p><b>Zur Sache:</b> Ihnen wird vorgeworfen, als Eltern nicht dafür gesorgt zu haben, dass Ihr Kind an diesen Tagen am Unterricht teilnimmt (§ 41 Abs. 1 SchulG NRW). Dies ist eine Ordnungswidrigkeit nach § 126 Abs. 1 SchulG NRW, die mit einer Geldbuße bis zu 1.000 Euro geahndet werden kann.${d.wer==='beide'?'':' Sind mehrere Personen für den Schulbesuch verantwortlich, kann gegen jede von ihnen ein Verfahren eingeleitet werden.'}</p>`);
+     B.push(`<p>Bevor über eine Geldbuße entschieden wird, ${S('hast du','haben Sie')} das Recht, ${S('dich','sich')} zu diesem Vorwurf zu äußern (§ 55 OWiG). Es steht ${S('dir','Ihnen')} frei, ${S('dich','sich')} zur Sache zu äußern oder nichts zur Sache auszusagen. Die Angaben zur Person auf dem Anhörungsbogen müssen jedoch vollständig gemacht werden.</p>`);
+     B.push(`<p>Bitte ${S('fülle den beiliegenden Anhörungsbogen aus und gib ihn','füllen Sie den beiliegenden Anhörungsbogen aus und senden Sie ihn')} <b>bis zum ${fr}</b> an die Schule zurück. Entschuldigungen oder ärztliche Atteste für die genannten Tage ${S('leg bitte bei','legen Sie bitte bei')}.${d.gesp?` ${S('Du kannst dich','Sie können sich')} auch persönlich in der Schule äußern; ${S('vereinbare','vereinbaren Sie')} dafür bitte vorher einen Termin.`:''}</p>`);
+     B.push(`<p>Nach Ablauf der Frist entscheide ich unter Berücksichtigung ${S('deiner','Ihrer')} Angaben, ob der Vorgang dem ${SABEH} vorgelegt wird. Geht bis dahin keine Äußerung ein, wird nach Aktenlage entschieden. Über die Festsetzung einer Geldbuße entscheidet nicht die Schule, sondern das Schulamt. Gegen einen Bußgeldbescheid ${S('kannst du','können Sie')} Einspruch einlegen; die Einzelheiten stehen dann im Bescheid.</p>`);
+     B.push(`<p>Unabhängig von diesem Verfahren bleibt die Pflicht bestehen, regelmäßig am Unterricht teilzunehmen. Für ein Gespräch stehen wir ${S('dir','Ihnen')} gern zur Verfügung.</p>`);
+     B.push(`<p>Mit freundlichen Grüßen</p>${fSigs([['',`${sl(d.slname)} · Schulleitung`]])}<p class="sarg">Anlage: Anhörungsbogen</p>`);
+     B.push(rg('§§ 41, 43, 126 SchulG NRW; §§ 55, 111 OWiG'));
      return P(t,B,{adr:saAdr(d,kid)})};
-    const bogen=kid=>{const t='Anhörungsbogen',B=[],E=(l,w)=>[l,'&nbsp;'];
+    const bogen=kid=>{const t='Anhörungsbogen',B=[],E=l=>[l,'&nbsp;'];
      B.push(sub(`im Bußgeldverfahren wegen Verletzung der Schulpflicht (§ 55 OWiG) · bitte bis zum ${fr} an die Schule zurück`)+`<h1 class="bt">${t}</h1>`);
-     B.push(fxT([fxRow('1.6fr .9fr .6fr',[['Schülerin / Schüler',nm],['Geburtsdatum',d.geb?esc(dNum(d.geb)):H(v('','Geburtsdatum'),m)],['Klasse',kl]]),fxRow('1fr',[['Vorwurf',`unentschuldigtes Fehlen an ${n} ${n===1?'Tag':'Tagen'} (siehe Anhörungsschreiben vom ${dat}) · Anhörung ${kid?'der Schülerin / des Schülers':'der Eltern'}`]])]));
+     B.push(fxT([fxRow('1.6fr .9fr .6fr',[['Schülerin / Schüler',nm],['Geburtsdatum',d.geb?esc(dNum(d.geb)):H(v('','Geburtsdatum'),m)],['Klasse',kl]]),fxRow('1fr',[['Vorwurf',`unentschuldigtes Fehlen an ${nT(n)} (siehe Anhörungsschreiben vom ${dat}) · Anhörung ${kid?'der Schülerin / des Schülers':'der Eltern'}`]])]));
      B.push(fH('1. Angaben zur Person (Pflichtangaben)')+fxT([fxRow('1fr 1fr 1fr',[E('Familienname'),E('Vorname'),E('Geburtsname')]),fxRow('1fr 1fr 1fr',[E('Geburtsdatum'),E('Geburtsort'),E('Staatsangehörigkeit')]),fxRow('1fr',[E('Anschrift (Wohnort und Wohnung)')]),fxRow('1fr 1fr',[E('Familienstand'),E(kid?'Beruf (z. B. Schülerin / Schüler)':'Beruf')])])+`<p style="font-size:9pt;margin:.8mm 0 0">Diese Angaben sind vollständig und richtig zu machen (§ 111 OWiG).</p>`);
      B.push(fH('2. Freiwillige Angaben zu den wirtschaftlichen Verhältnissen')+fxT([fxRow('1fr 1fr',kid?[E('Eigenes monatliches Einkommen (z. B. Nebenjob, Taschengeld)'),E('Sonstiges')]:[E('Monatliches Nettoeinkommen'),E('Anzahl unterhaltsberechtigter Kinder')])])+`<p style="font-size:9pt;margin:.8mm 0 0">Diese Angaben sind freiwillig. Sie helfen, eine mögliche Geldbuße angemessen festzusetzen.</p>`);
      B.push(fH('3. Angaben zur Sache (freiwillig)')+`<div class="xbl suw"><div>${xbx(false,'Ich mache keine Angaben zur Sache.')}</div><div>${xbx(false,'Ich räume die genannten Fehltage ein.')}</div><div>${xbx(false,'Ich äußere mich wie folgt (Entschuldigungen oder Atteste bitte beifügen):')}</div></div><div class="salns">${'<i></i>'.repeat(7)}</div>`);
      B.push(fSigs([['','Ort, Datum'],['',kid?'Unterschrift der Schülerin / des Schülers':'Unterschrift der/des Erziehungsberechtigten',1]]));
-     return P(t,B)};
+     return P(t,B,{fit:true})};
     const info=()=>{const t='Information über die Anhörung Ihres Kindes',B=[];
      B.push(sub('Bußgeldverfahren wegen Verletzung der Schulpflicht (§ 126 SchulG NRW)')+`<h1 class="bt">${t}</h1>`,`<p>${saAn(d,m)}</p>`);
-     B.push(`<p>${K.n} <b>${nm}</b>${gb}, Klasse ${kl}, hat an den folgenden Tagen unentschuldigt im Unterricht gefehlt:</p>`+saGrid(TA,m));
-     B.push(`<p>Da ${K.n.replace(/^I/,'i')} das 14. Lebensjahr vollendet hat, kann ${K.p} für Schulversäumnisse selbst mit einer Geldbuße bis zu 1.000 Euro belegt werden (§ 126 Abs. 1 SchulG NRW). ${K.P} hat deshalb ein Anhörungsschreiben mit Anhörungsbogen erhalten und kann sich bis zum ${fr} äußern.</p>`);
-     B.push(`<p>Bitte sprechen Sie mit Ihrem Kind darüber und sorgen Sie dafür, dass es künftig regelmäßig am Unterricht teilnimmt. Als Eltern bleiben Sie nach § 41 Abs. 1 SchulG NRW für den regelmäßigen Schulbesuch verantwortlich. Gibt es Anhaltspunkte dafür, dass Sie die Versäumnisse zu verantworten haben, kann auch gegen Sie ein Bußgeldverfahren eingeleitet werden.</p>`);
-     B.push(`<p>Für ein Gespräch stehen wir Ihnen gern zur Verfügung.</p><p>Mit freundlichen Grüßen</p>${fSigs([['',`${sl(d.slname)} · Schulleitung`]])}`);
+     B.push(`<p>${K.n} <b>${nm}</b>${gb}, Klasse ${kl}, hat an den folgenden ${n===1?'Tag':n+' Tagen'} unentschuldigt im Unterricht gefehlt:</p>`+saGrid(TA,m));
+     B.push(`<p>Da ${kn} das 14. Lebensjahr vollendet hat, kann ${K.p} für Schulversäumnisse selbst mit einer Geldbuße bis zu 1.000 Euro belegt werden (§ 126 Abs. 1 SchulG NRW). ${K.P} hat deshalb ein Anhörungsschreiben mit Anhörungsbogen erhalten und kann sich bis zum ${fr} dazu äußern. Über eine Geldbuße entscheidet das ${SABEH}.</p>`);
+     B.push(`<p>Bitte sprechen Sie mit Ihrem Kind darüber und unterstützen Sie es beim Ausfüllen des Anhörungsbogens. Entschuldigungen oder ärztliche Atteste für die genannten Tage können beigefügt werden.</p>`);
+     B.push(`<p>Als Eltern bleiben Sie nach § 41 Abs. 1 SchulG NRW dafür verantwortlich, dass Ihr Kind regelmäßig am Unterricht teilnimmt. Gibt es Anhaltspunkte dafür, dass Sie die Versäumnisse zu verantworten haben, kann auch gegen Sie ein Bußgeldverfahren eingeleitet werden; in diesem Fall würden Sie vorher ebenfalls angehört.</p>`);
+     B.push(`<p>Für ein Gespräch stehen wir Ihnen gern zur Verfügung. Die Klassenleitung und die Schulsozialarbeit unserer Schule unterstützen Sie auch dabei, die Gründe für das Fehlen zu klären.</p><p>Mit freundlichen Grüßen</p>${fSigs([['',`${sl(d.slname)} · Schulleitung`]])}`);
      return P(t,B,{adr:saAdr(d)})};
     if(d.wer!=='sch')R.push(brief(false),bogen(false));
     if(d.wer!=='eltern')R.push(brief(true),bogen(true));
@@ -2939,11 +2961,19 @@ const FORMS={
     return R}
    if(d.doc==='zuf'){const t='Letzte Aufforderung zum Schulbesuch',B=[];
     B.push(sub('Ankündigung der zwangsweisen Zuführung gemäß § 41 Abs. 4 SchulG NRW')+`<h1 class="bt">${t}</h1>`,`<p>${saAn(d,m)}</p>`);
-    B.push(`<p>mit Schreiben vom ${H(v(dNum(d.aufDat),'Datum der Aufforderung'),m)} habe ich Sie aufgefordert, für den regelmäßigen Schulbesuch ${K.a==='Ihr Kind'?'Ihres Kindes':K.a==='Ihre Tochter'?'Ihrer Tochter':'Ihres Sohnes'} zu sorgen. Trotzdem hat ${K.n.replace(/^I/,'i')} <b>${nm}</b>, Klasse ${kl}, an folgenden Tagen erneut unentschuldigt gefehlt:</p>`+saGrid(T,m));
-    B.push(`<p><b>Ich fordere Sie hiermit letztmalig auf, dafür zu sorgen, dass ${K.n.replace(/^I/,'i')} ${d.zab?'spätestens ab dem '+esc(dKurz(d.zab)):'spätestens ab dem dritten Unterrichtstag nach Zustellung dieses Schreibens'} wieder regelmäßig am Unterricht teilnimmt.</b></p>`);
-    B.push(`<p class="fbox mbx" style="min-height:0;font-size:inherit;line-height:inherit">Geschieht dies nicht, werde ich die zuständige Ordnungsbehörde ersuchen, ${K.a.replace(/^I/,'i')} der Schule zwangsweise zuzuführen (§ 41 Abs. 4 SchulG NRW i. V. m. §§ 66 bis 75 VwVG NRW).${d.jug?' Das Jugendamt ist über die Schulversäumnisse unterrichtet.':''} Unabhängig davon kann wegen der Schulversäumnisse eine Geldbuße bis zu 1.000 Euro festgesetzt werden (§ 126 SchulG NRW).</p>`);
-    B.push(`<p>Wenn Sie Unterstützung brauchen, wenden Sie sich bitte an die Klassenleitung oder die Schulsozialarbeit unserer Schule.</p>`);
+    B.push(`<p>mit Schreiben vom ${H(v(dNum(d.aufDat),'Datum der Aufforderung'),m)} haben wir Sie aufgefordert, für den regelmäßigen Schulbesuch ${kg} zu sorgen. Trotzdem hat ${kn} <b>${nm}</b>, Klasse ${kl}, an ${nT(T.length)} erneut unentschuldigt gefehlt:</p>`+saGrid(T,m));
+    if(bis.length)B.push(`<p>Bisher hat die Schule unter anderem folgende Maßnahmen ergriffen:</p>${ul(bis.map(esc))}`);
+    B.push(`<p>Die bisherigen Gespräche, Hinweise und Maßnahmen haben nicht dazu geführt, dass ${kn} wieder regelmäßig zur Schule kommt. Nach § 41 Abs. 1 SchulG NRW sind Sie als Eltern verpflichtet, dafür zu sorgen, dass Ihr Kind regelmäßig am Unterricht teilnimmt.</p>`);
+    B.push(`<p><b>Ich fordere Sie hiermit letztmalig auf, dafür zu sorgen, dass ${kn} ${d.zab?'spätestens ab dem '+esc(dKurz(d.zab)):'spätestens ab dem dritten Unterrichtstag nach Zustellung dieses Schreibens'} wieder regelmäßig am Unterricht teilnimmt.</b></p>`);
+    B.push(box('Wenn diese Aufforderung erfolglos bleibt:',ul([
+     `Ich werde die zuständige Ordnungsbehörde ersuchen, ${ka} der Schule <b>zwangsweise zuzuführen</b> (§ 41 Abs. 4 SchulG NRW i. V. m. §§ 66 bis 75 VwVG NRW). Das bedeutet, dass Ihr Kind von Mitarbeiterinnen oder Mitarbeitern der Ordnungsbehörde zur Schule gebracht wird. Das möchten wir Ihnen und Ihrem Kind gern ersparen.`,
+     `${d.jug?'Das Jugendamt ist über die Schulversäumnisse unterrichtet.':'Das Jugendamt wird vor einer Zuführung über die Schulversäumnisse unterrichtet.'}`,
+     `Unabhängig davon kann wegen der Schulversäumnisse eine <b>Geldbuße bis zu 1.000 Euro</b> festgesetzt werden (§ 126 SchulG NRW); zuständig ist das ${SABEH}.`,
+     `Die Schulaufsicht kann außerdem <b>Zwangsmittel</b>, z. B. ein Zwangsgeld, gegen Sie festsetzen (§ 41 Abs. 5 SchulG NRW).`])));
+    B.push(`<p>${ENT}</p>`);
+    B.push(`<p>Wenn Sie Unterstützung brauchen, wenden Sie sich bitte an die Klassenleitung oder die Schulsozialarbeit unserer Schule. Auch das Jugendamt bietet Familien Beratung und Hilfe an.</p>`);
     B.push(`<p>Mit freundlichen Grüßen</p>${fSigs([['',`${sl(d.slname)} · Schulleitung`]])}`);
+    B.push(rg('§§ 41, 43, 126 SchulG NRW; §§ 66 bis 75 VwVG NRW; Runderlass „Überwachung der Schulpflicht“ (BASS 12-51 Nr. 5)'));
     return[P(t,B,{sl:kenn('Letzte Aufforderung zum Schulbesuch'),adr:saAdr(d)})]}
    /* Protokoll (intern) */
    if(d.pblank==='1'){const t='Protokoll der Maßnahmen bei Schulabsentismus',B=[],E=l=>[l,'&nbsp;'];
@@ -2953,7 +2983,7 @@ const FORMS={
     const R=[['','Telefonat / Aktennotiz'],['1','Gespräch (§ 53 Abs. 2 SchulG)'],['','Ordnungsmaßnahme geprüft (§ 53 Abs. 3)'],['2','Schriftliche Aufforderung zum Schulbesuch'],['3','Anhörung verschickt – Frist bis:'],['','Anhörungsbogen zurück / Stellungnahme'],['','Jugendamt informiert'],['4','Letzte Aufforderung (Zuführung) verschickt'],['','Ordnungsbehörde um Zuführung ersucht'],['','Bußgeldantrag an das Schulamt'],['',''],['',''],['',''],['',''],['','']];
     B.push(`<table class="zkt sapt sabt"><tr><th style="width:5%">Nr.</th><th>Maßnahme</th><th style="width:12%">Datum</th><th style="width:12%">durch</th><th style="width:27%">Ergebnis / Reaktion</th></tr>${R.map(([n,x])=>`<tr><td>${esc(n)}</td><td>${esc(x)}</td><td></td><td></td><td></td></tr>`).join('')}</table>`);
     B.push(fH('Für den Bußgeldantrag an das Schulamt')+`<div class="xbl suw sack">${['Fehlzeitenübersicht (nur ganze Tage, einzeln, nicht älter als 6 Monate)','Kopien aller Schreiben an die Eltern / die Schülerin / den Schüler','Anhörungsschreiben und – falls zurückgekommen – ausgefüllter Anhörungsbogen','Stellungnahme der Schule zu den Einlassungen (z. B. warum Atteste nicht anerkannt werden)','Bei Antrag gegen die Schülerin / den Schüler: Eltern über den Antrag informiert am __________'].map(x=>`<div>${xbx(false,x)}</div>`).join('')}</div>`);
-    return[P(t,B,{side:false})]}
+    return[P(t,B,{side:false,fit:true})]}
    const t='Protokoll der Maßnahmen bei Schulabsentismus',B=[],{lim}=saTage(d),first=T[0];
    B.push(sub('Dokumentation nach BASS 12-51 Nr. 5 · intern, nicht an die Eltern')+`<h1 class="bt" style="font-size:16pt">${t}</h1>`);
    B.push(fxT([fxRow('1.5fr .9fr .6fr 1.2fr',[['Schülerin / Schüler',nm],['Geburtsdatum',d.geb?esc(dNum(d.geb)):''],['Klasse',kl],['Klassenleitung',esc([d.absn,d.absn2].map(opt0).filter(Boolean).join(', '))]]),
@@ -2963,7 +2993,7 @@ const FORMS={
    B.push(`<table class="zkt sapt"><tr><th style="width:17%">Datum</th><th>Maßnahme</th><th style="width:16%">durch</th><th style="width:30%">Ergebnis / Reaktion</th></tr>${Array.from({length:nR},(_,i)=>{const r=rows[i];return`<tr><td>${r?esc(r[0]):'&nbsp;'}</td><td>${r?esc(r[1]):''}</td><td></td><td></td></tr>`}).join('')}</table>`);
    B.push(fH('Für den Bußgeldantrag an das Schulamt')+`<div class="xbl suw sack">${['Fehlzeitenübersicht (nur ganze Tage, einzeln, nicht älter als 6 Monate)','Kopien aller Schreiben an die Eltern / die Schülerin / den Schüler','Anhörungsschreiben und – falls zurückgekommen – ausgefüllter Anhörungsbogen','Stellungnahme der Schule zu den Einlassungen (z. B. warum Atteste nicht anerkannt werden)',`Jugendamt informiert am ${d.jug?esc(dNum(d.jug)):'__________'}`,'Bei Antrag gegen die Schülerin / den Schüler: Eltern über den Antrag informiert am __________'].map(x=>`<div>${xbx(false,x)}</div>`).join('')}</div>`);
    B.push(fSigs([[dat,'Datum'],['','Unterschrift Klassenleitung',1]]));
-   return[P(t,B,{side:false})]}},
+   return[P(t,B,{side:false,fit:true})]}},
  fm:{l:'Fördermittel beantragen',d:'Antrag an den Förderverein',
   init:()=>({ant:'',iban:'',fuer:'',was:'',grund:'',summe:'',basis:'',verbl:'',zust:'',datum:todayISO()}),
   steps:[
@@ -3016,7 +3046,7 @@ const foMappeHtml=m=>foMappe().map(d=>fPapersOf(fo.id,d,m)).join('');
 function foSamR(){const el=$('fosam');if(!el)return;const S=foSam[fo.id]||[],M=foMappe();
   el.innerHTML=S.length?`<div class="sam"><b>Sammelmappe: ${M.length} ${M.length===1?'Formular':'Formulare'}</b><span class="muted">${esc(M.map(d=>String(d[FKEY[fo.id]]).trim()).join(', '))}</span><div class="row2" style="margin:8px 0 0"><button type="button" id="fompdf" style="background:var(--blue);color:#fff">Ganze Mappe als PDF</button><button type="button" class="ghost" id="fomprint">Ganze Mappe drucken</button><button type="button" class="ghost" id="fomclear">Mappe leeren</button></div><span id="fommsg" class="toast" role="status"></span></div>`:''}
 function fPapers(m=true){return fo.id?fPapersOf(fo.id,FDa(),m):''}
-function fPapersOf(id,d,m){if(FORMS[id].outs)return FORMS[id].outs(d,m).map(o=>sheet({blocks:o.B.map(x=>`<div class="blk">${x.replace(/(§|Abs\.|Nr\.|Satz) (?=\d)/g,'$1&nbsp;')}</div>`),sl:o.sl||'',adr:o.adr||[],ftt:o.t,datum:o.datum||todayISO(),mark:m,fit:!!o.fit,side:o.side!==false})).join('');
+function fPapersOf(id,d,m){if(FORMS[id].outs)return FORMS[id].outs(d,m).map(o=>sheet({blocks:o.B.map(x=>`<div class="blk">${x.replace(/(§|Abs\.|Nr\.|Satz) (?=\d)/g,'$1&nbsp;')}</div>`),sl:o.sl||'',adr:o.adr||[],ftt:o.t,datum:o.datum||todayISO(),mark:m,fit:!!o.fit,side:o.side!==false,pnum:!!o.pnum})).join('');
   const o2=FORMS[id].out2&&FORMS[id].out2(d,m),p2=o2?sheet({blocks:o2.B.map(x=>`<div class="blk">${x.replace(/(§|Abs\.|Nr\.|Satz) (?=\d)/g,'$1&nbsp;')}</div>`),sl:o2.sl||'',adr:[],ftt:o2.t,datum:o2.datum||todayISO(),mark:m}):'';
   const o=FORMS[id].out(d,m);
   if(id==='esbt'){/* Beratungstag immer auf EINER Seite: notfalls Zeilen und Schrift stufenweise verkleinern */
@@ -3313,7 +3343,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20261217220055', later=false;
+  var APPV='20261217220659', later=false;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
