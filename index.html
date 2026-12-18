@@ -1392,7 +1392,9 @@ const fs=load('ft4',{mode:'p',fach:'Deutsch',step:0,per:{}});
 if(!OPS[fs.fach])fs.fach='Englisch';
 if(!(fs.step>=0&&fs.step<6))fs.step=0;
 const fsave=()=>store('ft4',fs);
-let fName='',fGen='w',fHelp={},fTip=false;
+let fName='',fGen='w',fHelp={},fTip=false,fWpu='';
+const fWpuUI=()=>`<label class="fwpuw" id="fwpuw"${fs.fach.startsWith('WPU')?'':' hidden'}><span>WPU – welches Fach genau?</span><input id="fwpu" autocomplete="off" value="${esc(fWpu)}" placeholder="z. B. ${['Theater','Medien','Technik','Schülerfirma','Gesundheit'][Math.floor(Math.random()*5)]}"></label>`;
+const fWpuT=()=>fWpu.trim()?'Im Wahlpflichtfach '+fWpu.trim():'Im Wahlpflichtunterricht';
 const C=()=>fs.per[fs.fach]||(fs.per[fs.fach]={themen:'',lines:'',cfg:{}});
 const bare=k=>String(k).replace(/\s*\(.*\)$/,'');
 const opFind=k=>k&&(OPS[fs.fach].find(o=>o[0]===k)||OPS[fs.fach].find(o=>bare(o[0])===bare(k)));
@@ -1452,7 +1454,7 @@ const NOUN={'sinngemäß übertragen':'Übertragen ins Deutsche','vorspielen':'V
 const noun=o=>{const b=bare(o[0]);return NOUN[b]||b[0].toUpperCase()+b.slice(1)};
 function ftext(){
   const th=themen(),out=[];
-  if(th.length)out.push(`${fs.fach.startsWith('WPU')?'Im Wahlpflichtunterricht':(/^(.+) (Grundkurs|Erweiterungskurs)$/.test(fs.fach)?fs.fach.replace(/^(.+) (Grundkurs|Erweiterungskurs)$/,'Im $2 $1'):'Im Fach '+fs.fach)} ${th.length===1?'wurde das Thema':'wurden die Themen'} ${jl(th.map(x=>'„'+x+'“'))} behandelt.`);
+  if(th.length)out.push(`${fs.fach.startsWith('WPU')?fWpuT():(/^(.+) (Grundkurs|Erweiterungskurs)$/.test(fs.fach)?fs.fach.replace(/^(.+) (Grundkurs|Erweiterungskurs)$/,'Im $2 $1'):'Im Fach '+fs.fach)} ${th.length===1?'wurde das Thema':'wurden die Themen'} ${jl(th.map(x=>'„'+x+'“'))} behandelt.`);
   /* Name nur im ersten Satz, danach „Er“/„Sie“ (bei „beide Formen“: „Er/Sie“) */
   let named=false;const who=()=>{if(named)return'Er/Sie';named=true;return nameOf()};
   /* Kürzen: Inhalte mit gleicher Form (mündlich/schriftlich/praktisch) und gleicher Hilfe werden zu einem Satz verbunden;
@@ -1491,6 +1493,7 @@ function fout(){try{fSamR()}catch(e){}const t=fTxt();
 const fEdUI=id=>`<textarea class="out fed" id="${id}" spellcheck="true" aria-label="Fertiger Fördertext – hier kannst du ihn selbst ändern" placeholder="Noch leer."></textarea><p class="fedhint muted">✎ Du kannst den Text hier direkt ändern.</p><p class="fedbar" hidden>Von Hand geändert. <button type="button" class="ghost fedreset">Automatischen Text wiederherstellen</button><small class="muted">Änderungen in den Schritten wirken erst danach wieder.</small></p>`;
 const pb=(f,v,on,l)=>`<button type="button" data-f="${f}" data-v="${esc(v)}" aria-pressed="${on}">${esc(l)}</button>`;
 function check(i){
+  if(i===0&&fs.fach.startsWith('WPU')&&!fWpu.trim())return'Bitte gib an, welches WPU-Fach es ist (z. B. Theater).';
   if(i===1&&!themen().length)return'Bitte trage mindestens ein Thema ein.';
   if(i===2&&!lines().length)return'Bitte schreib mindestens eine Zeile mit einem Inhalt.';
   if(i===3&&lines().some(l=>!lop(l).o))return'Bitte wähle für jede Zeile einen Operator (rot markiert).';
@@ -1538,7 +1541,7 @@ const exT=()=>exS().t, exI=()=>exS().i, exName=()=>'z. B. '+exS().name;
 function exBad(){const c=exS();return['kann '+c.bad[0]+' gut',c.n2+' kennt '+c.bad[1]]}
 const VIEW=[
 ()=>`<p class="sn">Schritt 1 von 6</p><h2>Welches Fach?</h2><p class="lead">Wähle das Fach, für das du Fördertexte schreiben möchtest. Jedes Fach merkt sich seine eigenen Themen und Inhalte.</p>
-<select id="ffach" class="big-in" aria-label="Fach">${opts(OPS)}</select>`,
+<select id="ffach" class="big-in" aria-label="Fach">${opts(OPS)}</select>${fWpuUI()}`,
 ()=>`<p class="sn">Schritt 2 von 6</p><h2>Welche Themen wurden behandelt?</h2><p class="lead">Schreib jedes Thema des Halbjahres in eine eigene Zeile.</p>
 <textarea id="fthemen" class="big-in" rows="6" spellcheck="true" lang="de" aria-label="Themen, eins pro Zeile" placeholder="${ph(exT())}">${esc(C().themen)}</textarea>`,
 ()=>`<p class="sn">Schritt 3 von 6</p><h2>Was haben die Schülerinnen und Schüler gelernt?</h2><p class="lead">Schreib in jede Zeile <b>eine</b> Sache, die gelernt wurde, mit dem <b>Verb am Ende</b>, z. B. „den Flächeninhalt von Rechtecken berechnen“. Dann ist der Operator in Schritt 4 schon gewählt.</p>
@@ -1586,7 +1589,7 @@ function frender(focus){
   $('fsub').textContent=pro?'Alles auf einer Seite: Gelerntes einmal eintragen, dann pro Kind nur Name und Hilfe.':'In sechs Schritten zum fertigen, kompetenzorientierten Fördertext.';
   const fs_=$('fsteps');fs_.classList.toggle('steps',!pro);
   if(pro){
-    fs_.innerHTML=`<label>Fach<select id="ffach">${opts(OPS)}</select></label><label>Vorname<input id="fname" autocomplete="off" spellcheck="false" value="${esc(fName)}" placeholder="${exName()}"></label><label>Pronomen<select id="fgen"><option value="w">Schülerin (sie/ihr)</option><option value="m">Schüler (er/ihn)</option><option value="n">beide Formen (er/sie)</option></select></label>`;
+    fs_.innerHTML=`<label>Fach<select id="ffach">${opts(OPS)}</select></label>${fWpuUI()}<label>Vorname<input id="fname" autocomplete="off" spellcheck="false" value="${esc(fName)}" placeholder="${exName()}"></label><label>Pronomen<select id="fgen"><option value="w">Schülerin (sie/ihr)</option><option value="m">Schüler (er/ihn)</option><option value="n">beide Formen (er/sie)</option></select></label>`;
     $('ffach').value=fs.fach;$('fgen').value=fGen;
     $('fstep').innerHTML=PRO();$('plist').innerHTML=plist();warn();for(const x of $('fstep').querySelectorAll('textarea'))fTa(x);
     $('fprev').innerHTML=`<h2>Fördertext</h2>${fEdUI('fout')}<label class="chk"><input type="checkbox" id="ftip"${fTip?' checked':''}> <span>Förderhinweis am Ende anfügen<small class="muted" style="display:block;font-weight:400;font-size:13px">erscheint, sobald bei „Hilfe“ etwas gewählt ist</small></span></label><div class="row2"><button type="button" id="fcopy" style="background:var(--blue);color:#fff">Text kopieren</button><button type="button" class="ghost" id="fsame">Gleichen Text für ein anderes Kind</button><button type="button" class="ghost" id="fnext">Nächste/r Schüler/in</button><span id="fmsg" class="toast" role="status"></span></div><p class="muted note">„Gleichen Text für ein anderes Kind“ leert nur den Namen, alles andere bleibt. „Nächste/r Schüler/in“ leert Name und Hilfestufen. „Alles löschen“ entfernt alle Eingaben in allen Fächern. Namen werden nicht gespeichert.</p><div class="fsam"></div>`;
@@ -1613,7 +1616,8 @@ function go(n){
 $('fsteps').addEventListener('click',e=>{if(fs.mode==='p')return;const b=e.target.closest('button');if(b&&!b.disabled)go(+b.dataset.s)});
 const onIn=e=>{
   const t=e.target;
-  if(t.id==='ffach'){fs.fach=t.value;fHelp={};if(fs.mode==='p'){fsave();frender();return}}
+  if(t.id==='ffach'){fs.fach=t.value;fHelp={};if(fs.mode==='p'){fsave();frender();return}const w=$('fwpuw');if(w)w.hidden=!fs.fach.startsWith('WPU')}
+  else if(t.id==='fwpu'){fWpu=t.value;$('ferr')&&($('ferr').textContent='');fout();return}
   else if(t.id==='fthemen'){C().themen=t.value;if(fs.mode==='p')fTa(t)}
   else if(t.id==='flines'){C().lines=t.value;if(fs.mode==='p')fTa(t);warn();if(fs.mode==='p')$('plist').innerHTML=plist()}
   else if(t.id==='fout'||t.id==='fout2'){fEdit=t.value;fEditName=nameOf();fGrow(t);fBar();return}
@@ -1648,7 +1652,7 @@ const onClick=async e=>{
   updPrev();fsave();fout();
 };
 for(const r of['fstep','fprev'])$(r).addEventListener('click',onClick);
-$('fwipe').addEventListener('click',e=>arm(e.currentTarget,()=>{fs.per={};fs.fach=Object.keys(OPS)[0];fs.step=0;fSam=[];fEdit=null;fName='';fHelp={};fTip=false;fsave();frender(true)}));
+$('fwipe').addEventListener('click',e=>arm(e.currentTarget,()=>{fs.per={};fWpu='';fs.fach=Object.keys(OPS)[0];fs.step=0;fSam=[];fEdit=null;fName='';fHelp={};fTip=false;fsave();frender(true)}));
 for(const b of document.querySelectorAll('#v-foerdertext .mode button'))b.addEventListener('click',()=>{fs.mode=b.dataset.mode;fsave();frender()});
 frender();
 
@@ -3640,7 +3644,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20261217234118', later=false;
+  var APPV='20261218073421', later=false;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
