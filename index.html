@@ -3234,7 +3234,7 @@ const FORMS={
 /* ---------- Protokoll schreiben (Kachel #protokolle, 18.12.2026) ----------
    Laufen über die Formular-Engine (FORMS), Auswahl nur FPR. Kein Infoleisten-Kopf (side:false).
    Feldtyp 'rows' = Zeilen-Editor (Beschlüsse, TOPs, Vereinbarungen), Daten in d[k] als Liste. */
-const FPR=['pan','peg','pfk','pkp','plk','pnp','pzk'];let foPR=false;
+const FPR=['pan','peg','pfk','pkp','pkt','plk','pnp','pzk'];let foPR=false;
 const PRNOTE=[['1','sehr gut (1)'],['2','gut (2)'],['3','befriedigend (3)'],['4','ausreichend (4)'],['5','mangelhaft (5)'],['6','ungenügend (6)']];
 const prNW=x=>(PRNOTE.find(n=>n[0]===x)||['',''])[1];
 const prAbT=r=>r.ab==='m'?`${+r.ja||0} : ${+r.ne||0} : ${+r.en||0}`:'einstimmig';
@@ -3458,6 +3458,64 @@ const prKonf=(id,l,d0)=>({l,d:d0,
    return[{t,B,datum:d.datum||todayISO(),side:false,zoom:false,fit:true},...(d.tln?[(id==='plk'?prTL2:prTL)(d,`${id==='pfk'?'Fachkonferenz '+(bl&&!fa?'______________':fa):'Lehrerkonferenz'} · ${bl?'Datum ______________':prV(d,dNum(d.datum),'Datum',m)}`,m)]:[])]}});
 FORMS.plk=prKonf('plk','Lehrerkonferenz','Tagesordnung mit Beschlüssen (B1, B2 …) und Abstimmung');
 FORMS.pfk=prKonf('pfk','Fachkonferenz','Fach, Tagesordnung, Beschlüsse und Abstimmung');
+/* 18.12.: Protokoll Krisenteam – nach der Meldekette und den Rollen des schuleigenen Krisenteams (Notfallordner NRW, 3. Auflage 2023). Keine Personennamen im Code: Rollen + Platzhalter. */
+const KTR=[['1','1 Leitung des Krisenteams'],['2','2 Psychosoziale / medizinische Versorgung'],['3','3 Externe und Presse'],['4','4 Dokumentation und Nachbereitung']];
+const KTRK={'1':'Leitung','2':'Psychosoz./med.','3':'Externe & Presse','4':'Dokumentation'};
+const KTA=[['ak','Krisenfall (akut)'],['ue','Krisenteam-Übung'],['lb','Lage- und Planbesprechung'],['be','Meldung / Beobachtung'],['na','Nachbereitung / Evaluation'],['rt','Regelmäßiges Treffen']];
+const KTG=[['3','Gefährdungsgrad III'],['2','Gefährdungsgrad II'],['1','Gefährdungsgrad I'],['0','noch unklar']];
+const KTX=['Feuerwehr / Rettungsdienst (112)','Jugendamt','Polizei (110)','Schulaufsicht / Schulamt','Schulpsychologie (Krisenbeauftragte)','Schulträger','Unfallkasse NRW'];
+const KTI=['Eltern / Erziehungsberechtigte','Ganztag / OGS','Kollegium','Schülerinnen und Schüler','Schulpflegschaft','Sekretariat und Hausdienst'];
+const ktHas=(d,a)=>['ak','be','lb'].includes(d.art)||!a;
+FORMS.pkt={l:'Krisenteam',d:'Meldung, Einstufung, Alarmierung, zeitlicher Verlauf und Aufgaben nach Rollen',
+ init:()=>({blank:'0',art:'',datum:todayISO(),beg:'',end:'',raum:'',vors:'',prot:'',anwk:'',weit:'',tln:false,tnl:'',ereig:'',gg:'',mz:'',mvon:'',sv:'',betr:'',akut:'',ext:[],extx:'',info:[],infox:'',slent:'',Z:[],A:[],kern:'',nach:'',next:'',stat:''}),
+ get steps(){return prSteps('pkt',{t:'Sitzung',f:[PF.blank,['art','Anlass der Sitzung','chips',{req:1,ch:KTA}],PF.datum,PF.beg,PF.end,PF.raum,
+   ['vors','Leitung der Sitzung','text',{req:1,ex:'z. B. M. Mustermann'}],['prot','Protokoll','text',{req:1,ex:'z. B. A. Beispiel'}],
+   ['anwk','Anwesende (Namenskürzel, eins pro Zeile)','area',{rows:4,ex:'z. B.\nMus\nBei\nMst'}],['weit','Weitere Teilnehmende','text',{ex:'z. B. Schulsozialarbeit, Schulpsychologie, Klassenleitung 7b'}],PF.tln,PF.tnl]},
+  [{t:'Meldung & Einstufung',f:[['ereig','Ereignis (Stichwort)','text',{req:1,ex:'z. B. Bedrohung per Chat, Unfall auf dem Schulhof'}],['gg','Gefährdungsgrad (Notfallordner)','chips',{ch:KTG,hint:'III = akute Gefahr (z. B. Amok, Brand, schwere Verletzung) · II = erhebliche Gefährdung (z. B. Gewaltandrohung, sexualisierte Gewalt) · I = z. B. Mobbing, Rangelei, Suizidäußerung.'}],
+    ['mz','Erstmeldung am / um','text',{ex:'z. B. 18.12., 09:40 Uhr'}],['mvon','Gemeldet von (Funktion)','text',{ex:'z. B. Pausenaufsicht, Klassenleitung 8a, Sekretariat'}],
+    ['sv','Was wurde wahrgenommen? (sachlich, ohne Bewertung)','area',{req:1,rows:5,ex:'z. B. Eine Schülerin zeigt der Pausenaufsicht eine Nachricht, in der ein Mitschüler droht, morgen „etwas mitzubringen“.'}],
+    ['betr','Betroffene / Beteiligte','area',{rows:2,ex:'z. B. M. M. (8a), A. B. (8b) – Initialen genügen',hint:'Datenschutz: wenn möglich Initialen und Klasse.'}],
+    ['akut','Entscheidung: Akutfall oder Beobachtung?','chips',{ch:[['ja','a) Akutfall – Ablauf nach Notfallordner'],['nein','b) Kein Akutfall – Dokumentation, Beobachtung, ggf. Prävention']]}]]},
+   {t:'Alarmierung & Information',f:[['ext','Externe alarmiert / informiert','multi',{ch:KTX.map(x=>[x,x]),hint:'Externe Alarmierung nur durch die Krisenteamleitung oder in deren Auftrag.'}],['extx','Weitere externe Stellen','text',{ex:'z. B. Beratungsstelle, Kinderschutzfachkraft'}],
+    ['info','Intern informiert','multi',{ch:KTI.map(x=>[x,x])}],['infox','Wie / womit informiert?','text',{ex:'z. B. Mitteilung im Lehrerzimmer, Elternbrief'}],
+    ['slent','Entscheidung der Schulleitung (Unterrichtsausfall, Schließung, Alarmierung)','area',{rows:2,ex:'z. B. Der Unterricht findet regulär statt. Die Polizei ist ab 7:30 Uhr am Eingang.'}]]},
+   {t:'Verlauf & Aufgaben',f:[['Z','Zeitlicher Verlauf','rows',{add:'+ Eintrag hinzufügen',nr:i=>(i+1)+'.',init:()=>({u:'',w:'',r:''}),cols:[{k:'u',l:'Uhrzeit',ex:'z. B. 09:45'},{k:'r',l:'Wer?',opt:1,ex:'z. B. Schulleitung'},{k:'w',l:'Was ist passiert / was wurde getan?',w:1,ex:'z. B. Polizei verständigt, Schüler aus dem Unterricht geholt'}]}],
+    ['A','Aufgaben / Maßnahmen','rows',{add:'+ Aufgabe hinzufügen',nr:i=>'A'+(i+1),init:()=>({w:'',k:'',b:''}),cols:[{k:'w',l:'Was ist zu tun?',w:1,ex:'z. B. Elternbrief an die Klasse 8a vorbereiten'},{k:'k',l:'Zuständig (Rolle)',t:'chips',ch:KTR.map(([k])=>[k,KTRK[k]])},{k:'b',l:'Bis wann?',opt:1,ex:'z. B. morgen, 12 Uhr'}]}]]},
+   {t:'Nachsorge & Abschluss',f:[['kern','Kernbotschaft / Sprachregelung nach außen','area',{rows:2,ex:'z. B. Die Schule hat sofort reagiert. Es bestand zu keinem Zeitpunkt Gefahr für die Schülerinnen und Schüler.',hint:'Wird von „Externe und Presse“ abgestimmt. Keine Spontaninterviews.'}],
+    ['nach','Nachsorge (Schülerschaft, Kollegium, Krisenteam)','area',{rows:3,ex:'z. B. Gesprächsangebot für die Klasse 8a am Freitag in der 3. Stunde'}],
+    ['next','Nächste Sitzung','text',{ex:'z. B. 19.12., 7:30 Uhr, Raum 116'}],['stat','Stand des Falls','chips',{ch:[['o','Fall bleibt offen'],['b','in Beobachtung'],['a','abgeschlossen']]}]]}])},
+ outs(d,m){const B=[],bl=d.blank==='1',t='Protokoll Krisenteam',art=(KTA.find(a=>a[0]===d.art)||[])[1];
+  B.push(`<h1 class="bt">${t}</h1>${prFs(bl?'Anlass: ____________________________':esc(art||'Sitzung des Krisenteams'))}`);
+  B.push(fxT([fxRow('1fr 1.2fr .8fr 2fr',[['Datum',prV(d,dNum(d.datum),'Datum',m)],['Uhrzeit',bl?'&nbsp;':prO(d,prZeit(d))],['Raum',prO(d,esc(raum(opt0(d.raum)||'')))],['Ereignis',prV(d,opt0(d.ereig),'Ereignis',m)]]),
+   fxRow('1fr 1fr',[['Leitung der Sitzung',prV(d,opt0(d.vors),'Leitung',m)],['Protokoll',prV(d,opt0(d.prot),'Protokoll',m)]])]));
+  {const K=lns(d.anwk);B.push(bl?`<p class="zpn"><b>Anwesend (Kürzel):</b> ______________________________________________________________</p>`:`<p class="zpn"><b>Anwesend:</b> ${K.length?K.map(esc).join(' · '):'–'}${opt0(d.weit)?' &nbsp;·&nbsp; <b>weitere:</b> '+esc(opt0(d.weit)):''}</p>`)}
+  /* 1 Meldung */
+  const gg=(KTG.find(g=>g[0]===d.gg)||[])[1];
+  B.push(prSec(1,'Meldung und Einstufung'));
+  B.push(fxT([fxRow('1.1fr 1.5fr 1.4fr',[['Erstmeldung am / um',prO(d,esc(opt0(d.mz)))],['Gemeldet von',prO(d,esc(opt0(d.mvon)))],['Gefährdungsgrad',bl?'&nbsp;':gg?esc(gg):'–']])]));
+  B.push(...(bl?[prL(4)]:lns2(d.sv).length?prP(d.sv):[`<p>${H(v('','Wahrnehmung'),m)}</p>`]));
+  if(bl||opt0(d.betr))B.push(`<p class="zpn"><b>Betroffene / Beteiligte:</b> ${bl?'____________________________________________________________':esc(lns2(d.betr).join(' · '))}</p>`);
+  B.push(`<div class="prb"><b>Entscheidung:</b> ${bl?`${xbx(false,'a) Akutfall – Ablauf nach Notfallordner')} &nbsp; ${xbx(false,'b) Kein Akutfall – Dokumentation, Beobachtung, ggf. Prävention')}`:d.akut==='ja'?prTag('r','a) Akutfall')+' Ablauf nach Notfallordner':d.akut==='nein'?prTag('g','b) Kein Akutfall')+' Dokumentation, Beobachtung, ggf. präventive Maßnahmen':'–'}</div>`);
+  /* 2 Alarmierung */
+  B.push(prSec(2,'Alarmierung und Information'));
+  const E=[...KTX.filter(x=>d.ext.includes(x)),...(opt0(d.extx)?[String(d.extx).trim()]:[])],I=KTI.filter(x=>d.info.includes(x));
+  if(bl){B.push(`<p class="xbl prx"><b>Extern:</b> ${KTX.map(x=>xbx(false,x)).join(' ')}</p>`,`<p class="xbl prx"><b>Intern:</b> ${KTI.map(x=>xbx(false,x)).join(' ')}</p>`,`<p class="zpn"><b>Entscheidung der Schulleitung:</b></p>`,prL(1))}
+  else{B.push(`<p><b>Extern:</b> ${E.length?E.map(x=>prTag('b',esc(x))).join(' '):'–'}</p>`,`<p><b>Intern:</b> ${I.length?I.map(x=>prTag('b',esc(x))).join(' '):'–'}${opt0(d.infox)?' · '+esc(opt0(d.infox)):''}</p>`);
+   if(lns2(d.slent).length)B.push(`<div class="prb"><b>Entscheidung der Schulleitung:</b> ${esc(lns2(d.slent).join(' '))}</div>`)}
+  /* 3 Verlauf */
+  const CZ='.7fr 3.4fr 1.4fr';B.push(prSec(3,'Zeitlicher Verlauf')+prHdr(CZ,['Uhrzeit','Was ist passiert / was wurde getan?','Wer?']));
+  const Z=d.Z.filter(r=>opt0(r.w)||opt0(r.u));if(bl)for(let i=0;i<5;i++)B.push(prRow(CZ,['','',''],'pre'));else if(!Z.length)B.push('<p>–</p>');else Z.forEach(r=>B.push(prRow(CZ,[esc(opt0(r.u))||'–',esc(opt0(r.w)),esc(opt0(r.r))||'–'])));
+  /* 4 Aufgaben */
+  const CA='.4fr 3fr 1.4fr 1.1fr';B.push(prSec(4,'Aufgaben und Maßnahmen')+prHdr(CA,['Nr.','Was ist zu tun?','Zuständig','Bis wann?']));
+  const A=d.A.filter(r=>opt0(r.w));if(bl)for(let i=0;i<4;i++)B.push(prRow(CA,[`A${i+1}`,'','',''],'pre'));else if(!A.length)B.push('<p>–</p>');else A.forEach((r,i)=>B.push(prRow(CA,[`<b>A${i+1}</b>`,`☐ ${esc(opt0(r.w))}`,r.k?esc(KTRK[r.k]):'–',esc(opt0(r.b))||'–'])));
+  /* 5 Nachsorge */
+  B.push(prSec(5,'Kommunikation und Nachsorge'));
+  if(bl)B.push(`<p class="zpn"><b>Kernbotschaft nach außen:</b></p>`,prL(1),`<p class="zpn"><b>Nachsorge:</b></p>`,prL(1));
+  else{B.push(`<p><b>Kernbotschaft nach außen:</b> ${lns2(d.kern).length?esc(lns2(d.kern).join(' ')):'–'}</p>`,`<p><b>Nachsorge:</b> ${lns2(d.nach).length?esc(lns2(d.nach).join(' ')):'–'}</p>`)}
+  const st={o:['o','Fall bleibt offen'],b:['b','in Beobachtung'],a:['g','abgeschlossen']}[d.stat];
+  B.push(`<p class="zpn">Nächste Sitzung: ${bl?'______________________':esc(opt0(d.next))||'nach Bedarf'} &nbsp;·&nbsp; Stand: ${bl?`${xbx(false,'offen')} ${xbx(false,'in Beobachtung')} ${xbx(false,'abgeschlossen')}`:st?prTag(st[0],st[1]):'–'}</p>`);
+  B.push(fSigs([['','Datum, Unterschrift Leitung des Krisenteams',1],['','Datum, Unterschrift Protokoll',1]]));
+  return[{t,B,datum:d.datum||todayISO(),side:false,zoom:bl,fit:true},...(d.tln?[prTL(d,`Krisenteam · ${bl?'Datum ______________':prV(d,dNum(d.datum),'Datum',m)}`,m)]:[])]}};
 let fo={id:'',mode:'g',step:0,D:{}};
 const FDa=()=>fo.D[fo.id]||(fo.D[fo.id]=FORMS[fo.id].init());
 /* 18.12.: Blanko-Vorlagen für Formulare, die von Hand ausgefüllt werden */
@@ -3488,7 +3546,7 @@ let foSam={};
 const FOFF=['om','kpf','nv','ebt','mb','sab','esbtt',...FPR];/* om: vorerst ausgeblendet (Neubau); kpf, nv: jetzt unter Elternbriefe (FEB) */
 const FEB=['kpf','nv','ebt','mb','sab','esbtt'];let foEB=false;
 function foSetEB(on){foPR=on==='pr';foEB=on===true;if(foPR?!FPR.includes(fo.id):!foEB&&FOFF.includes(fo.id)){fo.id='';fo.step=0}const V=$('v-formulare'),a=V.querySelector('.back'),h=V.querySelector('h1');a.href=foEB?'#elternbrief':'#menu';a.innerHTML=foEB?'<span aria-hidden="true" style="font-size:20px;line-height:1;margin-top:-2px">‹</span>Elternbriefe':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Menü';a.setAttribute('aria-label',foEB?'Zurück zu den Elternbriefen':'Zurück zum Menü');h.textContent=foEB?'Elternbriefe':foPR?'Protokoll schreiben':'Formulare';const sp=h.nextElementSibling;if(sp&&sp.tagName==='P')sp.textContent=foEB?'Brief mit Rückmeldung im Briefkopf der Schule – als PDF oder zum Drucken.':foPR?'Protokolle für Konferenzen und Gespräche – Beschlüsse antippen statt abtippen. Ausgefüllt oder als Blanko-Vorlage, als PDF oder zum Drucken.':'Die Formulare der Schule am Gerät ausfüllen – im Briefkopf des Werkzeugkastens, als PDF oder zum Drucken.';forender()}
-const FKEY={nv:'kind',esbt:'name',mb:'kind',sab:'kind'},FNAME={get pzk(){return'Protokoll Zeugniskonferenz'+(FDa().blank==='1'?' blanko':'')},get pkp(){return'Protokoll Klassenpflegschaft'+(FDa().blank==='1'?' blanko':'')},get pnp(){return'Protokoll Nachpruefung'+(FDa().blank==='1'?' blanko':'')},get plk(){return'Protokoll Lehrerkonferenz'+(FDa().blank==='1'?' blanko':FDa().datum?' '+dNum(FDa().datum):'')},get pfk(){return'Protokoll Fachkonferenz'+(FDa().blank==='1'?' blanko':'')},get peg(){return'Protokoll Elterngespraech'+(FDa().blank==='1'?' blanko':'')},get pan(){return'Aktennotiz'+(FDa().blank==='1'?' blanko':'')},esbtt:'ESBT Terminzettel',get sab(){return({ges:'Einladung Gespraech Fehlzeiten',auf:'Aufforderung Schulbesuch',anh:'Anhoerung Bussgeld',zuf:'Letzte Aufforderung Zufuehrung',pro:FDa().pblank==='1'?'Protokoll Schulabsentismus blanko':'Protokoll Schulabsentismus'})[FDa().doc]||'Schulabsentismus'},ebt:'Einladung Beratungstag',mb:'Missbilligung',su:'Antrag Sonderurlaub',zkw:'Anlage Kurswechsel',kpf:'Klassenpflegschaft',nv:'Nichtversetzung',esbt:'Beratungstag',ausflug:'Ausflug-Projekt',ub:'Unterrichtsbesuch',fm:'Antrag Foerdermittel',get om(){return({pro:'Niederschrift',bes:'Bescheid'}[FDa().doc]||'Einladung')+' Ordnungsmassnahme'}};
+const FKEY={nv:'kind',esbt:'name',mb:'kind',sab:'kind'},FNAME={get pzk(){return'Protokoll Zeugniskonferenz'+(FDa().blank==='1'?' blanko':'')},get pkt(){return'Protokoll Krisenteam'+(FDa().blank==='1'?' blanko':'')},get pkp(){return'Protokoll Klassenpflegschaft'+(FDa().blank==='1'?' blanko':'')},get pnp(){return'Protokoll Nachpruefung'+(FDa().blank==='1'?' blanko':'')},get plk(){return'Protokoll Lehrerkonferenz'+(FDa().blank==='1'?' blanko':FDa().datum?' '+dNum(FDa().datum):'')},get pfk(){return'Protokoll Fachkonferenz'+(FDa().blank==='1'?' blanko':'')},get peg(){return'Protokoll Elterngespraech'+(FDa().blank==='1'?' blanko':'')},get pan(){return'Aktennotiz'+(FDa().blank==='1'?' blanko':'')},esbtt:'ESBT Terminzettel',get sab(){return({ges:'Einladung Gespraech Fehlzeiten',auf:'Aufforderung Schulbesuch',anh:'Anhoerung Bussgeld',zuf:'Letzte Aufforderung Zufuehrung',pro:FDa().pblank==='1'?'Protokoll Schulabsentismus blanko':'Protokoll Schulabsentismus'})[FDa().doc]||'Schulabsentismus'},ebt:'Einladung Beratungstag',mb:'Missbilligung',su:'Antrag Sonderurlaub',zkw:'Anlage Kurswechsel',kpf:'Klassenpflegschaft',nv:'Nichtversetzung',esbt:'Beratungstag',ausflug:'Ausflug-Projekt',ub:'Unterrichtsbesuch',fm:'Antrag Foerdermittel',get om(){return({pro:'Niederschrift',bes:'Bescheid'}[FDa().doc]||'Einladung')+' Ordnungsmassnahme'}};
 /* Entwurf: Formularidee einreichen */
 const IDML='sinan.hadjeri@wfs-tagesschule.nrw.schule';
 FORMS.idee={l:'Formularidee einreichen',d:'Du hast eine Idee für ein neues Formular? Beschreib sie hier.',
@@ -3808,7 +3866,7 @@ tmEnh(document.body);new MutationObserver(R=>{for(const r of R)for(const n of r.
 const SRKW={esbtt:'termin termine terminvergabe terminzettel terminliste uhrzeit uhrzeiten esbt beratungstag elternsprechtag sprechtag',ebt:'esbt beratungstag einladung elternsprechtag sprechtag termin',esbt:'esbt beratungstag dokumentation dokubogen bogen elternsprechtag sprechtag',
  kpf:'klassenpflegschaft elternabend pflegschaft einladung',nv:'nichtversetzung versetzung sitzenbleiben wiederholen',mb:'missbilligung tadel verweis',sab:'schulabsentismus fehlzeiten fehlen schwänzen bußgeld fehltage',
  su:'sonderurlaub arbeitsbefreiung urlaub beurlaubung',fm:'fördermittel förderverein geld antrag kosten',ub:'unterrichtsbesuch lehramtsanwärter referendar referendarin lehramtsanwärterin',zkw:'kurswechsel kurs e-kurs g-kurs differenzierung',
- idee:'idee vorschlag wunsch neues formular',pzk:'zeugniskonferenz konferenz zeugnis',pkp:'klassenpflegschaft elternabend pflegschaft',pnp:'nachprüfung prüfung',plk:'lehrerkonferenz konferenz',pfk:'fachkonferenz konferenz fachschaft',pan:'aktennotiz notiz vermerk',peg:'elterngespräch gespräch eltern',
+ idee:'idee vorschlag wunsch neues formular',pzk:'zeugniskonferenz konferenz zeugnis',pkp:'klassenpflegschaft elternabend pflegschaft',pkt:'krisenteam krise notfall notfallordner amok gefährdung',pnp:'nachprüfung prüfung',plk:'lehrerkonferenz konferenz',pfk:'fachkonferenz konferenz fachschaft',pan:'aktennotiz notiz vermerk',peg:'elterngespräch gespräch eltern',
  '#blauerbrief':'blauer brief briefe gefährdung versetzung mahnung warnung','#elternbrief':'elternbrief brief briefe eltern','#foerdertext':'zeugnistext zeugnistexte förderempfehlung text texte zeugnis bemerkung','#foerderempfehlung':'lern förderempfehlung lfe empfehlung sammelmappe',
  '#notenschluessel':'notenschlüssel punkte klassenarbeit notenspiegel test arbeit','#zeugnisnote':'zeugnisnote note noten berechnen durchschnitt gewichtung','#links':'links untis webuntis logineo mail schild homepage','#protokolle':'protokoll protokolle konferenz','#formulare':'formular formulare antrag','#baustelle':'externe formulare download bezirksregierung stadt jugendamt but',
  ausflug:'ausflug wandertag exkursion klassenfahrt',gespraech:'gespräch einladung elterngespräch',praktikum:'praktikum betriebspraktikum langzeitpraktikum',verspaetung:'verspätung zuspätkommen',material:'material vergessen',hausaufgaben:'hausaufgaben',zeiten:'unterrichtsausfall ausfall zeiten'};
@@ -3872,7 +3930,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20261218153039', later=false;
+  var APPV='20261218155537', later=false;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
