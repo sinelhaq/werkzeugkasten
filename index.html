@@ -346,7 +346,9 @@ body.zpadon{padding-bottom:190px}
   html,body{margin:0;padding:0}
   #printroot{display:block}
   /* minimal kürzer als A4, damit Rundungen kein leeres Zusatzblatt erzeugen */
-  #printroot .paper .pg{height:296.4mm}
+  /* 18.12.: Safari druckt nur im bedruckbaren Bereich des Druckers (HP: je ca. 4 mm Rand) – Blatt daher etwas kürzer, Fußzeile etwas höher, sonst entsteht pro Brief ein Zusatzblatt */
+  #printroot .paper .pg{height:284mm}
+  #printroot .paper .ft{top:280.5mm}
   #printroot .paper{box-shadow:none}
   #printroot .paper .ph{background:none;color:inherit}
 }
@@ -3863,7 +3865,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20261218150724', later=false;
+  var APPV='20261218151309', later=false;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
