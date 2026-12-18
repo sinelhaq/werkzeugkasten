@@ -346,9 +346,7 @@ body.zpadon{padding-bottom:190px}
   html,body{margin:0;padding:0}
   #printroot{display:block}
   /* minimal kürzer als A4, damit Rundungen kein leeres Zusatzblatt erzeugen */
-  /* 18.12.: Safari druckt nur im bedruckbaren Bereich des Druckers (HP: je ca. 4 mm Rand) – Blatt daher etwas kürzer, Fußzeile etwas höher, sonst entsteht pro Brief ein Zusatzblatt */
-  #printroot .paper .pg{height:284mm}
-  #printroot .paper .ft{top:280.5mm}
+  #printroot .paper .pg{height:296.4mm}
   #printroot .paper{box-shadow:none}
   #printroot .paper .ph{background:none;color:inherit}
 }
@@ -2286,6 +2284,15 @@ function gate(btn,m,html){
 /* 17.12.: Auch am Computer (Safari, Chrome-App) nie direkt drucken – Browser verkleinern beim Drucken oft. Immer erst das PDF, das dann in tatsächlicher Größe gedruckt wird. */
 /* 18.12.: Computer = direkt drucken (Druckdialog des Browsers, ohne PDF). PDF-Umweg nur auf iPhone/iPad/Android und im Claude-Artefakt (dort ist Drucken gesperrt). */
 const NOPRINT=()=>{try{if(window.top!==window)return true}catch(e){return true}return navigator.maxTouchPoints>0&&/iPhone|iPad|iPod|Android|Macintosh/.test(navigator.userAgent)};
+/* 18.12. 16:20: Safari am Mac verschiebt beim direkten Drucken das Blatt (oben ca. 14 mm abgeschnitten, Leerblatt). Dort druckt „Drucken“ deshalb das fertige PDF aus einem unsichtbaren Rahmen: gleicher Druckdialog, aber genau wie das PDF. */
+const SAFMAC=()=>/Safari\//.test(navigator.userAgent)&&!/Chrome|Chromium|CriOS|Edg|OPR|Firefox|FxiOS/.test(navigator.userAgent)&&!(navigator.maxTouchPoints>0);
+{const nat=window.print.bind(window);
+ window.print=function(){const pr=document.getElementById('printroot');if(!window.__forceSaf&&!SAFMAC()||!pr||!pr.querySelector('.paper'))return nat();
+  const html=`<div class="papers">${pr.innerHTML}</div>`;
+  (async()=>{try{const blob=await ebPdfBlob(html),url=URL.createObjectURL(blob);let f=document.getElementById('pdfprf');if(f)f.remove();
+    f=document.createElement('iframe');f.id='pdfprf';f.title='Druck';f.style.cssText='position:fixed;left:0;top:0;width:210mm;height:297mm;border:0;opacity:0;pointer-events:none;z-index:-1';
+    f.onload=()=>setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print();window.__pdfprinted=1}catch(e){nat()}},400);f.src=url;document.body.appendChild(f)}catch(e){nat()}})()}}
+
 async function ebPdf(btn,o={}){
   const m=o.msg||$('emsg'),say=t=>{m.classList.remove('bad');m.textContent=t};
   const mail=Date.now()-(window._mail||0)<2000;window._mail=0;
@@ -3865,7 +3872,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20261218151309', later=false;
+  var APPV='20261218153039', later=false;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
