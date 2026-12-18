@@ -1282,9 +1282,7 @@ addEventListener('hashchange',show);
 document.addEventListener('click',e=>{const a=e.target.closest('a[target="_blank"][href^="https://"]');if(!a)return;
  const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
  const app=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
- if(!ios||!app)return;e.preventDefault();const u=a.href;let weg=false;const v=()=>{if(document.hidden)weg=true};
- document.addEventListener('visibilitychange',v);location.href='x-safari-'+u;
- setTimeout(()=>{document.removeEventListener('visibilitychange',v);if(!weg)window.open(u,'_blank','noopener')},900)});
+ if(!ios||!app)return;e.preventDefault();location.href='x-safari-'+a.href});
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-bau]');if(a){const h=document.getElementById('bauh1');if(h)h.textContent=a.dataset.bau}});
 
 /* Zweimal tippen zum Löschen */
@@ -3725,7 +3723,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20261218080821', later=false;
+  var APPV='20261218081117', later=false;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
