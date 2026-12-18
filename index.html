@@ -1489,7 +1489,8 @@ for(const f in OPDEF)OPS[f]=OPDEF[f].split(';').map(x=>{const[l,v]=x.split('='),
 /* Kurse übernehmen Operatoren und Beispiele des Grundfachs */
 for(const[k,b]of[['Englisch Grundkurs','Englisch'],['Englisch Erweiterungskurs','Englisch'],['Mathematik Grundkurs','Mathematik'],['Mathematik Erweiterungskurs','Mathematik']])OPS[k]=OPS[b];
 const PRAKT=['Sport','Arbeitslehre Technik','Arbeitslehre Hauswirtschaft','Kunst','Musik'];
-const HILFE=['ohne Hilfe','weitestgehend ohne Hilfe','mit wenig Hilfe','mit Hilfe','mit umfangreicher Hilfe'];
+const HILFE=['ohne Hilfe','weitestgehend ohne Hilfe','mit wenig Hilfe','mit Hilfe','mit umfangreicher Hilfe','noch nicht sicher','noch nicht'];
+const NN='noch nicht',NNT='auch mit umfangreicher Hilfe noch nicht';
 const STEPS=['Fach','Themen','Inhalte','Operatoren','Schüler/in','Fertig'];
 const fs=load('ft4',{mode:'p',fach:'Deutsch',step:0,per:{}});
 if(!OPS[fs.fach])fs.fach='Englisch';
@@ -1550,7 +1551,9 @@ function sentence(l,h,sub){
   const c=cfg(l),{o,inh:i0}=lop(l);if(!o)return'';
   let inh=i0;const cl=CLAUSE.test(inh);if(cl)inh=inh[0].toLowerCase()+inh.slice(1);
   const fl=[c.m&&'mündlich',c.s&&'schriftlich'].filter(Boolean),form=fl.length&&c.p?jl([...fl,'in der Praxis']):jl(fl);
-  const mid=[form,h].filter(Boolean),nm=sub||nameOf();
+  const nm=sub||nameOf();
+  const hT=h===NN?NNT:h,fm=h===NN?'':form;
+  const mid=[fm,hT].filter(Boolean);
   return tidy(cl?[nm,o[2],...mid,o[3]].filter(Boolean).join(' ')+', '+inh+'.':[nm,o[2],inh,...mid,o[3]].filter(Boolean).join(' ')+'.');
 }
 const NOUN={'sinngemäß übertragen':'Übertragen ins Deutsche','vorspielen':'Vorspielen von Dialogen','aufstellen':'Aufstellen von Gleichungen','Stellung nehmen':'Stellungnehmen','sich auseinandersetzen':'Auseinandersetzen mit Inhalten','Beispiele nennen':'Nennen von Beispielen'};
@@ -1564,10 +1567,11 @@ function ftext(){
      gleiche Operatoren werden zusammengezogen („nennt A und B“). Höchstens ein Nebensatz-Inhalt pro Satz, und zwar am Ende. */
   const items=[];for(const l of lines()){const c=cfg(l),{o,inh:i}=lop(l);if(!o)continue;const h=fHelp[l]||'';items.push({l,i,c,o,h,key:[!!c.m,!!c.s,!!c.p,h].join('|')})}
   const groups=[],gm={};for(const it of items){if(!gm[it.key]){gm[it.key]=[];groups.push(gm[it.key])}gm[it.key].push(it)}
+  groups.sort((a,b)=>(a[0].h===NN)-(b[0].h===NN));
   for(const g of groups){
     const plain=g.filter(x=>!CLAUSE.test(x.i)),cls=g.filter(x=>CLAUSE.test(x.i));
-    if(plain.length+Math.min(cls.length,1)<2){for(const x of g){const t=sentence(x.l,x.h,who());if(t)out.push(t)}continue}
-    const c=g[0].c,fl=[c.m&&'mündlich',c.s&&'schriftlich'].filter(Boolean),form=fl.length&&c.p?jl([...fl,'in der Praxis']):jl(fl),mid=[form,g[0].h].filter(Boolean).join(' ');
+    if(g[0].h===NN||g[0].h==='noch nicht sicher'||plain.length+Math.min(cls.length,1)<2){for(const x of g){const t=sentence(x.l,x.h,who());if(t)out.push(t)}continue}
+    const c=g[0].c,fl=[c.m&&'mündlich',c.s&&'schriftlich'].filter(Boolean),form=fl.length&&c.p?jl([...fl,'in der Praxis']):jl(fl),mid=g[0].h===NN?NNT:[form,g[0].h].filter(Boolean).join(' ');
     const parts=[];for(const x of plain){const q=parts.find(y=>y.o===x.o);if(q)q.inh.push(x.i);else parts.push({o:x.o,inh:[x.i]})}
     const f1=cls[0];
     const pcs=parts.map((q,i)=>[q.o[2],jl(q.inh),i===parts.length-1&&!f1?mid:'',q.o[3]].filter(Boolean).join(' '));
@@ -1576,10 +1580,12 @@ function ftext(){
     for(const x of cls.slice(1)){const t=sentence(x.l,x.h,who());if(t)out.push(t)}
   }
   if(fTip){
-    const need=[...new Set(lines().filter(l=>['mit Hilfe','mit umfangreicher Hilfe'].includes(fHelp[l])).map(l=>lop(l).o).filter(Boolean).map(noun))];
+    const need=[...new Set(lines().filter(l=>['mit Hilfe','mit umfangreicher Hilfe','noch nicht sicher'].includes(fHelp[l])).map(l=>lop(l).o).filter(Boolean).map(noun))];
     const any=lines().some(l=>fHelp[l]);
-    if(need.length)out.push(`${who()} sollte weiterhin beim ${jl(need)} unterstützt werden.`);
-    else if(any&&lines().every(l=>!fHelp[l]||['ohne Hilfe','weitestgehend ohne Hilfe'].includes(fHelp[l])))out.push(`${who()} sollte durch weiterführende Aufgaben zusätzlich gefordert werden.`);
+    const nn=[...new Set(lines().filter(l=>fHelp[l]===NN).map(l=>lop(l).o).filter(Boolean).map(noun))];
+    if(nn.length)out.push(`Beim ${jl(nn)} fehlen ihm/ihr noch grundlegende Kenntnisse. ${who()} sollte diese Grundlagen mit gezielten Übungen nacharbeiten und dabei eng begleitet werden.`);
+    const nd=need.filter(x=>!nn.includes(x));if(nd.length)out.push(`${who()} sollte weiterhin beim ${jl(nd)} unterstützt werden.`);
+    else if(nn.length||need.length);else if(any&&lines().every(l=>!fHelp[l]||['ohne Hilfe','weitestgehend ohne Hilfe'].includes(fHelp[l])))out.push(`${who()} sollte durch weiterführende Aufgaben zusätzlich gefordert werden.`);
   }
   return tidy(out.join(' '));
 }
@@ -3958,7 +3964,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20261218160523', later=false;
+  var APPV='20261218184221', later=false;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
