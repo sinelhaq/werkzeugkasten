@@ -319,7 +319,7 @@ a.lkc:hover{transform:translateY(-3px);box-shadow:0 12px 30px #03406a33}
 .me summary>span:last-child{display:grid}.me summary b{font:700 20px/1.2 var(--cond)}.me summary small{color:var(--soft);font-size:14px}.me summary::after{content:'▾';margin-left:auto;font-size:20px;color:var(--blue)}.me[open] summary::after{content:'▴'}.me[open]{padding-bottom:18px}
 .qd{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.qd button{min-height:34px;padding:3px 10px;font-size:13px;font-weight:500;border-radius:999px;background:transparent;border:1px solid var(--line);color:var(--ink)}.qd button:hover{border-color:var(--blue);color:var(--blue)}
 input.auto{border-color:#e6b800}.autoh{color:#9a7b00;font-weight:500}.serinfo{margin:8px 0 0;font-weight:600;color:var(--blue);font-size:15px}.serinfo:empty{display:none}
-.sam{margin-top:14px;padding:12px 14px;border:1.5px dashed var(--blue);border-radius:12px;display:grid;gap:2px}.sam b{font-size:16px}
+.sam{margin-top:14px;padding:12px 14px;border:1.5px dashed var(--blue);border-radius:12px;display:grid;gap:2px}.sam b{font-size:16px}.sam .mailbtn{display:none}.sam .samh{font-size:14px}
 .nsbox{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}.nsbox h2{margin-top:0}
 .nsp{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:12px}.nsp div{display:grid;justify-items:center;gap:4px}.nsp b{font-size:17px}.nsum{margin:10px 0 0;font-size:16px}.nwarn{margin:8px 0 0;color:#b3261e;font-weight:600;font-size:15px}
 button.small{min-height:44px;font-size:15px}
@@ -2095,7 +2095,7 @@ function esteps(){
     return`<button type="button" data-s="${i}" class="${i===eb.step?'on':i<eb.step?'done':''}" ${can?'':'disabled'} aria-current="${i===eb.step?'step':'false'}"><b>${i+1}</b><span>${n}</span></button>`}).join('');
   const on=$('esteps').querySelector('.on');if(on){const r=on.getBoundingClientRect(),c=$('esteps').getBoundingClientRect();$('esteps').scrollLeft+=r.left-c.left-(c.width-r.width)/2}
 }
-function eprev(){typeof eSerInfo==='function'&&eSerInfo();const p=$('epaper');if(p)p.innerHTML=paper();const q=$('epaper2');if(q)q.innerHTML=paper();fitPaper()}
+function eprev(){typeof eSerInfo==='function'&&eSerInfo();const eh=typeof eSam!=='undefined'&&eSam.length&&eMitKind()?`<div class="papers">${ePapers(true)}</div>`:paper();const p=$('epaper');if(p)p.innerHTML=eh;const q=$('epaper2');if(q)q.innerHTML=eh;fitPaper()}
 function erender(focus){
   const pro=eb.mode==='p',i=eb.step,V=$('v-elternbrief');
   V.classList.toggle('pro',pro);V.classList.toggle('last',!pro&&i===4);
@@ -2143,7 +2143,7 @@ async function eClick(e){
   if(b.dataset.vtr){eb.d.vtr=b.dataset.vtr;for(const x of b.parentNode.querySelectorAll('button'))x.setAttribute('aria-pressed',x===b);eprev();return}
   if(b.id==='efw')return ego(eb.step+1);
   if(b.id==='eback')return ego(eb.step-1);
-  const ser=eNames().length&&EA()&&EA().kind,sname=ser?('Elternbriefe '+EA().l.split(' /')[0]+(eb.klasse.trim()?' '+eb.klasse.trim():'')).replace(/[\\/:*?"<>|]+/g,'-')+'.pdf':undefined,shtml=ser?()=>`<div class="papers">${ePapers(false)}</div>`:undefined;
+  const ser=(eNames().length||eSam.length)&&EA()&&EA().kind,sname=ser?('Elternbriefe '+EA().l.split(' /')[0]+(eb.klasse.trim()?' '+eb.klasse.trim():'')).replace(/[\\/:*?"<>|]+/g,'-')+'.pdf':undefined,shtml=ser?()=>`<div class="papers">${ePapers(false)}</div>`:undefined;
   if((b.id==='epdf'||b.id==='eprint')&&!gate(b,$('emsg'),ePapers(true)))return;
   if(b.id==='epdf'){
     ebPdf(b,{name:sname,html:shtml});return}
@@ -2390,7 +2390,7 @@ function lSheet(fach,mark){
   return sheet({blocks:B,sl,adr:[],ftt:'Lern- und Förderempfehlung · '+esc(fach),datum:lf.datum,mark});
 }
 const lPapers=(mark=true,n=1)=>{const F=lFach();return F.length?F.map(f=>{const h=lSheet(f,mark);return n>1?h.repeat(n):h}).join(''):sheet({blocks:[`<div class="blk"><h1 class="bt">Lern- und Förderempfehlung</h1><p style="color:#777">Trage links die Fächer ein – dann entsteht hier für jedes Fach ein Blatt.</p></div>`],datum:lf.datum,mark})};
-function lprev(){typeof lSamR==='function'&&lSamR();const p=$('lpaper');if(p){p.innerHTML=`<div class="papers">${lPapers()}</div>`;fitPaper()}const n=lFach().length;const c=$('lcount');if(c)c.textContent=n?(n===1?'1 Fach':n+' Fächer')+(lf.x2?' · wird je 2× ausgegeben':''):''}
+function lprev(){typeof lSamR==='function'&&lSamR();const p=$('lpaper');if(p){p.innerHTML=`<div class="papers">${lSam.length?lMappeHtml(true):lPapers()}</div>`;fitPaper()}const n=lFach().length;const c=$('lcount');if(c)c.textContent=n?(n===1?'1 Fach':n+' Fächer')+(lf.x2?' · wird je 2× ausgegeben':''):''}
 
 /* Formular: Fächer als Reiter, Auswahl als antippbare Felder (wie bei den Fördertexten) */
 const LOBS_S=['Material fehlt oft','lernt nicht regelmäßig','arbeitet zu wenig mit','kann sich nicht konzentrieren','oft abgelenkt','Heft nicht ordentlich','kann Gelerntes nicht anwenden','Hausaufgaben fehlen oft','bereitet sich nicht auf Tests vor','fehlt oft / kommt zu spät'];
@@ -2593,8 +2593,8 @@ const bMappe=()=>[...bSam,...(bb.name.trim()?[bb]:[])];
 const bMappeHtml=mark=>bMappe().map(o=>bOf(o,()=>bPapers(mark))).join('');
 function bSamR(){const el=$('bsam');if(!el)return;const M=bMappe();
   el.innerHTML=bSam.length?`<div class="sam"><b>Sammelmappe: ${M.length} ${M.length===1?'Kind':'Kinder'}</b><span class="muted">${esc(M.map(o=>o.name.trim()).join(', '))}</span>
-<div class="row2" style="margin:8px 0 0"><button type="button" id="bmpdf" style="background:var(--blue);color:#fff">Ganze Mappe als PDF</button><button type="button" class="ghost" id="bmprint">Ganze Mappe drucken</button><button type="button" class="ghost" id="bmclear">Mappe leeren</button></div><span id="bmmsg" class="toast" role="status"></span></div>`:''}
-function bprev(){const p=$('bpaper');if(p){p.innerHTML=`<div class="papers">${bPapers()}</div>`;fitPaper()}typeof bSamR==='function'&&bSamR();if(bb.mode!=='p'&&$('bsteps'))bsteps()}
+<div class="row2" style="margin:8px 0 0"><span class="muted samh">Vorschau, „Als PDF speichern“, „Drucken“ und „Mail“ enthalten die ganze Mappe.</span><button type="button" id="bmpdf" hidden>Ganze Mappe als PDF</button><button type="button" id="bmprint" hidden>Ganze Mappe drucken</button><button type="button" class="ghost" id="bmclear">Mappe leeren</button></div><span id="bmmsg" class="toast" role="status"></span></div>`:''}
+function bprev(){const p=$('bpaper');if(p){p.innerHTML=`<div class="papers">${bSam.length?bMappeHtml(true):bPapers()}</div>`;fitPaper()}typeof bSamR==='function'&&bSamR();if(bb.mode!=='p'&&$('bsteps'))bsteps()}
 $('bstep').addEventListener('input',e=>{const t=e.target;if(t.dataset.bwpu!=null){bb.F[+t.dataset.bwpu].d=t.value;bprev();return}const k=t.dataset.b;if(!k)return;const val_=t.type==='checkbox'?t.checked:t.value,p=k.split('.');let o=bb;for(let j=0;j<p.length-1;j++)o=o[p[j]];o[p[p.length-1]]=val_;
   if(k==='klasse'){$('bwarn').innerHTML=bWarn();const z=$('bziel').querySelector('[data-bv="v"]');const nk=bKl()+1;if(z)z.textContent=nk>1?`Versetzung in Klasse ${nk}`:BZIEL.v;$('brows').innerHTML=bRows()}
   if(k==='gesp'){brender();return}
@@ -3516,7 +3516,7 @@ const foHas=()=>fo.id&&FKEY[fo.id]&&String(FDa()[FKEY[fo.id]]||'').trim();
 const foMappe=()=>[...(foSam[fo.id]||[]),...(foHas()?[FDa()]:[])];
 const foMappeHtml=m=>foMappe().map(d=>fPapersOf(fo.id,d,m)).join('');
 function foSamR(){const el=$('fosam');if(!el)return;const S=foSam[fo.id]||[],M=foMappe();
-  el.innerHTML=S.length?`<div class="sam"><b>Sammelmappe: ${M.length} ${M.length===1?'Formular':'Formulare'}</b><span class="muted">${esc(M.map(d=>String(d[FKEY[fo.id]]).trim()).join(', '))}</span><div class="row2" style="margin:8px 0 0"><button type="button" id="fompdf" style="background:var(--blue);color:#fff">Ganze Mappe als PDF</button><button type="button" class="ghost" id="fomprint">Ganze Mappe drucken</button><button type="button" class="ghost" id="fomclear">Mappe leeren</button></div><span id="fommsg" class="toast" role="status"></span></div>`:''}
+  el.innerHTML=S.length?`<div class="sam"><b>Sammelmappe: ${M.length} ${M.length===1?'Formular':'Formulare'}</b><span class="muted">${esc(M.map(d=>String(d[FKEY[fo.id]]).trim()).join(', '))}</span><div class="row2" style="margin:8px 0 0"><span class="muted samh">Vorschau, „Als PDF speichern“, „Drucken“ und „Mail“ enthalten die ganze Mappe.</span><button type="button" id="fompdf" hidden>Ganze Mappe als PDF</button><button type="button" id="fomprint" hidden>Ganze Mappe drucken</button><button type="button" class="ghost" id="fomclear">Mappe leeren</button></div><span id="fommsg" class="toast" role="status"></span></div>`:''}
 function fPapers(m=true){return fo.id?fPapersOf(fo.id,FDa(),m):''}
 function mbChunks(t,max=800){const o=[];let c='';
  const parts=t.split(/\n/).flatMap(l=>l.length<=max?[l+'\n']:(l.match(/[^.!?]+[.!?]+["“”«»)]*\s*|[^.!?]+$/g)||[l]).map((x,i,a)=>i===a.length-1?x+'\n':x));
@@ -3529,7 +3529,7 @@ function fPapersOf(id,d,m){if(FBL.includes(id)&&d.blank==='1'&&!window.FBLANK){w
     for(const z of L){h=sheet({blocks:o.B.map(x=>`<div class="blk"><div class="fz ${z}">${x}</div></div>`),sl:o.sl,adr:o.adr||[],ftt:o.t,datum:o.datum||(window.FBLANK?'':todayISO()),mark:m});if(!/Seite 1 von/.test(h))break}
     return h}
   return sheet({blocks:o.B.map(x=>`<div class="blk">${x.replace(/(§|Abs\.|Nr\.|Satz) (?=\d)/g,'$1&nbsp;')}</div>`),sl:o.sl,adr:o.adr||[],ftt:o.t,datum:o.datum||(window.FBLANK?'':todayISO()),mark:m,side:o.side!==false,zoom:o.zoom!==false})+p2}
-function foprev(){{const tp=$('fotzp');if(tp&&fo.id==='esbtt'){tp.innerHTML=tzPlanHTML(FDa());const e=$('fo_ende');if(e)e.closest('label').hidden=tzPlan(FDa()).some(r=>r.n)}}foSamR();const p=$('fopaper');if(p){p.innerHTML=fo.id?`<div class="papers">${fPapers()}</div>`:'<p class="muted" style="padding:20px">Bitte links ein Formular auswählen.</p>';fitPaper()}if(fo.mode!=='p'&&$('fosteps'))fosteps()}
+function foprev(){{const tp=$('fotzp');if(tp&&fo.id==='esbtt'){tp.innerHTML=tzPlanHTML(FDa());const e=$('fo_ende');if(e)e.closest('label').hidden=tzPlan(FDa()).some(r=>r.n)}}foSamR();const p=$('fopaper');if(p){p.innerHTML=fo.id?`<div class="papers">${(foSam[fo.id]||[]).length?foMappeHtml(true):fPapers()}</div>`:'<p class="muted" style="padding:20px">Bitte links ein Formular auswählen.</p>';fitPaper()}if(fo.mode!=='p'&&$('fosteps'))fosteps()}
 function fosteps(){const S=FSTEPS();let ok=true;$('fosteps').innerHTML=S.map((n,i)=>{const can=fo.id&&(ok||i<=fo.step);if(i<S.length-1&&fCheck(i))ok=false;return`<button type="button" data-fs="${i}" class="${i===fo.step?'on':i<fo.step?'done':''}" ${can?'':'disabled'}><b>${i+1}</b><span>${esc(n)}</span></button>`}).join('');const on=$('fosteps').querySelector('.on');if(on){const r=on.getBoundingClientRect(),c=$('fosteps').getBoundingClientRect();$('fosteps').scrollLeft+=r.left-c.left-(c.width-r.width)/2}}
 function forender(){
   const pro=fo.mode==='p',V=$('v-formulare'),F=fo.id&&FORMS[fo.id],d=fo.id?FDa():null,last=!pro&&F&&fo.step===F.steps.length;
@@ -3684,7 +3684,7 @@ const lMappe=()=>[...lSam,...(lHas()?[lf]:[])];
 const lMappeHtml=mark=>lMappe().map(o=>lOf(o,()=>lPapers(mark,lf.x2?2:1))).join('');
 function lSamR(){const el=$('lsam');if(!el)return;const M=lMappe();
   el.innerHTML=lSam.length?`<div class="sam"><b>Sammelmappe: ${M.length} ${M.length===1?'Kind':'Kinder'}</b><span class="muted">${esc(M.map(o=>o.name.trim()).join(', '))}</span>
-<div class="row2" style="margin:8px 0 0"><button type="button" id="lmpdf" style="background:var(--blue);color:#fff">Ganze Mappe als PDF</button><button type="button" class="ghost" id="lmprint">Ganze Mappe drucken</button><button type="button" class="ghost" id="lmclear">Mappe leeren</button></div><span id="lmmsg" class="toast" role="status"></span></div>`:''}
+<div class="row2" style="margin:8px 0 0"><span class="muted samh">Vorschau, „Als PDF speichern“, „Drucken“ und „Mail“ enthalten die ganze Mappe.</span><button type="button" id="lmpdf" hidden>Ganze Mappe als PDF</button><button type="button" id="lmprint" hidden>Ganze Mappe drucken</button><button type="button" class="ghost" id="lmclear">Mappe leeren</button></div><span id="lmmsg" class="toast" role="status"></span></div>`:''}
 
 /* 7. Fördertexte: Sammlung für die ganze Klasse */
 let fSam=[];
@@ -3771,6 +3771,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('button[data-sug]
   t.value=P.join(', ');t.dispatchEvent(new Event('input',{bubbles:true}));sugMark(t);
   if(i<0&&/ $/.test(x)){t.focus();try{t.setSelectionRange(t.value.length,t.value.length)}catch(err){}}});
 document.addEventListener('input',e=>{if(e.target&&e.target.id&&document.querySelector(`button[data-sug="${e.target.id}"]`))sugMark(e.target)});
+/* 18.12.: Liegt etwas in der Sammelmappe, nehmen die normalen Knöpfe (PDF, Drucken, Mail) die ganze Mappe */
+{const MF={bpdf:['bmpdf',()=>bSam.length],bprint:['bmprint',()=>bSam.length],lpdf:['lmpdf',()=>lSam.length],lprint:['lmprint',()=>lSam.length],fopdf:['fompdf',()=>(foSam[fo.id]||[]).length],foprint:['fomprint',()=>(foSam[fo.id]||[]).length]};
+ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button[id]');if(!b||!MF[b.id])return;const[t,has]=MF[b.id];if(!has())return;const x=document.getElementById(t);if(!x)return;e.stopPropagation();e.preventDefault();x.click()},true)}
 /* 17.12. nachm.: neben jedem „Als PDF speichern“ / „Ganze Mappe als PDF“ ein Knopf „Per Mail senden“ */
 const MAILFOR=['epdf','bpdf','bmpdf','lpdf','lmpdf','fopdf','fompdf','nspdf'];
 function mailEnh(){for(const id of MAILFOR){const b0=document.getElementById(id);if(!b0)continue;const pr=document.getElementById(id.replace(/pdf$/,'print')),b=pr&&pr.parentNode===b0.parentNode?pr:b0;if(b.nextElementSibling&&b.nextElementSibling.dataset.mfor===id)continue;const old=b0.parentNode.querySelector(`.mailbtn[data-mfor="${id}"]`);if(old)old.remove();
@@ -3860,7 +3863,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20261218132412', later=false;
+  var APPV='20261218150724', later=false;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
