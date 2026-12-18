@@ -3466,12 +3466,24 @@ const KTG=[['3','Gefährdungsgrad III'],['2','Gefährdungsgrad II'],['1','Gefäh
 const KTX=['Feuerwehr / Rettungsdienst (112)','Jugendamt','Polizei (110)','Schulaufsicht / Schulamt','Schulpsychologie (Krisenbeauftragte)','Schulträger','Unfallkasse NRW'];
 const KTI=['Eltern / Erziehungsberechtigte','Ganztag / OGS','Kollegium','Schülerinnen und Schüler','Schulpflegschaft','Sekretariat und Hausdienst'];
 const ktHas=(d,a)=>['ak','be','lb'].includes(d.art)||!a;
+const KTQ=['Erreichbarkeiten / Telefonliste','Fortbildung','Notfallordner aktualisieren','Prävention','Übung planen','Verschiedenes'];
+const KTAF=['A','Aufgaben / Maßnahmen','rows',{add:'+ Aufgabe hinzufügen',nr:i=>'A'+(i+1),init:()=>({w:'',k:'',b:''}),cols:[{k:'w',l:'Was ist zu tun?',w:1,ex:'z. B. Telefonliste im Notfallordner aktualisieren'},{k:'k',l:'Zuständig (Rolle)',t:'chips',ch:KTR.map(([k])=>[k,KTRK[k]])},{k:'b',l:'Bis wann?',opt:1,ex:'z. B. bis zu den Osterferien'}]}];
+const KTNX=['next','Nächste Sitzung','text',{ex:'z. B. 19.03., 7:30 Uhr, Raum 116'}];
+const KTS={
+ rt:[{t:'Tagesordnung',f:[['T','Tagesordnungspunkte','rows',{add:'+ eigenen Punkt hinzufügen',quick:KTQ,ql:'Punkt antippen:',nr:i=>'TOP '+(i+1),init:()=>({t:'',x:'',e:''}),cols:[{k:'t',l:'Thema',w:1,ex:'z. B. Notfallordner aktualisieren'},{k:'x',l:'Besprechung',t:'area',rows:2,opt:1,w:1,ex:'z. B. Die Telefonliste der Externen ist veraltet.'},{k:'e',l:'Ergebnis',opt:1,w:1,ex:'z. B. Neue Liste wird bis Freitag erstellt.'}]}]]},
+  {t:'Aufgaben & Abschluss',f:[KTAF,KTNX]}],
+ na:[{t:'Rückblick',f:[['ereig','Um welches Ereignis geht es? (Stichwort)','text',{req:1,ex:'z. B. Bedrohung per Chat, Unfall auf dem Schulhof'}],['edat','Datum des Ereignisses','text',{ex:'z. B. 18.12.2026'}],
+   ['gut','Was lief gut?','area',{rows:3,ex:'z. B. Die Meldekette hat funktioniert, die Polizei war schnell vor Ort.'}],['bess','Was verbessern wir?','area',{rows:3,ex:'z. B. Die Durchsage war nicht in allen Räumen zu hören.'}]]},
+  {t:'Nachsorge & Aufgaben',f:[['nach','Nachsorge (Schülerschaft, Kollegium, Krisenteam)','area',{rows:3,ex:'z. B. Zweites Gesprächsangebot für die Klasse 8a'}],KTAF,KTNX,['stat','Stand des Falls','chips',{ch:[['o','Fall bleibt offen'],['b','in Beobachtung'],['a','abgeschlossen']]}]]}],
+ ue:[{t:'Übung',f:[['szen','Szenario der Übung','area',{req:1,rows:2,ex:'z. B. Räumungsalarm in der 3. Stunde, ein Kind fehlt am Sammelplatz.'}],
+   ['beob','Beobachtungen','area',{rows:3,ex:'z. B. Alle Klassen waren nach 6 Minuten am Sammelplatz.'}],['bess','Verbesserungen','area',{rows:3,ex:'z. B. Anwesenheitslisten in jedem Klassenraum bereitlegen.'}]]},
+  {t:'Aufgaben & Abschluss',f:[KTAF,KTNX]}]};
 FORMS.pkt={l:'Krisenteam',d:'Meldung, Einstufung, Alarmierung, zeitlicher Verlauf und Aufgaben nach Rollen',
- init:()=>({blank:'0',art:'',datum:todayISO(),beg:'',end:'',raum:'',vors:'',prot:'',anwk:'',weit:'',tln:false,tnl:'',ereig:'',gg:'',mz:'',mvon:'',sv:'',betr:'',akut:'',ext:[],extx:'',info:[],infox:'',slent:'',Z:[],A:[],kern:'',nach:'',next:'',stat:''}),
- get steps(){return prSteps('pkt',{t:'Sitzung',f:[PF.blank,['art','Anlass der Sitzung','chips',{req:1,ch:KTA}],PF.datum,PF.beg,PF.end,PF.raum,
+ init:()=>({blank:'0',art:'',datum:todayISO(),beg:'',end:'',raum:'',vors:'',prot:'',anwk:'',weit:'',tln:false,tnl:'',ereig:'',gg:'',mz:'',mvon:'',sv:'',betr:'',akut:'',ext:[],extx:'',info:[],infox:'',slent:'',Z:[],A:[],kern:'',nach:'',next:'',stat:'',T:[],edat:'',gut:'',bess:'',szen:'',beob:''}),
+ get steps(){const a=(fo.id==='pkt'?FDa():{}).art;return prSteps('pkt',{t:'Sitzung',f:[PF.blank,['art','Anlass der Sitzung','chips',{req:1,blankToo:1,ch:KTA,hint:'Je nach Anlass zeigt das Protokoll nur die passenden Abschnitte.'}],PF.datum,PF.beg,PF.end,PF.raum,
    ['vors','Leitung der Sitzung','text',{req:1,ex:'z. B. M. Mustermann'}],['prot','Protokoll','text',{req:1,ex:'z. B. A. Beispiel'}],
    ['anwk','Anwesende (Namenskürzel, eins pro Zeile)','area',{rows:4,ex:'z. B.\nMus\nBei\nMst'}],['weit','Weitere Teilnehmende','text',{ex:'z. B. Schulsozialarbeit, Schulpsychologie, Klassenleitung 7b'}],PF.tln,PF.tnl]},
-  [{t:'Meldung & Einstufung',f:[['ereig','Ereignis (Stichwort)','text',{req:1,ex:'z. B. Bedrohung per Chat, Unfall auf dem Schulhof'}],['gg','Gefährdungsgrad (Notfallordner)','chips',{ch:KTG,hint:'III = akute Gefahr (z. B. Amok, Brand, schwere Verletzung) · II = erhebliche Gefährdung (z. B. Gewaltandrohung, sexualisierte Gewalt) · I = z. B. Mobbing, Rangelei, Suizidäußerung.'}],
+  a==='rt'?KTS.rt:a==='na'?KTS.na:a==='ue'?KTS.ue:[{t:'Meldung & Einstufung',f:[['ereig','Ereignis (Stichwort)','text',{req:1,ex:'z. B. Bedrohung per Chat, Unfall auf dem Schulhof'}],['gg','Gefährdungsgrad (Notfallordner)','chips',{ch:KTG,hint:'III = akute Gefahr (z. B. Amok, Brand, schwere Verletzung) · II = erhebliche Gefährdung (z. B. Gewaltandrohung, sexualisierte Gewalt) · I = z. B. Mobbing, Rangelei, Suizidäußerung.'}],
     ['mz','Erstmeldung am / um','text',{ex:'z. B. 18.12., 09:40 Uhr'}],['mvon','Gemeldet von (Funktion)','text',{ex:'z. B. Pausenaufsicht, Klassenleitung 8a, Sekretariat'}],
     ['sv','Was wurde wahrgenommen? (sachlich, ohne Bewertung)','area',{req:1,rows:5,ex:'z. B. Eine Schülerin zeigt der Pausenaufsicht eine Nachricht, in der ein Mitschüler droht, morgen „etwas mitzubringen“.'}],
     ['betr','Betroffene / Beteiligte','area',{rows:2,ex:'z. B. M. M. (8a), A. B. (8b) – Initialen genügen',hint:'Datenschutz: wenn möglich Initialen und Klasse.'}],
@@ -3485,10 +3497,31 @@ FORMS.pkt={l:'Krisenteam',d:'Meldung, Einstufung, Alarmierung, zeitlicher Verlau
     ['nach','Nachsorge (Schülerschaft, Kollegium, Krisenteam)','area',{rows:3,ex:'z. B. Gesprächsangebot für die Klasse 8a am Freitag in der 3. Stunde'}],
     ['next','Nächste Sitzung','text',{ex:'z. B. 19.12., 7:30 Uhr, Raum 116'}],['stat','Stand des Falls','chips',{ch:[['o','Fall bleibt offen'],['b','in Beobachtung'],['a','abgeschlossen']]}]]}])},
  outs(d,m){const B=[],bl=d.blank==='1',t='Protokoll Krisenteam',art=(KTA.find(a=>a[0]===d.art)||[])[1];
-  B.push(`<h1 class="bt">${t}</h1>${prFs(bl?'Anlass: ____________________________':esc(art||'Sitzung des Krisenteams'))}`);
-  B.push(fxT([fxRow('1fr 1.2fr .8fr 2fr',[['Datum',prV(d,dNum(d.datum),'Datum',m)],['Uhrzeit',bl?'&nbsp;':prO(d,prZeit(d))],['Raum',prO(d,esc(raum(opt0(d.raum)||'')))],['Ereignis',prV(d,opt0(d.ereig),'Ereignis',m)]]),
+  B.push(`<h1 class="bt">${t}</h1>${prFs(bl&&!art?'Anlass: ____________________________':esc(art||'Sitzung des Krisenteams'))}`);
+  B.push(fxT([fxRow('1fr 1.2fr .8fr 2fr',[['Datum',prV(d,dNum(d.datum),'Datum',m)],['Uhrzeit',bl?'&nbsp;':prO(d,prZeit(d))],['Raum',prO(d,esc(raum(opt0(d.raum)||'')))],...(d.art==='rt'||d.art==='ue'?[]:[['Ereignis',prV(d,opt0(d.ereig),'Ereignis',m)]])]),
    fxRow('1fr 1fr',[['Leitung der Sitzung',prV(d,opt0(d.vors),'Leitung',m)],['Protokoll',prV(d,opt0(d.prot),'Protokoll',m)]])]));
   {const K=lns(d.anwk);B.push(bl?`<p class="zpn"><b>Anwesend (Kürzel):</b> ______________________________________________________________</p>`:`<p class="zpn"><b>Anwesend:</b> ${K.length?K.map(esc).join(' · '):'–'}${opt0(d.weit)?' &nbsp;·&nbsp; <b>weitere:</b> '+esc(opt0(d.weit)):''}</p>`)}
+  const CA='.4fr 3fr 1.4fr 1.1fr',aufg=(n,k)=>{B.push(prSec(n,'Aufgaben und Maßnahmen')+prHdr(CA,['Nr.','Was ist zu tun?','Zuständig','Bis wann?']));
+   const A=d.A.filter(r=>opt0(r.w));if(bl)for(let i=0;i<k;i++)B.push(prRow(CA,[`A${i+1}`,'','',''],'pre'));else if(!A.length)B.push('<p>–</p>');else A.forEach((r,i)=>B.push(prRow(CA,[`<b>A${i+1}</b>`,`☐ ${esc(opt0(r.w))}`,r.k?esc(KTRK[r.k]):'–',esc(opt0(r.b))||'–'])))};
+  const st={o:['o','Fall bleibt offen'],b:['b','in Beobachtung'],a:['g','abgeschlossen']}[d.stat];
+  const ende=wst=>{B.push(`<p class="zpn">Nächste Sitzung: ${bl?'______________________':esc(opt0(d.next))||'nach Bedarf'}${wst?` &nbsp;·&nbsp; Stand: ${bl?`${xbx(false,'offen')} ${xbx(false,'in Beobachtung')} ${xbx(false,'abgeschlossen')}`:st?prTag(st[0],st[1]):'–'}`:''}</p>`);
+   B.push(fSigs([['','Datum, Unterschrift Leitung des Krisenteams',1],['','Datum, Unterschrift Protokoll',1]]));
+   return[{t,B,datum:d.datum||todayISO(),side:false,zoom:bl,fit:true},...(d.tln?[prTL(d,`Krisenteam · ${bl?'Datum ______________':prV(d,dNum(d.datum),'Datum',m)}`,m)]:[])]};
+  const txt=(l,v,n)=>{B.push(`<p class="zpn"><b>${l}</b></p>`);B.push(...(bl?[prL(n)]:lns2(v).length?prP(v):['<p>–</p>']))};
+  if(d.art==='rt'){const T=d.T.filter(r=>opt0(r.t)||opt0(r.x)||opt0(r.e));
+   if(bl)['Notfallordner / Erreichbarkeiten','Übungen und Fortbildung','Verschiedenes'].forEach((x,i)=>{B.push(prSec(i+1,x+' ______________'),prL(2),`<div class="prb"><b>Ergebnis:</b> &nbsp;</div>`)});
+   else if(!T.length)B.push(prSec(1,'Tagesordnung'),'<p>–</p>');
+   else T.forEach((r,i)=>{B.push(prSec(i+1,opt0(r.t)?String(r.t).trim():'Punkt '+(i+1)));lns2(r.x).forEach(x=>B.push(`<p>${esc(x)}</p>`));if(opt0(r.e))B.push(`<div class="prb"><b>Ergebnis:</b> ${esc(opt0(r.e))}</div>`)});
+   aufg(bl?4:(T.length||1)+1,4);return ende(false)}
+  if(d.art==='na'){B.push(prSec(1,'Rückblick'));
+   B.push(fxT([fxRow('2.5fr 1fr',[['Ereignis',prV(d,opt0(d.ereig),'Ereignis',m)],['Datum des Ereignisses',prO(d,esc(opt0(d.edat)))]])]));
+   txt('Was lief gut?',d.gut,3);txt('Was verbessern wir?',d.bess,3);
+   B.push(prSec(2,'Nachsorge'));B.push(...(bl?[prL(2)]:lns2(d.nach).length?prP(d.nach):['<p>–</p>']));
+   aufg(3,4);return ende(true)}
+  if(d.art==='ue'){B.push(prSec(1,'Szenario der Übung'));B.push(...(bl?[prL(2)]:lns2(d.szen).length?prP(d.szen):[`<p>${H(v('','Szenario'),m)}</p>`]));
+   B.push(prSec(2,'Beobachtungen'));B.push(...(bl?[prL(4)]:lns2(d.beob).length?prP(d.beob):['<p>–</p>']));
+   B.push(prSec(3,'Verbesserungen'));B.push(...(bl?[prL(3)]:lns2(d.bess).length?prP(d.bess):['<p>–</p>']));
+   aufg(4,4);return ende(false)}
   /* 1 Meldung */
   const gg=(KTG.find(g=>g[0]===d.gg)||[])[1];
   B.push(prSec(1,'Meldung und Einstufung'));
@@ -3505,17 +3538,12 @@ FORMS.pkt={l:'Krisenteam',d:'Meldung, Einstufung, Alarmierung, zeitlicher Verlau
   /* 3 Verlauf */
   const CZ='.7fr 3.4fr 1.4fr';B.push(prSec(3,'Zeitlicher Verlauf')+prHdr(CZ,['Uhrzeit','Was ist passiert / was wurde getan?','Wer?']));
   const Z=d.Z.filter(r=>opt0(r.w)||opt0(r.u));if(bl)for(let i=0;i<5;i++)B.push(prRow(CZ,['','',''],'pre'));else if(!Z.length)B.push('<p>–</p>');else Z.forEach(r=>B.push(prRow(CZ,[esc(opt0(r.u))||'–',esc(opt0(r.w)),esc(opt0(r.r))||'–'])));
-  /* 4 Aufgaben */
-  const CA='.4fr 3fr 1.4fr 1.1fr';B.push(prSec(4,'Aufgaben und Maßnahmen')+prHdr(CA,['Nr.','Was ist zu tun?','Zuständig','Bis wann?']));
-  const A=d.A.filter(r=>opt0(r.w));if(bl)for(let i=0;i<4;i++)B.push(prRow(CA,[`A${i+1}`,'','',''],'pre'));else if(!A.length)B.push('<p>–</p>');else A.forEach((r,i)=>B.push(prRow(CA,[`<b>A${i+1}</b>`,`☐ ${esc(opt0(r.w))}`,r.k?esc(KTRK[r.k]):'–',esc(opt0(r.b))||'–'])));
+  aufg(4,4);
   /* 5 Nachsorge */
   B.push(prSec(5,'Kommunikation und Nachsorge'));
   if(bl)B.push(`<p class="zpn"><b>Kernbotschaft nach außen:</b></p>`,prL(1),`<p class="zpn"><b>Nachsorge:</b></p>`,prL(1));
   else{B.push(`<p><b>Kernbotschaft nach außen:</b> ${lns2(d.kern).length?esc(lns2(d.kern).join(' ')):'–'}</p>`,`<p><b>Nachsorge:</b> ${lns2(d.nach).length?esc(lns2(d.nach).join(' ')):'–'}</p>`)}
-  const st={o:['o','Fall bleibt offen'],b:['b','in Beobachtung'],a:['g','abgeschlossen']}[d.stat];
-  B.push(`<p class="zpn">Nächste Sitzung: ${bl?'______________________':esc(opt0(d.next))||'nach Bedarf'} &nbsp;·&nbsp; Stand: ${bl?`${xbx(false,'offen')} ${xbx(false,'in Beobachtung')} ${xbx(false,'abgeschlossen')}`:st?prTag(st[0],st[1]):'–'}</p>`);
-  B.push(fSigs([['','Datum, Unterschrift Leitung des Krisenteams',1],['','Datum, Unterschrift Protokoll',1]]));
-  return[{t,B,datum:d.datum||todayISO(),side:false,zoom:bl,fit:true},...(d.tln?[prTL(d,`Krisenteam · ${bl?'Datum ______________':prV(d,dNum(d.datum),'Datum',m)}`,m)]:[])]}};
+  return ende(true)}};
 let fo={id:'',mode:'g',step:0,D:{}};
 const FDa=()=>fo.D[fo.id]||(fo.D[fo.id]=FORMS[fo.id].init());
 /* 18.12.: Blanko-Vorlagen für Formulare, die von Hand ausgefüllt werden */
@@ -3930,7 +3958,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20261218155537', later=false;
+  var APPV='20261218160523', later=false;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
