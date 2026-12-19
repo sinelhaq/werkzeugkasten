@@ -549,6 +549,8 @@ a.tile.ext+a.tile.ext{margin-top:0}@media(min-width:821px){.tiles a.tile.ext+a.t
 .hlogos .ferdi .sb::before{left:auto;right:30px;top:-9px;bottom:auto;border:9px solid transparent;border-top:0;border-bottom-color:#fff}
 .hlogos .ferdi.say .sb{opacity:1;visibility:visible}
 }
+/* 19.12.: auch am Computer Sprechblase erst nach Klick auf Ferdi (3 s) */
+@media(min-width:641px){.ferdi{cursor:pointer}.hlogos .ferdi .sb{opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}.hlogos .ferdi.say .sb{opacity:1;visibility:visible}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -3935,7 +3937,7 @@ function srGo(r){const box=$('srr');box.hidden=true;$('srq').value='';
  q.addEventListener('keydown',e=>{if(e.key==='Enter'&&L.length){e.preventDefault();srGo(L[0])}if(e.key==='Escape'){q.value='';box.hidden=true;q.blur()}});
  box.addEventListener('click',e=>{const b=e.target.closest('[data-sr]');if(b)srGo(L[+b.dataset.sr])});
  document.addEventListener('click',e=>{if(!e.target.closest('.srch'))box.hidden=true});})();
-{const fe=document.querySelector('.hlogos .ferdi');let ft;if(fe)fe.addEventListener('click',()=>{if(!matchMedia('(max-width:640px)').matches)return;fe.classList.add('say');clearTimeout(ft);ft=setTimeout(()=>fe.classList.remove('say'),3000)})}
+{const fe=document.querySelector('.hlogos .ferdi');let ft;if(fe)fe.addEventListener('click',()=>{fe.classList.add('say');clearTimeout(ft);ft=setTimeout(()=>fe.classList.remove('say'),3000)})}
 render();zrender();erender();lrender();show();
 }
 
@@ -3971,7 +3973,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20261218191537', later=false;
+  var APPV='20261219020619', later=false;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
