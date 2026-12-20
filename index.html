@@ -641,6 +641,10 @@ a.tile.ext+a.tile.ext{margin-top:0}@media(min-width:821px){.tiles a.tile.ext+a.t
  html body header:not(.hero) .top>div>h1{font-size:42px;line-height:1;margin:0 4px 0 8px!important;padding-right:0}
  html body header:not(.hero) .top>div{padding-right:150px;row-gap:14px!important}
 }
+/* 20.12. 3:00: Menü-Knopf nur mit Häuschen */
+header:not(.hero) .top>div>.back{font-size:0!important;gap:0!important;justify-content:center;padding:0!important;width:38px;height:38px;min-height:0!important}
+header:not(.hero) .top>div>.back svg{width:20px;height:20px}
+@media(max-width:640px){header:not(.hero) .top>div>.back{width:34px;height:34px}}
 
 /* 20.12.: Fehlt-noch-Liste, Weitere Angaben, Warnhinweise */
 .miss{margin:12px 0 4px;padding:10px 12px 8px;border-radius:12px;background:#fff6cf;border:1px solid #ecd27a;color:#4d3f00;font-size:15px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
@@ -4184,7 +4188,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20261220015714', later=false;
+  var APPV='20261220015845', later=false;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
