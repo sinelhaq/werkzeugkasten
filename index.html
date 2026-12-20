@@ -655,6 +655,8 @@ html body header:not(.hero) button.wipe.hd:not(#_){font-size:0!important;width:3
 html body header:not(.hero) button.wipe.hd::before{content:'';width:27px;height:27px;flex:none;background:currentColor;-webkit-mask:var(--wipe-ico) center/contain no-repeat;mask:var(--wipe-ico) center/contain no-repeat}
 html body header:not(.hero) button.wipe.hd.arm::before{width:18px;height:18px}html body header:not(.hero) button.wipe.hd.arm:not(#_){width:auto;gap:8px;font-family:'Fira Sans',system-ui,sans-serif!important;font-size:14.5px!important;font-weight:600;letter-spacing:0;padding:0 14px 0 10px!important;white-space:nowrap;background:var(--red);color:#fff;border-color:var(--red)}
 @media(max-width:640px){html body header:not(.hero) .top>div{position:relative}html body header:not(.hero) button.wipe.hd:not(#_){width:34px;height:34px}html body header:not(.hero) button.wipe.hd::before{width:25px;height:25px}html body header:not(.hero) button.wipe.hd.arm:not(#_){position:absolute;left:0;right:0;bottom:0;width:auto;height:36px;font-size:15px!important;z-index:3;box-shadow:0 3px 10px #0000003d}}
+/* 20.12. 3:13: Handy: Kreuz immer als Letztes in der Reihe, mit etwas Abstand */
+@media(max-width:640px){html body header:not(.hero) .howto[open]{order:10}html body header:not(.hero) button.wipe.hd:not(#_):not(.x){order:9;margin-left:8px!important}}
 
 /* 20.12.: Fehlt-noch-Liste, Weitere Angaben, Warnhinweise */
 .miss{margin:12px 0 4px;padding:10px 12px 8px;border-radius:12px;background:#fff6cf;border:1px solid #ecd27a;color:#4d3f00;font-size:15px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
@@ -4199,7 +4201,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20261220020954', later=false;
+  var APPV='20261220021350', later=false;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
