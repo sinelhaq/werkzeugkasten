@@ -1843,10 +1843,15 @@ function brief(){
      txt:[`Ich habe das Schreiben ${was} zur Kenntnis genommen.`],cb:[]});
   switch(eb.anl){
   case'ausflug':{
-    bt=['Ausflug der Klasse ',kl(),' am ',v(dKurz(d.tag),'Datum')];
+    const zl0=(d.ziel||'').trim(),zl=zl0.length<=24?zl0.replace(/ /g,'\u00a0'):zl0;bt=['Ausflug der Klasse ',kl(),' am ',v(dKurz(d.tag),'Datum'),zl?': '+zl:''];
     B.push({p:[W('hiermit möchte ich','hiermit möchten wir')+' Sie darüber informieren, dass die Klasse ',kl(),' am ',v(dLang(d.tag),'Datum'),', einen Ausflug unternimmt.']});
-    const rows=[['Ziel',v(d.ziel,'Ziel')],['Treffpunkt',[v(uhr(d.tz),'Uhrzeit'),', ',v(d.tp,'Treffpunkt')]]];
-    if(d.ez||d.ep)rows.push(['Ende',[d.ez?'gegen '+uhr(d.ez):'',d.ez&&d.ep?' ':'',d.ep||'']]);
+    /* 20.12.: gleicher Ort für Treffpunkt und Ende → eine Zeile */
+    const oN=x=>(x||'').toLowerCase().replace(/[.,;:!?„“"'()–-]/g,' ').replace(/^\s*(am|an der|an dem|im|in der|vor dem|vor der|beim|bei der)\s+/,'').replace(/\s+/g,' ').trim();
+    const same=!!(d.tp&&d.ep&&oN(d.tp)===oN(d.ep));
+    const rows=[['Ziel',v(d.ziel,'Ziel')]];
+    if(same)rows.push(['Treffpunkt und Ende',d.tp.trim()],['Uhrzeit',['Treffen um ',v(uhr(d.tz),'Uhrzeit'),d.ez?', Ende gegen '+uhr(d.ez):'']]);
+    else{rows.push(['Treffpunkt',[v(uhr(d.tz),'Uhrzeit'),', ',v(d.tp,'Treffpunkt')]]);
+    if(d.ez||d.ep)rows.push(['Ende',[d.ez?'gegen '+uhr(d.ez):'',d.ez&&d.ep?' ':'',d.ep||'']])}
     if(d.hin)rows.push(['Anreise',d.hin]);
     if(d.kosten)rows.push(['Kosten',euro(d.kosten)+' pro Kind']);
     B.push({box:rows});
@@ -1855,8 +1860,8 @@ function brief(){
     if(eb.rueck)B.push({p:[`Bitte geben Sie den unteren Abschnitt ${geld}${d.bis?'bis zum '+dKurz(d.bis):'möglichst bald'} unterschrieben zurück.`]});
     else if(d.kosten)B.push({p:[`Bitte geben Sie Ihrem Kind das Geld ${d.bis?'bis zum '+dKurz(d.bis):'möglichst bald'} mit.`]});
     B.push({p:['Wir freuen uns auf einen schönen gemeinsamen Tag.'],join:1});
-    slip={t:['Ausflug der Klasse ',kl(),' am ',v(dKurz(d.tag),'Datum')],rows:[['Name des Kindes','']],
-      txt:['Ich habe die Informationen zum Ausflug der Klasse '+(eb.klasse.trim()||'…')+(d.tag?' am '+dKurz(d.tag):'')+' zur Kenntnis genommen.'+(d.kosten?` Den Betrag von ${euro(d.kosten)} gebe ich meinem Kind mit.`:'')],cb:[],
+    slip={t:['Ausflug der Klasse ',kl(),' am ',v(dKurz(d.tag),'Datum'),zl?': '+zl:''],rows:[['Name des Kindes','']],
+      txt:['Ich habe die Informationen zum Ausflug der Klasse '+(eb.klasse.trim()||'…')+(zl0?' ('+zl0+')':'')+(d.tag?' am '+dKurz(d.tag):'')+' zur Kenntnis genommen.'+(d.kosten?` Den Betrag von ${euro(d.kosten)} gebe ich meinem Kind mit.`:'')],cb:[],
       lines:['Telefon für Notfälle']};break}
   case'elternabend':{
     bt=['Einladung zum Elternabend der Klasse ',kl()];
@@ -3986,7 +3991,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20261220003505', later=false;
+  var APPV='20261220004535', later=false;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
