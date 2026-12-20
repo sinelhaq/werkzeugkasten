@@ -317,7 +317,7 @@ a.lkc:hover{transform:translateY(-3px);box-shadow:0 12px 30px #03406a33}
 .paper .sigs.lkl{margin-top:9mm}.paper.k1 .sigs.lkl{margin-top:6mm}.lcopy{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:10px;align-items:center}.lcopy .warn{border-color:#c0392b;color:#c0392b}.mel{margin:14px 0 8px;font-weight:600;font-size:15px}.mel small{font-weight:400;color:var(--soft)}.mechips button{min-height:40px}
 .me{grid-column:1/-1;padding:6px 20px}.me summary{display:flex;align-items:center;gap:12px;min-height:56px;cursor:pointer;list-style:none}.me summary::-webkit-details-marker{display:none}
 .me summary>span:last-child{display:grid}.me summary b{font:700 20px/1.2 var(--cond)}.me summary small{color:var(--soft);font-size:14px}.me summary::after{content:'▾';margin-left:auto;font-size:20px;color:var(--blue)}.me[open] summary::after{content:'▴'}.me[open]{padding-bottom:18px}
-.qd{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.qd button{min-height:34px;padding:3px 10px;font-size:13px;font-weight:500;border-radius:999px;background:transparent;border:1px solid var(--line);color:var(--ink)}.qd button:hover{border-color:var(--blue);color:var(--blue)}
+.qd{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.anrh{display:block;margin-top:6px;font-size:13px;line-height:1.35;color:var(--soft);font-weight:400}.anrh:empty{display:none}.qd button{min-height:34px;padding:3px 10px;font-size:13px;font-weight:500;border-radius:999px;background:transparent;border:1px solid var(--line);color:var(--ink)}.qd button:hover{border-color:var(--blue);color:var(--blue)}
 input.auto{border-color:#e6b800}.autoh{color:#9a7b00;font-weight:500}.serinfo{margin:8px 0 0;font-weight:600;color:var(--blue);font-size:15px}.serinfo:empty{display:none}
 .sam{margin-top:14px;padding:12px 14px;border:1.5px dashed var(--blue);border-radius:12px;display:grid;gap:2px}.sam b{font-size:16px}.sam .mailbtn{display:none}.sam .samh{font-size:14px}
 .nsbox{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}.nsbox h2{margin-top:0}
@@ -2066,9 +2066,16 @@ function fld(k,label,type='text',ex='',req=false,cls=''){
 }
 const anlBtns=()=>`<div class="anl" role="group" aria-label="Anliegen">${[...Object.entries(ANL).map(([k,a])=>[a.l,`<button type="button" data-anl="${k}" aria-pressed="${eb.anl===k}">${esc(a.l)}</button>`,k==='individuell']),...FEB.map(k=>[FORMS[k].l,`<button type="button" data-fanl="${k}" aria-pressed="false">${esc(FORMS[k].l)}</button>`,false])].sort((a,b)=>(a[2]-b[2])||a[0].localeCompare(b[0],'de')).map(x=>x[1]).join('')}</div>`;
 const ANR=['auto','Sehr geehrte Eltern, sehr geehrte Erziehungsberechtigte,','Liebe Eltern,','Sehr geehrte Eltern,','Liebe Eltern und Erziehungsberechtigte,','Sehr geehrte Erziehungsberechtigte,'];
-const fAnrede=()=>`<label>Anrede<select data-k="anrede" id="e_anrede">${ANR.map(a=>`<option value="${esc(a)}"${eb.anrede===a?' selected':''}>${a==='auto'?'automatisch (passend zur Adresse)':esc(a)}</option>`).join('')}</select></label>`;
+const fAnrede=()=>`<label>Anrede<select data-k="anrede" id="e_anrede">${ANR.map(a=>`<option value="${esc(a)}"${eb.anrede===a?' selected':''}>${a==='auto'?'automatisch (nach Empfänger)':esc(a)}</option>`).join('')}</select></label>`;
 const fKind=()=>EA()&&EA().kind?`${fld('kind','Vorname des Kindes','text','z. B. '+pick(NAMES),true)}<label>Das Kind ist<select data-k="kg" id="e_kg">${Object.entries(KIND).map(([k,x])=>`<option value="${k}"${eb.kg===k?' selected':''}>${k==='k'?'ohne Angabe (Ihr Kind)':x.n.replace('Ihre ','die ').replace('Ihr ','der ')}</option>`).join('')}</select></label>${fld('serie','Mehrere Kinder auf einmal (nur ohne Adresse)? Ein Vorname pro Zeile','area','z. B.\nLena\nTim\nElif',false,'w')}<p class="muted w" style="margin:-4px 0 0;font-size:14px">Ohne Adresse (zum Mitgeben): ein Brief pro Kind, alle in einem PDF. <b>Mit Adresse:</b> Brief fertig machen und am Ende „Nächste/r Schüler/in“ tippen – jedes Kind kommt mit seiner eigenen Adresse in die Mappe.</p>`:'';
-const fAdr=()=>`${fld('adr.name','Empfänger','text','z. B. Familie Müller',false,'w')}${fld('adr.str','Straße und Hausnummer','text','z. B. Schulstraße 1')}${fld('adr.ort','PLZ und Ort','text','z. B. 12345 Musterstadt')}`;
+/* Anrede: Herr/Frau/Familie vor dem Namen → automatische Anrede (20.12.) */
+const ANP=[['Frau','Frau'],['Herrn','Herrn'],['Familie','Familie'],['Frau und Herrn','Frau und Herrn']];
+const ANPRE=/^(Frau\s+und\s+Herrn?|Herrn?\s+und\s+Frau|Familie|Herrn?|Frau)\s+/i;
+function anrHint(){const n=eb.adr.name.trim();if(eb.anrede!=='auto'&&eb.anrede!=='adr')return'';
+  if(!n)return'Ohne Empfänger steht im Brief: „Sehr geehrte Eltern, sehr geehrte Erziehungsberechtigte,“';
+  if(ANPRE.test(n))return`✓ Anrede im Brief: „${esc(anrede())}“`;
+  return'<b>Tipp:</b> Setze „Frau“, „Herrn“ oder „Familie“ vor den Namen (Knöpfe oben). Sonst steht im Brief die allgemeine Anrede „Sehr geehrte Eltern, …“.'}
+const fAdr=()=>`<label class="w"><span>Empfänger <small>(optional)</small></span><input id="e_adr_name" data-k="adr.name" type="text" value="${esc(eb.adr.name)}" placeholder="z. B. Frau Müller" autocomplete="off"><span class="qd">${ANP.map(([l,v])=>`<button type="button" data-anp="${v}">${esc(l)} …</button>`).join('')}</span><small class="anrh" id="e_anrh">${anrHint()}</small></label>${fld('adr.str','Straße und Hausnummer','text','z. B. Schulstraße 1')}${fld('adr.ort','PLZ und Ort','text','z. B. 12345 Musterstadt')}`;
 const vtrSel=()=>{const a=vtrAuto(),c=eb.d.vtr||'auto';return`<div class="w vtrsel" id="vtrsel"><label class="chk w" style="margin-top:0"><input type="checkbox" data-k="d.vtrOn" id="e_vtr"${eb.d.vtrOn?' checked':''}> <span>Praktikumsvertrag anhängen <small class="muted" style="font-weight:400">(als letzte Seite)</small></span></label>${eb.d.vtrOn?`<div class="chips">${[['auto','Automatisch'+(a?' – '+VTRL[a]:'')],['bp9',VTRL.bp9],['bp10',VTRL.bp10],['lz',VTRL.lz]].map(([k,l])=>`<button type="button" data-vtr="${k}" aria-pressed="${c===k}">${esc(l)}</button>`).join('')}</div><p class="muted" style="margin:6px 0 0;font-size:14px">${a?'Erkannt an der Klasse „'+esc(eb.klasse.trim())+'“.':'Klasse 9 → Schülerbetriebspraktikum, Klassen 10A1/10A2 → Langzeitpraktikum. Die Klasse wurde noch nicht erkannt, bitte eintragen oder hier auswählen.'}</p>`:''}</div>`};
 const fDet=()=>EA()?(EA().tip?`<p class="muted w" style="margin:0;font-size:15px">${esc(EA().tip)}</p>`:'')+EA().f.filter(([k])=>!(eb.anl==='individuell'&&['tag','zeit','ort'].includes(k)&&!eb.d.termin)).map(([k,l,t,r,ex,sug])=>t==='chk'?`<label class="chk w"><input type="checkbox" data-k="d.${k}" id="e_d_${k}"${eb.d[k]?' checked':''}> <span>${esc(l)}</span></label>`:fld('d.'+k,l,t,ex||'',!!r||(eb.anl==='individuell'&&k==='tag'),t==='area'||sug?'w':'')+(sug?`<div class="w sugs"><span class="flab" style="font-size:14px">Vorschläge <small class="muted">(antippen, mehrere möglich)</small></span><div class="chips">${sug.map(([y,x])=>{const P=String(eb.d[k]||'').split(/\s*,\s*/).map(z=>z.trim());return`<button type="button" data-sug="e_d_${k}" data-v="${esc(x)}" aria-pressed="${P.some(p=>p===x.trim()||(/ $/.test(x)&&p.startsWith(x.trim())))}">${esc(y)}</button>`}).join('')}</div></div>`:'')).join(''):'<p class="muted">Bitte zuerst ein Anliegen wählen.</p>';
 const fAbs=()=>`<label class="w">Klassenleitung<select data-k="team" id="e_team"><option value="1"${eb.team!=='2'?' selected':''}>eine Person (ich-Form)</option><option value="2"${eb.team==='2'?' selected':''}>zwei Personen im Team (wir-Form)</option></select></label>
@@ -2142,6 +2149,7 @@ function eIn(e){
   if(k==='klasse'){const x=$('vtrsel');if(x&&eb.anl==='praktikum')x.outerHTML=vtrSel()}
   if((k==='rueck'||k==='sl')&&eb.mode==='p'){erender();return}
   if(k==='klasse'){const r=$('e_rolle');if(r)r.placeholder='z. B. '+rolle()}
+  if(k==='adr.name'||k==='anrede'){const h=$('e_anrh');if(h)h.innerHTML=anrHint()}
   eAutoFrist(k);eSerInfo();
   const er=$('eerr');if(er)er.textContent='';
   eprev();if(eb.mode!=='p')esteps();
@@ -2150,6 +2158,7 @@ for(const r of['estep','eprev','esteps'])$(r).addEventListener('input',eIn);
 for(const r of['estep','eprev','esteps'])$(r).addEventListener('change',e=>{if(e.target.type==='checkbox'||e.target.tagName==='SELECT')eIn(e)});
 async function eClick(e){
   const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.anp){const el=$('e_adr_name');if(el){const n=el.value.trim().replace(ANPRE,'');el.value=b.dataset.anp+' '+n;el.dispatchEvent(new Event('input',{bubbles:true}));el.focus();el.setSelectionRange(el.value.length,el.value.length)}return}
   if(b.dataset.qk){const el=$('e_'+b.dataset.qk.replace(/\./g,'_'));if(el){el.value=b.dataset.qv;el.dispatchEvent(new Event('input',{bubbles:true}))}return}
   if(b.dataset.s!=null&&eb.mode!=='p'){if(!b.disabled)ego(+b.dataset.s);return}
   if(b.dataset.fanl){fo.id=b.dataset.fanl;fo.step=0;window._foEB=true;location.hash='formulare';return}
@@ -3973,7 +3982,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20261220001903', later=false;
+  var APPV='20261220002251', later=false;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
