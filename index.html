@@ -649,6 +649,12 @@ header:not(.hero) .top>div>.back{width:58px;gap:5px!important}
 header:not(.hero) .top>div>.back::before{content:'';flex:none;width:9px;height:9px;border-left:2.6px solid currentColor;border-bottom:2.6px solid currentColor;transform:rotate(45deg);margin-left:4px;border-radius:2px}
 html body header:not(.hero) .top>div>h1{margin-left:16px!important}
 @media(max-width:640px){header:not(.hero) .top>div>.back{width:54px;height:36px}header:not(.hero) .top>div>.back svg{width:19px;height:19px}html body header:not(.hero) .top>div>h1{margin-left:8px!important}}
+/* 20.12. 3:10: „Alles löschen“ als quadratischer Knopf mit rotem Kreuz; erst nach Tippen erscheint „Wirklich alles löschen?“ */
+:root{--wipe-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.8' stroke-linecap='round'%3E%3Cpath d='M5 5l14 14M19 5L5 19'/%3E%3C/svg%3E")}
+html body header:not(.hero) button.wipe.hd:not(#_){font-size:0!important;width:38px;height:38px;min-height:0;padding:0!important;display:inline-flex;align-items:center;justify-content:center;gap:0;border-radius:10px;flex:none;transition:background .15s}
+html body header:not(.hero) button.wipe.hd::before{content:'';width:27px;height:27px;flex:none;background:currentColor;-webkit-mask:var(--wipe-ico) center/contain no-repeat;mask:var(--wipe-ico) center/contain no-repeat}
+html body header:not(.hero) button.wipe.hd.arm::before{width:18px;height:18px}html body header:not(.hero) button.wipe.hd.arm:not(#_){width:auto;gap:8px;font-family:'Fira Sans',system-ui,sans-serif!important;font-size:14.5px!important;font-weight:600;letter-spacing:0;padding:0 14px 0 10px!important;white-space:nowrap;background:var(--red);color:#fff;border-color:var(--red)}
+@media(max-width:640px){html body header:not(.hero) .top>div{position:relative}html body header:not(.hero) button.wipe.hd:not(#_){width:34px;height:34px}html body header:not(.hero) button.wipe.hd::before{width:25px;height:25px}html body header:not(.hero) button.wipe.hd.arm:not(#_){position:absolute;left:0;right:0;bottom:0;width:auto;height:36px;font-size:15px!important;z-index:3;box-shadow:0 3px 10px #0000003d}}
 
 /* 20.12.: Fehlt-noch-Liste, Weitere Angaben, Warnhinweise */
 .miss{margin:12px 0 4px;padding:10px 12px 8px;border-radius:12px;background:#fff6cf;border:1px solid #ecd27a;color:#4d3f00;font-size:15px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
@@ -1475,6 +1481,7 @@ function arm(btn,fn){
   const off=()=>{btn.classList.remove('arm');btn.textContent=btn._l;btn.style.width=btn.style.whiteSpace=btn.style.overflow=''};
   if(btn.classList.contains('arm')){clearTimeout(btn._t);off();fn();return}
   /* 17.12.: Knopf behält seine Breite – nichts rutscht in die nächste Zeile */
+  if(btn.matches('header button.wipe.hd')){btn._l=btn.textContent;btn.classList.add('arm');btn.textContent='Wirklich alles löschen?';btn._t=setTimeout(off,4000);return}
   btn._l=btn.textContent;btn.style.width=btn.getBoundingClientRect().width+'px';btn.style.whiteSpace='nowrap';btn.style.overflow='hidden';btn.classList.add('arm');
   btn.textContent='Wirklich löschen?';if(btn.scrollWidth>btn.clientWidth+1)btn.textContent='Wirklich?';
   btn._t=setTimeout(off,4000);
@@ -4192,7 +4199,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20261220020410', later=false;
+  var APPV='20261220020954', later=false;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
