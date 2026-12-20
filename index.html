@@ -2100,7 +2100,7 @@ const eActions=()=>`<div class="row2"><button type="button" id="epdf" style="bac
 <p class="muted note">${window.claude?'Das PDF wird erstellt und zum Speichern angeboten. „Brief drucken“ macht hier dasselbe, weil direktes Drucken im Artefakt gesperrt ist: das PDF dann öffnen und drucken. ':'„Als PDF speichern“ lädt das PDF direkt herunter – genau wie in der Vorschau. „Drucken“ erstellt zuerst das PDF; beim Drucken des PDFs „Tatsächliche Größe“ bzw. 100 % wählen. '}${EA()&&EA().kind?'„Nächste/r Schüler/in“ legt den Brief in die Mappe und behält alles außer Name und Adresse. ':''}Es wird nichts gespeichert.</p>`;
 const EPRO=()=>`<h2>Profi-Ansicht</h2>
 <div class="esec"><h3>Anliegen</h3>${anlBtns()}</div>
-<div class="esec"><h3>Empfänger</h3><div class="eg">${fKind()}${fAdr()}${fAnrede()}</div></div>
+<div class="esec"><h3>Klasse und Empfänger</h3><div class="eg">${fld('klasse','Klasse','text','z. B. 7b',true)}${fld('datum','Datum des Schreibens','date','',true)}${fKind()}${fAdr()}${fAnrede()}</div></div>
 <div class="esec"><h3>Details</h3><div class="eg">${fDet()}</div></div>
 <div class="esec"><h3>Absender</h3><div class="eg">${fAbs()}</div></div>`;
 
@@ -2116,9 +2116,9 @@ function erender(focus){
   V.classList.toggle('pro',pro);V.classList.toggle('last',!pro&&i===4);
   for(const b of $('emode').querySelectorAll('button'))b.setAttribute('aria-pressed',(b.dataset.mode==='p')===pro);
   $('esub').textContent=pro?'Alles auf einer Seite – für alle, die den Ablauf kennen.':'In fünf Schritten zum fertigen Elternbrief – mit Rücklaufzettel und als PDF.';
-  const S=$('esteps');S.classList.toggle('steps',!pro);
+  const S=$('esteps');S.classList.toggle('steps',!pro);S.parentNode.hidden=pro;
   if(pro){
-    S.innerHTML=`${fld('klasse','Klasse','text','z. B. 7b',true)}${fld('datum','Datum des Schreibens','date','',true)}`;
+    S.innerHTML='';
     $('estep').innerHTML=EPRO();
     requestAnimationFrame(fitPaper);
     $('eprev').innerHTML=`<h2>Brief</h2><div id="epaper" class="pw">${paper()}</div>${eActions()}`;
@@ -3973,7 +3973,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20261220001419', later=false;
+  var APPV='20261220001903', later=false;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
