@@ -2077,19 +2077,19 @@ ${eb.anl==='praktikum'?vtrSel():eb.anl==='gespraech'?'<p class="muted w" style="
 <label class="chk w" style="margin-top:0"><input type="checkbox" data-k="sl" id="e_sl"${eb.sl?' checked':''}> <span>Zusätzliche Unterschriftszeile für die Schulleitung</span></label>
 ${fld('zusatz','Eigener Zusatz','area','Wird vor dem Gruß eingefügt. Eine Leerzeile beginnt einen neuen Absatz.',false)}`;
 
-const ESTEPS=['Anliegen','Empfänger','Details','Absender','Fertig'];
+const ESTEPS=['Anliegen','Klasse & Empfänger','Details','Absender','Fertig'];
 function echeck(i){
-  if(i===0){if(!eb.klasse.trim())return'Bitte gib die Klasse ein.';if(!eb.datum)return'Bitte wähle das Datum des Schreibens.';if(!eb.anl)return'Bitte wähle ein Anliegen.'}
+  if(i===0&&!eb.anl)return'Bitte wähle ein Anliegen.';
+  if(i===1){if(!eb.klasse.trim())return'Bitte gib die Klasse ein.';if(!eb.datum)return'Bitte wähle das Datum des Schreibens.'}
   if(i===1&&EA()&&EA().kind&&!eb.kind.trim()&&!lns(eb.serie).length)return'Bitte gib den Vornamen des Kindes ein.';
   if(i===2&&EA())for(const[k,l,t,r]of EA().f)if(r&&!String(eb.d[k]||'').trim())return`Bitte fülle „${l}“ aus.`;
   return'';
 }
 const EVIEW=[
-()=>`<p class="sn">Schritt 1 von 5</p><h2>Worum geht es?</h2><p class="lead">Klasse und Datum eintragen, dann das Anliegen antippen.</p>
-<div class="eg">${fld('klasse','Klasse','text','z. B. 7b',true)}${fld('datum','Datum des Schreibens','date','',true)}</div>
-<h3 style="margin:20px 0 10px">Anliegen</h3>${anlBtns()}`,
-()=>`<p class="sn">Schritt 2 von 5</p><h2>An wen geht der Brief?</h2><p class="lead">${EA()&&EA().kind?'Der Brief betrifft ein einzelnes Kind. ':''}Die Adresse ist optional – ohne Adresse eignet sich der Brief zum Mitgeben. Mit Adresse steht sie genau im Sichtfenster eines Fensterumschlags (DIN 5008, Form B).</p>
-<div class="eg">${fKind()}${fAdr()}${fAnrede()}</div>`,
+()=>`<p class="sn">Schritt 1 von 5</p><h2>Worum geht es?</h2><p class="lead">Tippe das Anliegen an.</p>
+${anlBtns()}`,
+()=>`<p class="sn">Schritt 2 von 5</p><h2>Klasse und Empfänger</h2><p class="lead">Klasse und Datum eintragen. ${EA()&&EA().kind?'Der Brief betrifft ein einzelnes Kind. ':''}Die Adresse ist optional – ohne Adresse eignet sich der Brief zum Mitgeben. Mit Adresse steht sie genau im Sichtfenster eines Fensterumschlags (DIN 5008, Form B).</p>
+<div class="eg">${fld('klasse','Klasse','text','z. B. 7b',true)}${fld('datum','Datum des Schreibens','date','',true)}${fKind()}${fAdr()}${fAnrede()}</div>`,
 ()=>`<p class="sn">Schritt 3 von 5</p><h2>${EA()?esc(EA().l):'Details'}</h2><p class="lead">Fehlende Angaben sind in der Vorschau gelb markiert.</p><div class="eg">${fDet()}</div>`,
 ()=>`<p class="sn">Schritt 4 von 5</p><h2>Von wem kommt der Brief?</h2><p class="lead">Bei zwei Klassenleitungen schreibt der Brief in der wir-Form und bekommt zwei Unterschriftszeilen. Hier kannst du auch eigenen Text ergänzen.</p><div class="eg">${fAbs()}</div>`,
 ()=>`<p class="sn">Schritt 5 von 5</p><h2>Fertig!</h2><p class="lead">Lies den Brief einmal durch. Dann als PDF speichern bzw. drucken oder den Text kopieren.</p>
@@ -3973,7 +3973,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20261219021144', later=false;
+  var APPV='20261220001419', later=false;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
