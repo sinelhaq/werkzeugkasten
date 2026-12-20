@@ -563,6 +563,23 @@ a.tile.ext+a.tile.ext{margin-top:0}@media(min-width:821px){.tiles a.tile.ext+a.t
  header:not(.hero) .howto:not(.ftinfo):not([open]){background:none;border-color:transparent}
  header:not(.hero) .howto:not(.ftinfo) summary::before{width:36px;height:36px}
 }
+/* 20.12. 2:30: Handy – Ansicht, Alles löschen, Ferdi und i in EINER Reihe; Symbole nie verzerrt */
+.howto summary::before{flex:none}
+@media(max-width:640px){
+ html body header:not(.hero) .top>div{column-gap:6px}
+ html body header:not(.hero) .mode{flex:0 1 auto;min-width:0;padding:2px;gap:2px}
+ html body header:not(.hero) .mode button{padding:4px 8px;font-size:13.5px;min-height:32px;white-space:nowrap}
+ html body header:not(.hero) button.wipe.hd{padding:0 9px;font-size:13.5px;min-height:34px;white-space:nowrap;flex:none}
+ header:not(.hero) .howto:not([open]){flex:none}
+ header:not(.hero) .howto:not(.ftinfo):not([open]) summary{width:34px}
+ header:not(.hero) .howto:not(.ftinfo) summary::before{width:34px;height:34px}
+ header:not(.hero) .ftinfo:not([open]){background:none;border-color:transparent;order:6}
+ header:not(.hero) .ftinfo:not([open]) summary{width:30px;min-height:34px}
+ header:not(.hero) .ftinfo summary::before{width:26px;height:26px;font-size:15px}
+ header:not(.hero) .howto[open]{order:7}
+}
+@media(max-width:400px){html body header:not(.hero) .mode button,html body header:not(.hero) button.wipe.hd{font-size:13px;padding-inline:6px}html body header:not(.hero) .top>div{column-gap:5px}}
+@media(max-width:374px){html body header:not(.hero) .mode button,html body header:not(.hero) button.wipe.hd{font-size:12px;padding-inline:5px}html body header:not(.hero) .top>div{column-gap:4px}}
 
 /* 20.12.: Fehlt-noch-Liste, Weitere Angaben, Warnhinweise */
 .miss{margin:12px 0 4px;padding:10px 12px 8px;border-radius:12px;background:#fff6cf;border:1px solid #ecd27a;color:#4d3f00;font-size:15px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
@@ -4104,7 +4121,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20261220012115', later=false;
+  var APPV='20261220012729', later=false;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
