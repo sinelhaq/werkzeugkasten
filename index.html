@@ -772,6 +772,9 @@ html body header:not(.hero) .top>div:has(>.mode:not([hidden]):not([style*="none"
 @media(max-width:640px){.vrow{grid-template-columns:minmax(0,1fr)}.vrow>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:10px}.vrow br{display:none}.vk{margin:0}.vn{gap:6px}.vn button{flex:1;width:auto}}
 .vck:has(header details[open]) .vbar{display:none!important}
 .paper .vprog{border:.3mm solid #9fb3c6;border-left:1.2mm solid #0b5394;border-radius:1mm;padding:1.4mm 3mm;margin:0 0 2.5mm;font-size:9pt;line-height:1.35}.paper .vprog b{color:#0b2a4a}
+@media(max-width:640px){html body #v-zeugnisnote header:not(.hero) .top>div>h1:not(#_){font-size:18px!important;line-height:1.05!important;white-space:normal}}
+@media(min-width:641px) and (max-width:1239px){html body #v-zeugnisnote header:not(.hero) .top>div>h1:not(#_){font-size:26px!important}}
+@media(min-width:1240px){html body #v-zeugnisnote header:not(.hero) .top>div>h1:not(#_){font-size:32px!important}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -847,11 +850,11 @@ html body header:not(.hero) .top>div:has(>.mode:not([hidden]):not([style*="none"
 <span class="go">Zu den Protokollen</span>
 </a>
 <a class="tile" href="#zeugnisnote">
-<h2><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8.5 6.5h7v3h-7z"/><path d="M9 13.5h.01M12 13.5h.01M15 13.5h.01M9 17h.01M12 17h.01M15 17h.01" stroke-width="2.6"/></svg></span><span>Zeugnisse</span></h2>
+<h2><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8.5 6.5h7v3h-7z"/><path d="M9 13.5h.01M12 13.5h.01M15 13.5h.01M9 17h.01M12 17h.01M15 17h.01" stroke-width="2.6"/></svg></span><span>Zeugnisnoten/<wbr>Versetzung</span></h2>
 <p class="tsub">Zeugnisnoten · Versetzungs-Check</p>
 <p>Zeugnisnoten nach der Gewichtung des Fachs berechnen – und prüfen, ob ein Kind versetzt wird.</p>
 <div class="split"><div style="flex:1;background:var(--head)">schriftlich 50 %</div><div style="flex:1;background:#00aa1e">mündlich 50 %</div></div>
-<span class="go">Zu den Zeugnissen</span>
+<span class="go">Zu Noten und Versetzung</span>
 </a>
 <a class="tile ext" href="#links">
 <h2><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L11.6 6"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4L12.4 18"/></svg></span><span>Wichtige Schul-Links</span></h2>
@@ -934,7 +937,7 @@ html body header:not(.hero) .top>div:has(>.mode:not([hidden]):not([style*="none"
 <!-- Zeugnisnote -->
 <div id="v-zeugnisnote" hidden>
 <header class="band"><div class="wrap top">
-<div><a class="back" href="#menu" aria-label="Zurück zum Menü"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Menü</a><h1>Zeugnisse</h1>
+<div><a class="back" href="#menu" aria-label="Zurück zum Menü"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Menü</a><h1>Zeugnisnoten/<wbr>Versetzung</h1>
 <p>Noten eintragen – die Zeugnisnote erscheint sofort.</p>
 <details class="howto"><summary>So geht’s</summary><ol id="zhow"><li>Fach auswählen.</li><li>Die Noten in die Kästchen tippen, z. B. <b>2</b>, <b>3+</b> oder <b>4−</b>. Leere Kästchen zählen nicht.</li><li>Die Zeugnisnote erscheint sofort (am Handy weiter unten). Für das nächste Kind auf <b>„Nächstes Kind“</b> tippen.</li></ol><p class="hsave">Es wird nichts gespeichert. Erst PDF speichern bzw. Text kopieren, dann schließen.</p></details><details class="howto ftinfo vinfo"><summary>Hinweis: Versetzung nach APO-S I</summary><p>Grundlage ist die <b>APO-S I NRW</b> (Fassung ab 1.8.2026) für die Hauptschule. Der Check ersetzt <b>nicht</b> den Beschluss der Versetzungskonferenz.</p><ul>
 <li><b>Klasse 7 bis 9 und 10 Typ A (§ 25 Abs. 1, 2):</b> Versetzt wird auch mit <i>einer</i> 5 in Deutsch, Mathematik oder Englisch, dazu höchstens <i>ein</i> weiteres Fach mit 5 oder 6. Ohne 5 in diesen Fächern: höchstens <i>zwei</i> andere Fächer nicht ausreichend, davon höchstens eine 6. Beim Wechsel in Klasse 9 und 10 Typ A zählt Englisch zu den übrigen Fächern. Beim Wechsel in Klasse 10 zählt eine 5 im E-Kurs (Englisch, Mathematik) wie eine 4 (VV 40.2).</li>
@@ -4372,7 +4375,7 @@ function srIndex(){if(SRIX)return SRIX;const R=[];
  FEB.forEach(k=>FORMS[k]&&add(FORMS[k].l,'Elternbriefe',SRKW[k]+' '+(FORMS[k].d||''),{hash:'#elternbrief',sel:`[data-fanl="${k}"]`}));
  Object.keys(FORMS).filter(k=>!FOFF.includes(k)).forEach(k=>add(FORMS[k].l,'Formulare',SRKW[k]+' '+(FORMS[k].d||''),{hash:'#formulare',sel:`[data-form="${k}"]`}));
  FPR.forEach(k=>add('Protokoll '+FORMS[k].l,'Protokolle',SRKW[k],{hash:'#protokolle',sel:`[data-form="${k}"]`}));
- add('Versetzungs-Check','Zeugnisse','versetzung versetzt sitzenbleiben nachprüfung qualifikation typ a typ b 10a 10b abschluss prognose noten',{hash:'#zeugnisnote',sel:'[data-zt="v"]'});add('Zeugnisnoten','Zeugnisse',SRKW['#zeugnisnote'],{hash:'#zeugnisnote',sel:'[data-zt="n"]'});
+ add('Versetzungs-Check','Zeugnisnoten/Versetzung','versetzung versetzt sitzenbleiben nachprüfung qualifikation typ a typ b 10a 10b abschluss prognose noten',{hash:'#zeugnisnote',sel:'[data-zt="v"]'});add('Zeugnisnoten','Zeugnisnoten/Versetzung',SRKW['#zeugnisnote'],{hash:'#zeugnisnote',sel:'[data-zt="n"]'});
  document.querySelectorAll('#v-links a[href^="https://"]').forEach(a=>{const c=a.closest('.lkc')||a.parentElement.closest('.lkc'),n=((c&&c.querySelector('b'))||a).textContent.trim(),lb=a.classList.contains('lkc')?n:n+' – '+a.textContent.trim();add(lb,'Wichtige Schul-Links','link links seite',{url:a.href})});
  return SRIX=R}
 function srFind(q){const W=srN(q).split(' ').filter(Boolean);if(!W.length)return[];
@@ -4517,7 +4520,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20261222061329', later=false;
+  var APPV='20261222061726', later=false;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
