@@ -2416,8 +2416,50 @@ function paper(mark=true){
   const __s=sheet({blocks,sl,adr,ftt,datum:eb.datum,mark});
   return __s+(eb.anl==='praktikum'&&vtrTyp()?vtrPage(mark):'');
 }
+/* 22.12.: Seitenumbruch bei mehrseitigen Blättern. Lange Absätze werden am Satzende geteilt, Überschriften bleiben beim Text,
+   und auf der letzten Seite steht nie nur ein kleiner Rest (mindestens LASTMIN mm Text) */
+const LASTMIN=70;
+/* mögliche Teilungen eines langen Absatzes: [Höhe bis dahin, erster Teil, zweiter Teil] */
+function splitCand(html,cls,w,max){
+  measure([],cls,w);ebMeas.className='paper '+cls;ebMeas.innerHTML=`<div class="mb" style="width:${w}mm">${html}</div>`;
+  const mb=ebMeas.firstElementChild,bl=mb.firstElementChild,p=bl&&bl.lastElementChild,out=[];
+  if(p&&p.tagName==='P'&&!p.className&&bl.children.length<=2&&p.textContent.length>160){
+    const tx=p.textContent,top=mb.getBoundingClientRect().top,all=mb.offsetHeight/MM,W=document.createTreeWalker(p,NodeFilter.SHOW_TEXT),N=[];let q=0,x;
+    while(x=W.nextNode()){N.push([x,q]);q+=x.length}
+    const cuts=re=>{for(const m of tx.matchAll(re)){const e=m.index+m[0].length;if(e<70||tx.length-e<70)continue;
+      const[nd,o]=N.filter(z=>z[1]<=e).pop(),R=document.createRange();R.setStart(p,0);R.setEnd(nd,e-o);
+      const rc=[...R.getClientRects()].pop();if(!rc)continue;
+      /* Bereich neu setzen: beim Leeren des Messfelds fällt er sonst zusammen */const teil=()=>{const R=document.createRange();R.setStart(p,0);R.setEnd(nd,e-o);const f=R.cloneContents(),R2=document.createRange();R2.setStart(nd,e-o);R2.setEnd(p,p.childNodes.length);const g=R2.cloneContents(),mk=(fr,first)=>{const d=document.createElement('div');d.className=bl.className;if(first&&bl.children.length>1)d.append(bl.firstElementChild.cloneNode(true));const y=p.cloneNode(false);y.append(fr);d.append(y);return d.outerHTML};
+      return[mk(f,true),mk(g,false)]};out.push([(rc.bottom-top)/MM+3,teil])}};
+    cuts(/[.!?]["“”»)]*\s+(?=[A-ZÄÖÜ„"])/g);
+    if(all>max)cuts(/\S\s+(?=\S)/g),out.sort((a,b)=>a[0]-b[0]);
+  }
+  ebMeas.innerHTML='';return out}
+function paginate(blocks,hs,sh,cls,w,c1,cN){
+  const memo=new Map(),cand=b=>{if(!memo.has(b))memo.set(b,splitCand(b,cls,w,cN));return memo.get(b)},hm=new Map(),hoehe=b=>{if(!hm.has(b))hm.set(b,measure([b],cls,w)[0]);return hm.get(b)};
+  /* Überschrift, Tabellenkopf oder „…:“ gehört zum nächsten Block */
+  const kopf=b=>/<\/h[1-3]>\s*<\/div>$/.test(b)||/<div class="prr prh"[^>]*>(?:<span[^>]*>[^<]*<\/span>)*<\/div>\s*<\/div>$/.test(b)||/:\s*<\/p>\s*<\/div>$/.test(b);
+  const fill=(k,x)=>{const P=[[]],U=[0];let Q=blocks.map((b,i)=>[b,hs[i]]);
+    while(Q.length){const i=P.length-1,cap=i===k?x:i?cN:c1,[b,h]=Q[0],room=cap-U[i];
+      if(h<=room){P[i].push([b,h]);U[i]+=h;Q.shift();continue}
+      const c=room>18?cand(b).filter(z=>z[0]<=room).pop():null;
+      if(c){if(!c[2])c[2]=c[1]();const[a,z]=c[2];P[i].push([a,c[0]]);U[i]+=c[0];Q[0]=[z,hoehe(z)]}
+      else if(!P[i].length){P[i].push([b,h]);U[i]+=h;Q.shift()}
+      else while(P[i].length>1&&kopf(P[i][P[i].length-1][0])){const y=P[i].pop();U[i]-=y[1];Q.unshift(y)}
+      if(Q.length){P.push([]);U.push(0)}}
+    return{P,U}};
+  const pack=F=>({pages:F.P.map(p=>p.map(y=>y[0])),n:F.P.length,rest:F.U[F.U.length-1]});
+  const F=fill(-1,0),n0=F.P.length,capL=(n0>1?cN:c1)-sh,passt=F.U[n0-1]<=capL;
+  if(passt&&(n0===1||F.U[n0-1]>=LASTMIN))return pack(F);
+  /* Seite davor früher beenden, bis genug Text auf der letzten Seite steht */
+  const n=passt?n0:n0+1,k=n-2,voll=k?cN:c1;let best=null;
+  for(let x=Math.min(voll,F.U[k]);x>=voll*.45;x-=3){const G=fill(k,x),u=G.U[n-1];if(G.P.length>n)break;if(G.P.length<n||u>cN-sh)continue;if(!best||u>best.U[n-1])best=G;if(u>=LASTMIN)break}
+  if(best)return{...pack(best),rest:F.U[n0-1]<LASTMIN||!passt?0:LASTMIN};
+  if(passt)return pack(F);
+  /* Notlösung: letzter Block wandert mit der Rückmeldung auf eine neue Seite */
+  const l=F.P[n0-1],y=l.length>1?[l.pop()]:[];F.P.push(y);F.U.push(0);return pack(F)}
 /* A4-Seiten im Schulbriefkopf setzen (Elternbriefe und Lern- und Förderempfehlungen) */
-function sheet({blocks,sl='',adr=[],ftt='',datum='',mark=true,fit=true,side=true,pnum=false,zoom=true,mw=145}){
+function sheet({blocks,sl='',adr=[],ftt='',datum='',mark=true,fit=true,side=true,pnum=false,zoom=true,mw=side?145:174}){
   /* Rückmeldungen einheitlich wie beim Blauen Brief: blauer Kasten „… AN DIE SCHULE“, darüber die Abtrennlinie */
   if(sl)sl=sl.replace(/^<div class="slip( fslip)?"><div class="cut"><span>([^<]*)<\/span><\/div>([\s\S]*)<\/div>$/,(m0,f,t,inner)=>`<div class="slip nslip${f||''}"><div class="cut"><span>✂ HIER ABTRENNEN</span></div><div class="bslip"><div class="bsh">${t} AN DIE SCHULE<span>bitte ausgefüllt zurückgeben</span></div><div class="bsb">${inner}</div></div></div>`);
 
@@ -2427,13 +2469,14 @@ function sheet({blocks,sl='',adr=[],ftt='',datum='',mark=true,fit=true,side=true
   for(const[c,g]of(fit?[['',GAP],['k1',5],['k1 k2',4],['k1 k3',3],['k1 k3 k4',2],['k1 k3 k4 k5',2]]:[['',GAP]])){hs=measure(sl?[...blocks,sl]:blocks,c,mw);sh=sl?hs.pop()+g:0;kc=c;if(sum(hs)+sh<=BOT-top1)break}
   /* Immer möglichst EINE Seite: reicht das nicht, wird der ganze Inhalt gleichmäßig verkleinert (bis 70 %) */
   let z=1;
-  if(fit&&zoom&&sum(hs)+sh>BOT-top1)for(const t of [.95,.9,.85,.8,.75,.7]){const h2=measure(sl?[...blocks,sl]:blocks,kc,145/t),s2=sl?h2.pop()+2:0;if((sum(h2)+s2)*t<=BOT-top1){z=t;hs=h2.map(x=>x*t);sh=s2*t;break}}
+  if(fit&&zoom&&sum(hs)+sh>BOT-top1)for(const t of [.95,.9,.85,.8,.75,.7]){const h2=measure(sl?[...blocks,sl]:blocks,kc,side?145/t:174),s2=sl?h2.pop()+2:0;if((sum(h2)+s2)*t<=BOT-top1){z=t;hs=h2.map(x=>x*t);sh=s2*t;break}}
   if(sum(hs)+sh>BOT-top1){kc='';hs=measure(sl?[...blocks,sl]:blocks,'',mw);sh=sl?hs.pop()+GAP:0}
-  const pages=[[]];let used=0,cap=BOT-top1;
-  blocks.forEach((b,k)=>{if(used+hs[k]>cap&&pages[pages.length-1].length){pages.push([]);used=0;cap=BOT-TOPN}pages[pages.length-1].push(k);used+=hs[k]});
-  if(sh&&used+sh>cap){
-    /* passt die Rückmeldung nicht mehr darunter: Gruß und Unterschriften wandern mit auf die nächste Seite */
-    const last=pages[pages.length-1];pages.push(last.length>1?[last.pop()]:[]);
+  let pages=[blocks];
+  if(sum(hs)+sh>BOT-top1){
+    const c1=BOT-top1,cN=BOT-TOPN;let L=paginate(blocks,hs,sh,'',mw,c1,cN);
+    /* nur ein kleiner Rest auf der letzten Seite: erst etwas enger setzen, vielleicht wird die Seite gar nicht gebraucht */
+    if(L.rest<LASTMIN)for(const c of['k1','k1 k2','k1 k3']){const h=measure(sl?[...blocks,sl]:blocks,c,mw),s2=sl?h.pop()+GAP:0,Q=sum(h)+s2<=c1?{pages:[blocks],n:1}:paginate(blocks,h,s2,c,mw,c1,cN);if(Q.n<L.n){L=Q;kc=c;break}}
+    pages=L.pages;
   }
   const n=pages.length,ft=i=>`<div class="ft"><b class="fw">WFS</b><span class="fs">|</span><span class="gs"><i>GEMEINSAM</i> <i>SIND WIR</i> <i>STARK</i></span>${n>1||pnum?` · Seite ${i+1} von ${n}`:''}</div>`;
   const head=`<div class="lh"><img class="dus" src="${IMG_DUS}" alt=""><div class="sn_">Wilhelm-Ferdinand-Schüßler-Tagesschule<br>Landeshauptstadt Düsseldorf</div><img class="wfs" src="${IMG_WFS}" alt=""></div>
@@ -2444,7 +2487,7 @@ function sheet({blocks,sl='',adr=[],ftt='',datum='',mark=true,fit=true,side=true
   const headN=`<div class="lhn">Wilhelm-Ferdinand-Schüßler-Tagesschule · ${ftt}</div><div class="rule rn"><i></i><i></i><i></i></div>`;
   /* Anschriftfeld nach DIN 5008, Form B (Fensterumschlag DL/C6/5, C5, C4): 20 mm von links, 45 mm von oben, 85 × 45 mm; dazu Falz- und Lochmarken */
   const af=adr.length?`<div class="af"><div class="rs">Wilhelm-Ferdinand-Schüßler-Tagesschule · Rather Kreuzweg 21 · 40472 Düsseldorf</div><div class="an">${adr.map(esc).join('<br>')}</div></div><i class="fm" style="top:105mm"></i><i class="fm lm" style="top:148.5mm"></i><i class="fm" style="top:210mm"></i>`:'';
-  return`<div class="paper ${kc}${z<1?' kz':''}${side?'':' ns0'}"${z<1?` style="--z:${z}"`:''}>${pages.map((pg,i)=>`<div class="pg${i?' cont':''}">${i?headN:head+af}<div class="body"${!i&&adr.length?` style="top:${ADRTOP}mm"`:''}>${pg.map(k=>blocks[k]).join('')}</div>${i===n-1&&sl?sl:''}${ft(i)}</div>`).join('')}</div>`;
+  return`<div class="paper ${kc}${z<1?' kz':''}${side?'':' ns0'}"${z<1?` style="--z:${z}"`:''}>${pages.map((pg,i)=>`<div class="pg${i?' cont':''}">${i?headN:head+af}<div class="body"${!i&&adr.length?` style="top:${ADRTOP}mm"`:''}>${pg.join('')}</div>${i===n-1&&sl?sl:''}${ft(i)}</div>`).join('')}</div>`;
 }
 /* Vorschau: A4-Blatt auf die verfügbare Breite verkleinern */
 function fitPaper(){for(const w of document.querySelectorAll('.pw')){const p=w.firstElementChild;if(!p||p.classList.contains('pwz'))continue;if(!w.querySelector(':scope>.pwz'))w.insertAdjacentHTML('beforeend','<button type="button" class="pwz" title="Vorschau groß anzeigen">🔍 Vergrößern</button>');const s=Math.min(1,w.clientWidth/p.offsetWidth);p.style.transform=`scale(${s})`;p.style.setProperty('--s',s);w.style.height=p.offsetHeight*s+'px'}}
@@ -3310,7 +3353,7 @@ const OMF={l:'Ordnungsmaßnahme (§ 53)',d:'Einladung, Protokoll, Bescheid',mult
    if(d.stbis)B.push(`<p>Sie können sich auch schriftlich äußern. Bitte schicken Sie Ihre Stellungnahme bis zum <b>${esc(dNum(d.stbis))}</b> an die Schule.</p>`);
    if(tk)B.push(`${fH('Ihre Rechte')}${ul([`${vj?'Sie können':kN+' kann'} eine Person des Vertrauens mitbringen: aus der Schülerschaft, aus dem Kreis der Lehrkräfte oder aus dem pädagogischen oder sozialpädagogischen Personal der Schule (§ 53 Abs. 8 SchulG).`,`Zur Teilkonferenz gehören die Schulleitung, die Klassenleitung, drei gewählte Mitglieder und je eine Vertretung der Schulpflegschaft und des Schülerrats. ${vj?'Sie können':'Sie oder '+kN+' können'} der Teilnahme dieser beiden Vertretungen widersprechen (§ 53 Abs. 7 SchulG). Bitte teilen Sie uns das vor dem Termin mit.`])}`);
    B.push(`<p>Falls Sie verhindert sind, melden Sie sich bitte umgehend im Sekretariat (Telefon 0211.89-92881). Ohne Nachricht kann auch ohne Ihre Stellungnahme entschieden werden.</p>`,gruss);
-   D.push({t,B,adr,datum:d.datE,fit:true,zoom:false,sl:fSlip('RÜCKMELDUNG',`<p><b>${nm}</b>, Klasse ${kl} · Termin am ${tag}</p><div class="xbl">${[vj?'Ich nehme teil.':'Wir nehmen teil.',vj?'Ich kann nicht teilnehmen und bitte um einen anderen Termin.':'Wir können nicht teilnehmen und bitten um einen anderen Termin.',vj?'Ich äußere mich schriftlich.':'Wir äußern uns schriftlich.',...(tk?[(vj?'Ich widerspreche':'Wir widersprechen')+' der Teilnahme von Schulpflegschaft und Schülerrat.','Eine Vertrauensperson kommt mit: ______________________']:[])].map(x=>`<div>${xbx(false,x)}</div>`).join('')}</div>${fSigs([['','Ort, Datum'],['',vj?'Unterschrift der Schülerin / des Schülers':'Unterschrift der/des Erziehungsberechtigten',1]],'ss')}`)})}
+   D.push({t,B,adr,datum:d.datE,fit:true,zoom:false,sl:!tk?'':fSlip('RÜCKMELDUNG',`<p><b>${nm}</b>, Klasse ${kl} · Termin am ${tag}</p><div class="xbl">${[vj?'Ich nehme teil.':'Wir nehmen teil.',vj?'Ich kann nicht teilnehmen und bitte um einen anderen Termin.':'Wir können nicht teilnehmen und bitten um einen anderen Termin.',vj?'Ich äußere mich schriftlich.':'Wir äußern uns schriftlich.',...(tk?[(vj?'Ich widerspreche':'Wir widersprechen')+' der Teilnahme von Schulpflegschaft und Schülerrat.','Eine Vertrauensperson kommt mit: ______________________']:[])].map(x=>`<div>${xbx(false,x)}</div>`).join('')}</div>${fSigs([['','Ort, Datum'],['',vj?'Unterschrift der Schülerin / des Schülers':'Unterschrift der/des Erziehungsberechtigten',1]],'ss')}`)})}
   /* Einladung an die Mitglieder der Teilkonferenz */
   if(DK.includes('mit')){const t='Einladung an die Mitglieder der Teilkonferenz',M=[['Klassenleitung',[d.kl1,d.kl2].map(opt0).filter(Boolean).join(', ')],['1. gewähltes Mitglied',opt0(d.g1)],['2. gewähltes Mitglied',opt0(d.g2)],['3. gewähltes Mitglied',opt0(d.g3)],...(d.spw?[]:[['Schulpflegschaft',opt0(d.spv)],['Schülerrat',opt0(d.srv)]])];
    D.push({t,datum:d.datE,side:false,fit:true,B:[`<h1 class="bt">${t}</h1><p class="omsch">Vertraulich · § 53 Abs. 7 SchulG NRW</p>`,fxT([fxRow('1.4fr 1fr 1fr',[['Datum',tag],['Uhrzeit',zr],['Raum',esc(raum(opt0(d.raum)))]]),fxRow('1.4fr 2fr',[['Schüler/in',nm+', Klasse '+kl],['Anlass',vorg.length?vorg.join('<br>'):'']])]),
@@ -4732,7 +4775,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20261222093801', later=0, last=0;
+  var APPV='20261222123048', later=0, last=0;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
