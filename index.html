@@ -775,6 +775,12 @@ html body header:not(.hero) .top>div:has(>.mode:not([hidden]):not([style*="none"
 @media(max-width:640px){html body #v-zeugnisnote header:not(.hero) .top>div>h1:not(#_){font-size:18px!important;line-height:1.05!important;white-space:normal}}
 @media(min-width:641px) and (max-width:1239px){html body #v-zeugnisnote header:not(.hero) .top>div>h1:not(#_){font-size:26px!important}}
 @media(min-width:1240px){html body #v-zeugnisnote header:not(.hero) .top>div>h1:not(#_){font-size:32px!important}}
+/* 22.12. 7:29 */
+.paper.qf .qb{bottom:14mm;display:flex;flex-direction:column}.paper.qf .qn{margin:0;flex:1;display:grid;place-items:center}
+.paper .ql>span>u.us{position:relative;margin-bottom:0}.paper .ql>span>u.us>small{position:absolute;left:1mm;top:calc(100% + .7mm);font:400 8pt/1.1 'Fira Sans',sans-serif;color:#33475b;white-space:nowrap}
+.paper .qs>div:has(u.us){padding-bottom:5.6mm}
+.vpick{margin-top:16px}.vpick .note{margin:2px 0 10px}.vgo{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:16px}.vgo button{min-height:46px;font-size:15px;padding:6px 14px}.vgo .vnx{background:var(--blue);color:#fff;border:0;border-radius:10px;font:700 17px var(--cond);padding:6px 20px}.vgo .vnx:disabled{opacity:.45;cursor:default}
+.vsum{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;font-size:15px;color:var(--soft)}.vsum .ghost{min-height:36px;padding:4px 12px;font-size:14px}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -955,7 +961,7 @@ html body header:not(.hero) .top>div:has(>.mode:not([hidden]):not([style*="none"
 <button class="ghost" id="zclear" type="button" title="Leert alle Noten, das Fach bleibt">Nächstes Kind</button>
 </div></div>
 <main class="band vc"><div class="wrap cols">
-<section class="card"><span class="flab">Das Kind ist jetzt in …</span><div class="chips" id="vkl"></div><p class="muted note" id="vkh"></p><div id="vrows"></div><button type="button" class="ghost" id="vclear" style="margin-top:14px">Nächstes Kind</button></section>
+<section class="card"><span class="flab">Das Kind ist jetzt in …</span><div class="chips" id="vkl"></div><p class="muted note" id="vkh"></p><div id="vrows"></div><button type="button" class="ghost" id="vclear" style="margin-top:14px">Nächstes Kind (Fächer bleiben)</button></section>
 <section class="card sticky" id="vres"></section></div><a class="vbar" id="vbar" href="#zeugnisnote"></a></main>
 <main class="band zn"><div class="wrap cols">
 <section class="card">
@@ -3962,7 +3968,7 @@ function fFld([k,l,t,o={}],d){
   if(t==='tzn')return`<div class="w"><span class="flab">${esc(l)}</span><p class="muted" style="margin:2px 0 8px;font-size:14px">Name eintragen – die Uhrzeit kommt von selbst. Soll ein Termin frei bleiben, einfach beim nächsten Kind eine spätere Uhrzeit eintragen.</p><div id="fotzn">${tznHTML(d)}</div></div>`;
   if(t==='tz')return`<div class="w"><span class="flab">${esc(l)}</span><div id="fotz">${tzRows(d)}</div></div>`;
   if(t==='subj')return`<div class="w"><span class="flab">${esc(l)}</span><div class="chips lquick" id="fosq"><span>Fach hinzufügen:</span>${LSUBJ.map(s=>`<button type="button" data-fsa="${esc(s)}" aria-pressed="${d.S.some(x=>x.f===s)}">${esc(eL(s))}</button>`).join('')}</div><div id="fosr" style="margin-top:12px">${fSubjRows(d)}</div></div>`;
-  return`<label><span>${esc(l)}${r}</span><input data-fk="${k}" id="${id}" type="${t==='num'?'number':t}"${t==='num'?' min="0" inputmode="numeric"':''} value="${esc(val||'')}" placeholder="${esc(o.ex||'')}" autocomplete="off">${t==='date'&&o.qd?qdRel('fo',k,o.qd===true?'':o.qd):''}${hint}${warn}</label>`;
+  return`<label><span>${esc(l)}${r}</span><input data-fk="${k}" id="${id}" type="${t==='num'?'number':t}"${t==='num'?' min="0" inputmode="numeric"':''} value="${esc(val||'')}" placeholder="${esc(o.ex||'')}" autocomplete="off">${t==='date'&&o.qd?qdRel('fo',k,o.qd===true?'':o.qd):''}${o.nsd?`<span class="qd"><button type="button" data-nsd="${k}">${nsdL(d)}</button></span>`:''}${hint}${warn}</label>`;
 }
 function fSubjRows(d){return d.S.map((s,i)=>`<div class="fsrow"><button type="button" class="ghost brm" data-fsr="${i}" aria-label="${esc(s.f)} entfernen" title="Fach entfernen">✕</button><b>${esc(eL(s.f))}</b>${s.f==='WPU'?`<label class="wpu fsw"><span>WPU – welches Fach genau?</span><input data-fsw="${i}" value="${esc(s.d||'')}" placeholder="z. B. Theater, Medien, Technik" autocomplete="off"></label>`:''}<input class="fsn" data-fsn="${i}" value="${esc(s.n)}" placeholder="Note" aria-label="Note ${esc(s.f)}" autocomplete="off"><input class="fsb" data-fsb="${i}" value="${esc(s.b)}" placeholder="Bemerkung" aria-label="Bemerkung ${esc(s.f)}" autocomplete="off"><label class="chk" style="margin:0;min-height:0"><input type="checkbox" data-fsx="${i}"${s.bb?' checked':''}> <span>Blauer Brief</span></label>${/^(Deutsch|Englisch|Mathematik)/.test(s.f)?'':`<label class="chk" style="margin:0;min-height:0" title="Fach wird nur im 1. Halbjahr unterrichtet"><input type="checkbox" data-fsy="${i}"${s.wf?' checked':''}> <span>Wechselfach</span></label>`}</div>`).join('')||'<p class="muted" style="margin:0">Noch kein Fach – bitte oben antippen.</p>'}
 function fCheck(i){if(!fo.id)return'Bitte zuerst ein Formular auswählen.';const d=FDa(),st=FORMS[fo.id].steps[i];if(!st)return'';for(const f of st.f)if(f[3]&&f[3].req&&fShow(f,d)&&!String(d[f[0]]||'').trim())return`Bitte fülle „${f[1]}“ aus.`;return''}
@@ -4004,6 +4010,13 @@ FORMS.idee={l:'Formularidee einreichen',d:'Du hast eine Idee für ein neues Form
   return{t,B,sl:'',datum:d.datum,side:false,zoom:!!window.FBLANK}}};
 FNAME.idee='Formularidee';
 /* 22.12.: Ausschluss vom Unterricht (Laufzettel quer), Beiblatt Fehlzeiten Jg. 10, Speaking Test Terminvergabe */
+/* Ferien NRW 2026/27 bis 2029/30 (BASS 12-65 Nr. 1), dazu gesetzliche Feiertage außerhalb der Ferien */
+const NRWF=[['2026-07-20','2026-09-01'],['2026-10-17','2026-10-31'],['2026-12-23','2027-01-06'],['2027-03-22','2027-04-03'],['2027-05-18','2027-05-18'],['2027-07-19','2027-08-31'],['2027-10-23','2027-11-06'],['2027-12-24','2028-01-08'],['2028-04-10','2028-04-22'],['2028-07-10','2028-08-22'],['2028-10-23','2028-11-04'],['2028-12-21','2029-01-05'],['2029-03-26','2029-04-07'],['2029-05-22','2029-05-22'],['2029-07-02','2029-08-14'],['2029-10-15','2029-10-27'],['2029-12-20','2030-01-04'],['2030-04-15','2030-04-27']];
+const osterS=y=>{const a=y%19,b=y/100|0,c=y%100,h=(19*a+b-(b>>2)-((b-((b+8)/25|0)+1)/3|0)+15)%30,l=(32+2*(b%4)+2*(c>>2)-h-c%4)%7,m=(a+11*h+22*l)/451|0,n=h+l-7*m+114;return y+'-'+String(n/31|0).padStart(2,'0')+'-'+String(n%31+1).padStart(2,'0')};
+const schulfrei=x=>{const w=new Date(x+'T12:00').getDay(),y=+x.slice(0,4),o=osterS(y);return w===0||w===6||['01-01','05-01','10-03','11-01','12-25','12-26'].includes(x.slice(5))||[-2,1,39,50,60].some(n=>isoAdd(o,n)===x)||NRWF.some(([a,b])=>x>=a&&x<=b)};
+const nextSchultag=iso=>{let x=isoAdd(iso||todayISO(),1);for(let i=0;i<70&&schulfrei(x);i++)x=isoAdd(x,1);return x};
+const nsdL=d=>`am nächsten Schultag (${qShort(nextSchultag(d.datum))})`;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-nsd]');if(!b)return;e.preventDefault();const el=$('fo_'+b.dataset.nsd);el.value=nextSchultag(FDa().datum);el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}))});
 const AVG=['Wiederholtes Stören trotz Ermahnung','Respektloses Verhalten','Gefährdung anderer','Verweigerung der Mitarbeit'];
 FORMS.avu={l:'Ausschluss vom Unterricht',d:'Laufzettel bei Störung, Krankheit oder aus anderem Grund – auch blanko',
  init:()=>({blank:'0',art:'st',kind:'',klasse:'',datum:todayISO(),std:'',gr:[],grund:'',geh:'',wied:'',lk:''}),
@@ -4013,15 +4026,15 @@ FORMS.avu={l:'Ausschluss vom Unterricht',d:'Laufzettel bei Störung, Krankheit o
    ['gr','Grund','multi',{show:d=>a(d)&&d.art==='st',ch:AVG.map(x=>[x,x])}],
    ['grund','Grund (eigene Worte)','area',{show:a,rows:2,ex:'z. B. stört trotz mehrfacher Ermahnung den Unterricht'}],
    ['geh','Wie geht es weiter?','chips',{show:d=>a(d)&&d.art==='kr',ch:[['al','darf alleine gehen'],['an','Eltern bitte anrufen (Jg. 5–7)']]}],
-   ['wied','Wiederaufnahme des Unterrichts am','date',{show:d=>a(d)&&d.art!=='kr',hint:'Ein Ausschluss über den laufenden Tag hinaus ist Sache der Schulleitung.',warn:d=>d.wied&&d.datum&&d.wied<d.datum?'Die Wiederaufnahme liegt vor dem Ausschluss.':''}],
+   ['wied','Wiederaufnahme des Unterrichts am','date',{show:d=>a(d)&&d.art!=='kr',nsd:1,hint:'Eigener Unterricht: entscheidest du. Rest des Tages: mit Zustimmung der Schulleitung. Länger: entscheidet die Schulleitung (§ 53 SchulG).',warn:d=>!d.wied||!d.datum?'':d.wied<d.datum?'Die Wiederaufnahme liegt vor dem Ausschluss.':d.wied>nextSchultag(d.datum)?'Das ist später als der nächste Schultag. Dann ist es eine Ordnungsmaßnahme: Die Schulleitung entscheidet nach Anhörung.':''}],
    ['lk','Lehrkraft (Name)','text',{show:a,ex:'z. B. A. Beispiel'}]]}]},
  papers(d,m){const L=d.blank==='1',kr=d.art==='kr',so=d.art==='so',q=(l,x,c='')=>`<span${c}><i>${l}</i><u>${x||''}</u></span>`,F=(x,n)=>L?'':H(v(opt0(x),n),m),w=n=>` style="flex:${n}"`,row=(...a)=>`<div class="ql">${a.join('')}</div>`,
-   bx=(on,t)=>`<span class="n">${xbx(on,t)}</span>`,gr=L?'':[...(d.art==='st'?d.gr:[]).map(esc),opt0(d.grund)].filter(Boolean).join('; ').replace(/\n/g,' ');
+   bx=(on,t)=>`<span class="n">${xbx(on,t)}</span>`,us=c=>`<span${c}><i>Unterschrift Lehrkraft:</i><u class="${!L&&opt0(d.lk)?'us':''}">${!L&&opt0(d.lk)?`<small>${opt0(d.lk)}</small>`:''}</u></span>`,gr=L?'':[...(d.art==='st'?d.gr:[]).map(esc),opt0(d.grund)].filter(Boolean).join('; ').replace(/\n/g,' ');
   const t=kr?'Vorzeitige Entlassung wegen Krankheit':'Ausschluss vom Unterricht';
   const lehr=[row(q('Name:',F(d.kind,'Name des Kindes'),w(2.6)),q('Klasse:',F(d.klasse,'Klasse'),w(.8)),q('Datum:',L?'':H(v(dNum(d.datum),'Datum'),m),w(1)),q('Stunde:',L?'':opt0(d.std),w(1))),
    so&&L?row(`<span class="n"><i>Grund:</i></span>`,bx(false,'Störung'),bx(false,'Krankheit'),bx(false,'Sonstiges:'),q('','')):row(q('Grund:',L||kr?gr:gr||H(v('','Grund'),m))),
    ...(kr||(so&&L)?[row(bx(!L&&d.geh==='al','darf alleine gehen (zur Kenntnis ins Sekretariat geschickt)'),bx(!L&&d.geh==='an','Eltern bitte anrufen (Jg. 5–7)'))]:[]),
-   ...(kr?[row(q('Unterschrift Lehrkraft:',''),...(!L&&opt0(d.lk)?[`<span class="n"><i>${opt0(d.lk)}</i></span>`]:[]))]:[row(q('Wiederaufnahme des Unterrichts am:',L?'':opt0(dNum(d.wied)),' class="n qw"'),q('Unterschrift Lehrkraft / Schulleitung:','',w(1.35)),...(!L&&opt0(d.lk)?[`<span class="n"><i>${opt0(d.lk)}</i></span>`]:[]))])];
+   ...(kr?[row(us(w(1)),'<span></span>')]:[row(q('Wiederaufnahme des Unterrichts am:',L?'':opt0(dNum(d.wied)),' class="n qw"'),us(w(1.35)))])];
   const sek=[row(q('Gesprochen mit:',''),q('Tel.-Nr.:','')),row(q('Entlassen um:','',w(.8)),`<span class="n"><i>Uhr</i></span>`,bx(false,kr?'zur Kenntnis genommen und nach Hause geschickt':'zurück in die Klasse geschickt / niemanden erreicht')),...(kr?[row(bx(false,'zurück in die Klasse geschickt / niemanden erreicht'))]:[]),row(q('Unterschrift Sekretariat:','',w(1.4)),'<span></span>')];
   const el=[row(q('Unser Kind kam um','',' style="flex:.5"'),`<span style="flex:1.6"><i>Uhr zu Hause an. ${kr?'Wir bitten, das Unterrichtsversäumnis zu entschuldigen.':so&&L?'Wir haben davon Kenntnis genommen.':'Wir haben vom Unterrichtsausschluss Kenntnis genommen.'}</i></span>`),row(q('Datum:','',w(.6)),q('Unterschrift der Eltern/Erziehungsberechtigten:','',w(2)))];
   const S=(a,b,c)=>`<div class="qs"><b>${a}${b?`<small>${b}</small>`:''}</b><div>${c.join('')}</div></div>`;
@@ -4087,7 +4100,7 @@ function fPapersOf(id,d,m){d=dupFix(d);if(FBL.includes(id)&&d.blank==='1'&&!wind
     for(const z of L){h=sheet({blocks:o.B.map(x=>`<div class="blk"><div class="fz ${z}">${x}</div></div>`),sl:o.sl,adr:o.adr||[],ftt:o.t,datum:o.datum||(window.FBLANK?'':todayISO()),mark:m});if(!/Seite 1 von/.test(h))break}
     return h}
   return sheet({blocks:o.B.map(x=>`<div class="blk">${x.replace(/(§|Abs\.|Nr\.|Satz) (?=\d)/g,'$1&nbsp;')}</div>`),sl:o.sl,adr:o.adr||[],ftt:o.t,datum:o.datum||(window.FBLANK?'':todayISO()),mark:m,side:o.side!==false,zoom:o.zoom!==false})+p2}
-function foprev(){foWarnUpd();{const tp=$('fotzp');if(tp&&fo.id==='esbtt'){tp.innerHTML=tzPlanHTML(FDa());const e=$('fo_ende');if(e)e.closest('label').hidden=tzPlan(FDa()).some(r=>r.n)}}foSamR();const p=$('fopaper');if(p){p.innerHTML=fo.id?`<div class="papers">${(foSam[fo.id]||[]).length?foMappeHtml(true):fPapers()}</div>`:'<p class="muted" style="padding:20px">Bitte links ein Formular auswählen.</p>';fitPaper()}if(fo.mode!=='p'&&$('fosteps'))fosteps()}
+function foprev(){foWarnUpd();for(const b of document.querySelectorAll('#fostep [data-nsd]'))b.textContent=nsdL(FDa());{const tp=$('fotzp');if(tp&&fo.id==='esbtt'){tp.innerHTML=tzPlanHTML(FDa());const e=$('fo_ende');if(e)e.closest('label').hidden=tzPlan(FDa()).some(r=>r.n)}}foSamR();const p=$('fopaper');if(p){p.innerHTML=fo.id?`<div class="papers">${(foSam[fo.id]||[]).length?foMappeHtml(true):fPapers()}</div>`:'<p class="muted" style="padding:20px">Bitte links ein Formular auswählen.</p>';fitPaper()}if(fo.mode!=='p'&&$('fosteps'))fosteps()}
 function fosteps(){const S=FSTEPS();let ok=true;$('fosteps').innerHTML=S.map((n,i)=>{const can=fo.id&&(ok||i<=fo.step);if(i<S.length-1&&fCheck(i))ok=false;return`<button type="button" data-fs="${i}" class="${i===fo.step?'on':i<fo.step?'done':''}" ${can?'':'disabled'}><b>${i+1}</b><span>${esc(n)}</span></button>`}).join('');const on=$('fosteps').querySelector('.on');if(on){const r=on.getBoundingClientRect(),c=$('fosteps').getBoundingClientRect();$('fosteps').scrollLeft+=r.left-c.left-(c.width-r.width)/2}}
 function forender(){
   const pro=fo.mode==='p',V=$('v-formulare'),F=fo.id&&FORMS[fo.id],d=fo.id?FDa():null,last=!pro&&F&&fo.step===F.steps.length;
@@ -4449,29 +4462,36 @@ function vCheck(kl,G){const r={cls:'',head:'',sub:'',L:[]},have=[vD,vM,vE].map(t
 
 const VKL=[['6','Klasse 6'],['7','Klasse 7'],['8','Klasse 8'],['9','Klasse 9'],['10a','10 Typ A'],['10b','10 Typ B']];
 const vList=kl=>[['Deutsch','Englisch','Mathematik'],kl==='10a'?[V_NW,V_WA,'Erdkunde','Geschichte/Politik','Informatik','Kunst','Musik','Praktische Philosophie','Religion','Sport','WPU']:['Arbeitslehre Hauswirtschaft','Arbeitslehre Technik','Arbeitslehre Wirtschaft','Biologie','Chemie','Erdkunde','Geschichte/Politik','Informatik','Kunst','Musik','Physik','Praktische Philosophie','Religion','Sport','WPU']];
-let vs={kl:'',n:{},k:{}};
-const vG=()=>vList(vs.kl).flat().filter(f=>vs.n[f]).map(f=>({f,n:vs.n[f],ek:vs.k[f]==='e'}));
+let vs={kl:'',n:{},k:{},s:[],go:false};const vHas=()=>vList(vs.kl).map((g,i)=>i?g.filter(f=>vs.s.includes(f)):g);
+const vG=()=>vHas().flat().filter(f=>vs.n[f]).map(f=>({f,n:vs.n[f],ek:vs.k[f]==='e'}));
 function vrender(){$('vkl').innerHTML=VKL.map(([k,l])=>`<button type="button" data-vk="${k}" aria-pressed="${vs.kl===k}">${l}</button>`).join('');
- $('vkh').textContent=!vs.kl?'Klasse 5 geht ohne Versetzung in Klasse 6 über.':'Noten antippen. Fächer, die das Kind nicht hat, einfach frei lassen. Es zählen ganze Zeugnisnoten.';
+ $('vkh').textContent=!vs.kl?'Klasse 5 geht ohne Versetzung in Klasse 6 über.':vs.go?'Jetzt zu jedem Fach die Zeugnisnote antippen (ganze Noten).':'';
  const row=f=>`<div class="vrow"><div><b>${esc(f)}</b>${vs.kl==='9'&&/^(Englisch|Mathematik)$/.test(f)?`<br><span class="vk${vs.n[f]&&!vs.k[f]?' need':''}"><button type="button" data-vc="${f}" data-v="g" aria-pressed="${vs.k[f]==='g'}">G-Kurs</button><button type="button" data-vc="${f}" data-v="e" aria-pressed="${vs.k[f]==='e'}">E-Kurs</button></span>`:''}</div><div class="vn" role="group" aria-label="Note ${esc(f)}">${[1,2,3,4,5,6].map(n=>`<button type="button" data-vf="${esc(f)}" data-v="${n}" aria-pressed="${vs.n[f]===n}" style="--vc:${COL[n-1]};--vf:${fg(n)}">${n}</button>`).join('')}</div></div>`;
- $('vrows').innerHTML=vs.kl?vList(vs.kl).map((g,i)=>`<div class="vrow vh">${i?'Weitere Fächer':'Hauptfächer'}</div>`+g.map(row).join('')).join(''):'';$('vclear').hidden=!vs.kl;vres()}
+ const W=vs.kl?vList(vs.kl)[1]:[],nF=vHas().flat().length;
+ $('vrows').innerHTML=!vs.kl?'':!vs.go?`<div class="vpick"><span class="flab">Welche Fächer hat das Kind?</span><p class="muted note">Deutsch, Englisch und Mathematik sind immer dabei.</p><div class="chips">${W.map(f=>`<button type="button" data-vp="${esc(f)}" aria-pressed="${vs.s.includes(f)}">${esc(f)}</button>`).join('')}</div><div class="vgo"><button type="button" class="ghost" data-vall="1">${W.every(f=>vs.s.includes(f))?'Alle abwählen':'Alle auswählen'}</button><button type="button" class="vnx" data-vgo="1"${vs.s.length?'':' disabled'}>Zu den Noten ›</button></div></div>`
+  :`<div class="vsum"><span>${nF} Fächer ausgewählt</span><button type="button" class="ghost" data-vgo="0">Fächer ändern</button></div>`+vHas().map((g,i)=>`<div class="vrow vh">${i?'Weitere Fächer':'Hauptfächer'}</div>`+g.map(row).join('')).join('');$('vclear').hidden=!vs.kl||!vs.go;vres()}
 function vres(){const bar=$('vbar');if(!vs.kl){$('vres').innerHTML='<h2>Ergebnis</h2><p class="muted" style="margin:0">Bitte zuerst die Klasse antippen.</p>';bar.className='vbar';return}
- const G=vG(),r=vCheck(vs.kl,G),mk=vs.kl==='9'&&['Englisch','Mathematik'].some(f=>vs.n[f]&&!vs.k[f]);
- $('vres').innerHTML=`<h2>Ergebnis</h2><div class="vhead ${r.cls}">${esc(r.head)}${r.sub?`<small>${esc(r.sub)}</small>`:''}</div>${r.L.length||mk?`<ul class="vli">${mk?'<li><b>G- oder E-Kurs?</b>Bitte bei Englisch und Mathematik antippen. Davon hängt das Ergebnis ab.</li>':''}${r.L.map(([a,b])=>`<li><b>${esc(a)}</b>${esc(b)}</li>`).join('')}</ul>`:''}<p class="muted note">${G.length} Fächer eingetragen. Grundlage: APO-S I NRW. Den Beschluss fasst die Konferenz.</p>${r.cls?'<div class="row2" style="margin-top:10px"><button type="button" class="ghost" id="vcopy">Text kopieren</button><span id="vmsg" class="toast" role="status"></span></div>':''}`;
+ if(!vs.go){$('vres').innerHTML='<h2>Ergebnis</h2><p class="muted" style="margin:0">Erst die Fächer auswählen, dann die Noten antippen.</p>';bar.className='vbar';return}
+ const G=vG(),fe=vHas().flat().filter(f=>!vs.n[f]),r=fe.length?{cls:'',head:G.length?'Es fehlen noch Noten':'Noch keine Noten',sub:'Noch offen: '+fe.map(vF).join(', ')+'.',L:[]}:vCheck(vs.kl,G),mk=vs.kl==='9'&&['Englisch','Mathematik'].some(f=>vs.n[f]&&!vs.k[f]);
+ $('vres').innerHTML=`<h2>Ergebnis</h2><div class="vhead ${r.cls}">${esc(r.head)}${r.sub?`<small>${esc(r.sub)}</small>`:''}</div>${r.L.length||mk?`<ul class="vli">${mk?'<li><b>G- oder E-Kurs?</b>Bitte bei Englisch und Mathematik antippen. Davon hängt das Ergebnis ab.</li>':''}${r.L.map(([a,b])=>`<li><b>${esc(a)}</b>${esc(b)}</li>`).join('')}</ul>`:''}<p class="muted note">${G.length} von ${G.length+fe.length} Noten eingetragen. Grundlage: APO-S I NRW. Den Beschluss fasst die Konferenz.</p>${r.cls?'<div class="row2" style="margin-top:10px"><button type="button" class="ghost" id="vcopy">Text kopieren</button><span id="vmsg" class="toast" role="status"></span></div>':''}`;
  bar.className='vbar '+r.cls+(r.cls?' on':'');bar.textContent=r.head+' ↓'}
 function vtab(v){$('v-zeugnisnote').classList.toggle('vck',v);for(const x of $('ztabs').querySelectorAll('button'))x.setAttribute('aria-pressed',(x.dataset.zt==='v')===v);
- $('zhow').innerHTML=v?'<li><b>Klasse</b> antippen, in der das Kind jetzt ist.</li><li>Zu jedem Fach die <b>Note</b> antippen. In Klasse 9 bei Englisch und Mathematik auch G- oder E-Kurs.</li><li>Das <b>Ergebnis</b> erscheint sofort: versetzt, Nachprüfung oder nicht versetzt – und welche Noten fehlen.</li>':window._zhow}
+ $('zhow').innerHTML=v?'<li><b>Klasse</b> antippen, in der das Kind jetzt ist.</li><li><b>Fächer</b> auswählen, die das Kind hat, dann „Zu den Noten“.</li><li>Zu jedem Fach die <b>Note</b> antippen. In Klasse 9 bei Englisch und Mathematik auch G- oder E-Kurs.</li><li>Sind alle Noten da, erscheint das <b>Ergebnis</b>: versetzt, Nachprüfung oder nicht versetzt – und welche Noten fehlen.</li>':window._zhow}
 window._zhow=$('zhow').innerHTML;
 $('ztabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)vtab(b.dataset.zt==='v')});
 $('v-zeugnisnote').addEventListener('click',async e=>{const b=e.target.closest('button,a.vbar');if(!b)return;const d=b.dataset;
  if(b.id==='vbar'){e.preventDefault();$('vres').scrollIntoView({block:'start',behavior:'smooth'});return}
  const mark=()=>$('v-zeugnisnote').classList.add('wkd');
- if(d.vk){vs.kl=d.vk;mark();vrender()}
+ const fc=q=>{const x=document.querySelector(q);x&&x.focus({preventScroll:true})};
+ if(d.vk){if(vs.kl!==d.vk){vs.kl=d.vk;const W=vList(d.vk)[1];if(vs.s.some(f=>!W.includes(f))||!vs.s.length)vs.go=false;vs.s=vs.s.filter(f=>W.includes(f))}mark();vrender();fc(`[data-vk="${d.vk}"]`)}
+ else if(d.vp){vs.s=vs.s.includes(d.vp)?vs.s.filter(f=>f!==d.vp):[...vs.s,d.vp];if(!vs.s.includes(d.vp))delete vs.n[d.vp];mark();vrender();fc(`[data-vp="${d.vp}"]`)}
+ else if(d.vall){const W=vList(vs.kl)[1];if(W.every(f=>vs.s.includes(f))){vs.s=[];for(const f of W)delete vs.n[f]}else vs.s=[...W];mark();vrender();fc('[data-vall]')}
+ else if(d.vgo){vs.go=d.vgo==='1';vrender();const c=$('vkl').closest('.card');if(c.getBoundingClientRect().top<0)c.scrollIntoView({block:'start'});fc('[data-vgo]')}
  else if(d.vf){const n=+d.v;vs.n[d.vf]=vs.n[d.vf]===n?0:n;mark();vrender();const x=[...document.querySelectorAll('[data-vf]')].find(q=>q.dataset.vf===d.vf&&+q.dataset.v===n);x&&x.focus({preventScroll:true})}
  else if(d.vc){vs.k[d.vc]=d.v;mark();vrender()}
  else if(b.id==='vclear'){vs.n={};vs.k={};vrender();window.scrollTo({top:0,behavior:'smooth'})}
  else if(b.id==='vcopy'){const r=vCheck(vs.kl,vG());try{await navigator.clipboard.writeText([r.head+'.',r.sub,...r.L.map(x=>x[0]+': '+x[1])].filter(Boolean).join('\n'));$('vmsg').textContent='Kopiert'}catch(_){$('vmsg').textContent='Kopieren ist hier nicht möglich.'}}});
-$('zwipe').addEventListener('click',()=>setTimeout(()=>{if(!$('zwipe').classList.contains('arm')&&!$('v-zeugnisnote').classList.contains('wkd')){vs={kl:'',n:{},k:{}};vrender()}},60));
+$('zwipe').addEventListener('click',()=>setTimeout(()=>{if(!$('zwipe').classList.contains('arm')&&!$('v-zeugnisnote').classList.contains('wkd')){vs={kl:'',n:{},k:{},s:[],go:false};vrender()}},60));
 vrender();
 
 /* Beratungsbogen: Versetzungsprognose (Option, standardmäßig aus) */
@@ -4520,7 +4540,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20261222061726', later=false;
+  var APPV='20261222063208', later=false;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
