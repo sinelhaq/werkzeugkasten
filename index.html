@@ -807,6 +807,10 @@ html body header:not(.hero) .top>div:has(>.mode:not([hidden]):not([style*="none"
 .paper .gkt.gkt4{grid-template-columns:1.3fr 1.3fr .9fr 1.1fr;gap:2.5mm}.paper .gkt.gkt4 b{font-size:12.5pt}
 .paper.k1 .gkr.gkcp{padding:1.3mm 1mm}.paper.k2 .gkr.gkcp,.paper.k3 .gkr.gkcp{padding:1.15mm 1mm;line-height:1.24}.paper.k3 .gkr.gkcp{font-size:10pt}.paper.k3 .gkr.gkcp>span>b{font-size:11.5pt}.paper.k4 .gkr.gkcp{padding:.6mm 1mm;font-size:9.6pt}
 .paper .gkhi{margin:0;font-weight:600}.paper .gklx{margin:0;font-size:9.5pt;color:#444}.paper .gklx span{display:inline-block;margin-right:5mm}.paper .gksx p{margin:0}
+/* 22.12.: „So geht's“ und „Hinweis“ aufgeklappt in voller Breite */
+@media(min-width:641px){html body header:not(.hero) .top>div>.howto[open]:not(#_){flex:0 0 calc(100% + 150px);max-width:none;margin-right:-150px!important;box-sizing:border-box}}
+@media(max-width:640px){html body :is(#v-formulare,#v-protokolle,#v-zeugnisnote) header:not(.hero) .top>div:not(:has(>.mode:not([hidden]):not([style*="none"])))>.howto[open]:not(#_){flex:0 0 calc(100% + 135px);max-width:none;margin-right:-135px!important;margin-top:8px!important;box-sizing:border-box}}
+@media(max-width:389px){html body :is(#v-formulare,#v-protokolle,#v-zeugnisnote) header:not(.hero) .top>div:not(:has(>.mode:not([hidden]):not([style*="none"])))>.howto[open]:not(#_){flex-basis:calc(100% + 130px);margin-right:-130px!important}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -4635,7 +4639,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20261222072834', later=false;
+  var APPV='20261222074501', later=false;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
