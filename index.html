@@ -4660,19 +4660,24 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20261222075330', later=false;
+  var APPV='20261222075404', later=0, last=0;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
   function check(){
-    if(later||!navigator.onLine)return;
+    var n=Date.now(); if(n<later||n-last<20000||!navigator.onLine)return; last=n;
     fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
       t=(t||'').trim(); if(t&&t!==APPV)document.getElementById('wkUpd').style.display='block';
     }).catch(function(){});
   }
   document.getElementById('wkUpdGo').onclick=function(){location.reload()};
-  document.getElementById('wkUpdNo').onclick=function(){later=true;document.getElementById('wkUpd').style.display='none'};
+  document.getElementById('wkUpdNo').onclick=function(){later=Date.now()+1800000;document.getElementById('wkUpd').style.display='none'};
   document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check()});
+  /* Am Computer bleibt das Fenster oft lange offen: auch beim Anklicken, nach dem Ruhezustand und alle 3 Minuten nachsehen. */
+  window.addEventListener('focus',check);
+  window.addEventListener('pageshow',check);
+  window.addEventListener('online',check);
+  setInterval(check,180000);
   setTimeout(check,4000);
 })();
 </script>
