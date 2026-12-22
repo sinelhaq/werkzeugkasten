@@ -929,7 +929,7 @@ addEventListener('hashchange',zu);})();
 <h2><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-9"/><path d="M12 12C12 7 8 5 4 5c0 4 3 7 8 7z"/><path d="M12 14c0-4 3-6 8-6 0 4-3 6-8 6z"/></svg></span><span>Lern- und Förderempfehlungen</span></h2>
 <p class="tsub">Je Fach ein Blatt · Sammelmappe</p>
 <p>Beobachtungen und Empfehlungen je Fach ankreuzen – fertiger Anhang zum Zeugnis mit Briefkopf und Rückmeldung, als PDF.</p>
-<div class="sample">☑ Du solltest Deine Hausaufgaben zu jeder Unterrichtsstunde erledigen.</div>
+<div class="sample">☑ Du solltest Deine Lernzeitaufgaben zu jeder Unterrichtsstunde erledigen.</div>
 <span class="go">Zu den Förderempfehlungen</span>
 </a>
 <a class="tile" href="#notenschluessel">
@@ -1069,6 +1069,7 @@ addEventListener('hashchange',zu);})();
 <section class="card">
 <h2 id="ztitle">Englisch · Zeugnisnote</h2>
 <div class="res" style="margin-top:0"><span class="big" id="zres">–</span><div><b id="zw">Noch keine Noten</b><span id="zp" class="muted"></span></div></div>
+<p class="muted" style="margin:10px 0 0;font-size:14px">Laut Schulgesetz ist eine Zeugnisnote kein reiner Durchschnitt, du entscheidest pädagogisch. Der errechnete Wert ist ein Vorschlag.</p>
 <div class="lines" id="zlines"></div>
 <label class="chk"><input type="checkbox" id="ztrend" checked> <span>Entwicklung der Noten berücksichtigen<small class="muted" style="display:block;font-weight:400;font-size:14px">Liegt der Schnitt knapp zwischen zwei Noten (z. B. 2,4), entscheidet, ob die Noten zuletzt besser oder schlechter geworden sind.</small></span></label>
 <p class="muted note" id="ztnote"></p>
@@ -1130,7 +1131,7 @@ addEventListener('hashchange',zu);})();
 
 <h2>Wichtig für Lehrkräfte</h2>
 <ul>
-<li><b>Private Geräte:</b> In NRW dürfen Lehrkräfte personenbezogene Daten von Schülerinnen und Schülern auf privaten Geräten nur mit Genehmigung der Schulleitung verarbeiten (Verordnung VO-DV I). Das gilt für jedes Programm, also auch für diesen Werkzeugkasten.</li>
+<li><b>Private Geräte:</b> In NRW dürfen Lehrkräfte personenbezogene Daten von Schülerinnen und Schülern auf privaten Geräten nur mit schriftlicher Genehmigung der Schulleitung verarbeiten (Verordnung VO-DV I). Wer ein Dienstgerät von der Schule hat, darf Schülerdaten in der Regel nur dort bearbeiten. Atteste darf man auf privaten Geräten gar nicht verarbeiten. Das gilt für jedes Programm, also auch für diesen Werkzeugkasten.</li>
 <li><b>Gespeicherte PDFs:</b> Ein PDF, das du speicherst, liegt danach auf deinem Gerät (z. B. im Ordner „Downloads“ oder in „Dateien“). Lösche es nach dem Drucken oder Versenden und lege es nicht in private Cloud-Speicher.</li>
 <li><b>Sparsam eintragen:</b> Trage nur ein, was für das Schreiben nötig ist. Oft reichen Vorname oder Initialen.</li>
 </ul>
@@ -2220,10 +2221,10 @@ const lns=v=>String(v||'').split('\n').map(x=>x.trim().replace(/^[-–•*]\s*/,
 
 /* Felder je Anliegen: [Schlüssel, Beschriftung, Typ, Pflicht, Beispiel] */
 const ANL={
- ausflug:{l:'Ausflug / Wandertag',kind:false,
+ ausflug:{l:'Ausflug / Wandertag',kind:false,tip:'Nur für eintägige Ausflüge. Bei mehrtägigen Fahrten müssen die Eltern vorher schriftlich zustimmen und die Kosten übernehmen.',
   f:[['ziel','Ziel','text',1,'z. B. Zoo Duisburg'],['tag','Datum des Ausflugs','date',1],['tz','Treffen um','time',1],['tp','Treffpunkt','text',1,'z. B. Haupteingang der Schule'],
      ['ez','Ende gegen','time',0],['ep','Ende wo','text',0,'z. B. an der Schule'],['kosten','Kosten pro Kind','text',0,'z. B. 8,50 €'],['bis','Rückgabe/Geld bis','date',0],
-     ['mit','Bitte mitbringen','area',0,'z. B.\nPausenbrot und Getränk\nwetterfeste Kleidung'],['hin','Anreise','text',0,'z. B. mit dem Bus']]},
+     ['mit','Bitte mitbringen','area',0,'z. B.\nVerpflegung und Getränk\nSchülerausweis\nFahrkarte'],['hin','Anreise','text',0,'z. B. mit dem Bus']]},
  zeiten:{l:'Unterrichtsausfall / geänderte Zeiten',kind:false,tip:'Ohne Uhrzeiten fällt der Unterricht ganz aus. Mit Uhrzeit wird daraus ein späterer Beginn bzw. ein früheres Ende.',
   f:[['tag','Datum','date',1],['tag2','bis (nur bei mehreren Tagen)','date',0],['beginn','Unterricht beginnt erst um','time',0],['ende','Unterricht endet schon um','time',0],
      ['grund','Grund (als ganzer Satz)','text',0,'z. B. An diesem Tag findet eine Lehrerkonferenz statt.'],['hinweis','Weitere Hinweise','area',0,'z. B. Die Übermittagsbetreuung findet wie gewohnt statt.']]},
@@ -2231,12 +2232,12 @@ const ANL={
   f:[['von','Praktikum vom','date',1],['bis2','bis','date',1],['art','Art des Praktikums','text',0,'z. B. Betriebspraktikum'],['abgabe','Praktikumsvertrag abgeben bis','date',0],
      ['hinw','Weitere Hinweise','area',0,'z. B.\nArbeitszeit höchstens 7 Stunden am Tag\nBei Krankheit Betrieb und Schule informieren']]},
  gespraech:{l:'Einladung zum Gespräch',kind:true,
-  f:[['grund','Worum geht es?','area',0,'z. B. die Mitarbeit im Unterricht',[['Häufiges Stören des Unterrichts','das häufige Stören des Unterrichts'],['Mitarbeit im Unterricht','die Mitarbeit im Unterricht'],['Schulische Leistungen','die schulischen Leistungen'],['Arbeits- und Sozialverhalten','das Arbeits- und Sozialverhalten'],['Umgang mit Mitschülerinnen und Mitschülern','den Umgang mit Mitschülerinnen und Mitschülern'],['Fehlzeiten und Verspätungen','die Fehlzeiten und Verspätungen'],['Fehlende Hausaufgaben und Arbeitsmaterialien','fehlende Hausaufgaben und Arbeitsmaterialien'],['Gefährdung der Versetzung','die Gefährdung der Versetzung'],['Vorfall vom … (Datum)','den Vorfall vom ']]],['tag','Datum','date',1],['zeit','Uhrzeit','time',1],['ort','Raum (in unserer Schule)','text',1,'z. B. Raum 204']]},
+  f:[['grund','Worum geht es?','area',0,'z. B. die Mitarbeit im Unterricht',[['Häufiges Stören des Unterrichts','das häufige Stören des Unterrichts'],['Mitarbeit im Unterricht','die Mitarbeit im Unterricht'],['Schulische Leistungen','die schulischen Leistungen'],['Arbeits- und Sozialverhalten','das Arbeits- und Sozialverhalten'],['Umgang mit Mitschülerinnen und Mitschülern','den Umgang mit Mitschülerinnen und Mitschülern'],['Fehlzeiten und Verspätungen','die Fehlzeiten und Verspätungen'],['Fehlende Lernzeitaufgaben und Arbeitsmaterialien','fehlende Lernzeitaufgaben und Arbeitsmaterialien'],['Gefährdung der Versetzung','die Gefährdung der Versetzung'],['Vorfall vom … (Datum)','den Vorfall vom ']]],['tag','Datum','date',1],['zeit','Uhrzeit','time',1],['ort','Raum (in unserer Schule)','text',1,'z. B. Raum 204']]},
  verspaetung:{l:'Verspätungen',kind:true,
   f:[['anz','Wie oft zu spät?','number',1,'z. B. 4'],['seit','Seit wann?','date',0],['daten','An welchen Tagen? (optional)','area',0,'z. B.\nMontag, 2. Dezember\nDonnerstag, 5. Dezember']]},
  material:{l:'Material vergessen',kind:true,
   f:[['fach','Fach','text',0,'z. B. Mathematik'],['anz','Wie oft?','number',0,'z. B. 3'],['mat','Welches Material fehlte?','area',1,'z. B.\nGeodreieck\nArbeitsheft']]},
- hausaufgaben:{l:'Fehlende Hausaufgaben',kind:true,
+ hausaufgaben:{l:'Fehlende Lernzeitaufgaben',kind:true,
   f:[['fach','Fach','text',0,'z. B. Englisch'],['anz','Wie oft?','number',0,'z. B. 3']]},
  individuell:{l:'Individuell (eigener Text)',kind:false,tip:'Eigener Brief mit Briefkopf, Anrede und Gruß. Nach der Anrede (mit Komma) beginnt der Text klein, außer bei Nomen. Eine Leerzeile beginnt einen neuen Absatz.',
   f:[['betreff','Überschrift','text',1,'z. B. Neue Regel in meinem Englischunterricht'],['text','Dein Text','area',1,'z. B. ab dem 11. Januar gilt in meinem Unterricht eine neue Regel: Handys bleiben während der Stunde ausgeschaltet im Rucksack.\n\nBitte besprechen Sie das auch zu Hause mit Ihrem Kind.'],['punkte','Aufzählung','area',0,'z. B.\nHandy aus und im Rucksack\nArbeitsmaterial liegt bereit'],['termin','Termin angeben (z. B. Treffen, Ausflug, Frist)','chk',0],['tag','Datum','date',0],['zeit','Uhrzeit','time',0],['ort','Ort bzw. Raum','text',0,'z. B. Raum 204'],['bis','Rückmeldung bis','date',0]]}
@@ -2298,11 +2299,10 @@ function brief(){
     if(d.hin)rows.push(['Anreise',d.hin]);
     if(d.kosten)rows.push(['Kosten',euro(d.kosten)+' pro Kind']);
     B.push({box:rows});
-    if(lns(d.mit).length){B.push({p:['Bitte geben Sie Ihrem Kind Folgendes mit:']});B.push({ul:lns(d.mit)})}
+    if(lns(d.mit).length){B.push({p:['Ihr Kind braucht an diesem Tag:']});B.push({ul:lns(d.mit)})}
     const geld=d.kosten?(eb.rueck?'zusammen mit dem Geld ':''):'';
     if(eb.rueck)B.push({p:[`Bitte geben Sie den unteren Abschnitt ${geld}${d.bis?'bis zum '+dKurz(d.bis):'möglichst bald'} unterschrieben zurück.`]});
-    else if(d.kosten)B.push({p:[`Bitte geben Sie Ihrem Kind das Geld ${d.bis?'bis zum '+dKurz(d.bis):'möglichst bald'} mit.`]});
-    B.push({p:['Wir freuen uns auf einen schönen gemeinsamen Tag.'],join:1});
+    else if(d.kosten)B.push({p:[`Das Geld ist ${d.bis?'bis zum '+dKurz(d.bis):'möglichst bald'} bei der Klassenleitung abzugeben.`]});
     slip={t:['Ausflug der Klasse ',kl(),' am ',v(dKurz(d.tag),'Datum'),zl?': '+zl:''],rows:[['Name des Kindes','']],
       txt:['Ich habe die Informationen zum Ausflug der Klasse '+(eb.klasse.trim()||'…')+(zl0?' ('+zl0+')':'')+(d.tag?' am '+dKurz(d.tag):'')+' zur Kenntnis genommen.'+(d.kosten?` Den Betrag von ${euro(d.kosten)} gebe ich meinem Kind mit.`:'')],cb:[],
       lines:['Telefon für Notfälle']};break}
@@ -2328,7 +2328,7 @@ function brief(){
     bt=['Verspätungen von ',nm()];
     B.push({p:[W('leider muss ich','leider müssen wir')+' Ihnen mitteilen, dass ',...kn('n'),d.seit?' seit dem '+dKurz(d.seit):'',' bereits ',v(mal(d.anz),'Anzahl'),' zu spät zum Unterricht gekommen ist.']});
     if(lns(d.daten).length){B.push({p:['Betroffen waren folgende Tage:']});B.push({ul:lns(d.daten)})}
-    B.push({p:['Pünktlichkeit ist wichtig, damit ',nm(),' dem Unterricht von Anfang an folgen kann und die Klasse nicht gestört wird. Bitte sprechen Sie mit '+K.d+' darüber und achten Sie gemeinsam darauf, dass ',nm(),' künftig pünktlich zum Unterricht erscheint.']});
+    B.push({p:['Durch die Verspätungen verpasst ',nm(),' Unterricht und stört den Ablauf in der Klasse. Auch im Praktikum und in der Ausbildung wird Pünktlichkeit vorausgesetzt. Bitte sprechen Sie mit ',nm(),' darüber. '+W('Ich erwarte','Wir erwarten')+', dass ',nm(),' ab sofort pünktlich zum Unterricht erscheint.']});
     slip=kenntnis('zu den Verspätungen');break}
   case'zeiten':{
     /* nur Beginn/Ende angegeben = geänderte Zeiten, sonst ganzer Unterrichtsausfall */
@@ -2342,7 +2342,7 @@ function brief(){
     B.push({p:[W('hiermit möchte ich','hiermit möchten wir')+' Sie darüber informieren, dass ',...was]});
     if(d.grund&&d.grund.trim()){const g=d.grund.trim();B.push({p:[g.charAt(0).toUpperCase()+g.slice(1)+(/[.!?]$/.test(g)?'':'.')]})}
     if(d.hinweis&&d.hinweis.trim())for(const z of d.hinweis.trim().split(/\n\s*\n/))B.push({p:[z.trim()]});
-    B.push({p:[aus||d.ende?'Bitte sorgen Sie dafür, dass Ihr Kind '+(meh?'an diesen Tagen':'an diesem Tag')+' gut betreut ist und sicher nach Hause kommt.':'Bitte achten Sie darauf, dass Ihr Kind pünktlich zum späteren Unterrichtsbeginn in der Schule ist.']});
+    B.push({p:[aus||d.ende?'Bitte stellen Sie sich darauf ein, dass Ihr Kind '+(meh?'an diesen Tagen':'an diesem Tag')+(aus?' keinen Unterricht hat.':' früher nach Hause kommt.'):'Bitte informieren Sie Ihr Kind über den späteren Unterrichtsbeginn.']});
     if(eb.rueck)B.push({p:['Bitte geben Sie den unteren Abschnitt möglichst bald unterschrieben zurück.']});
     const dz=d.tag?(meh?'vom '+dKurz(d.tag)+' bis zum '+dKurz(d.tag2):'am '+dKurz(d.tag)):'';
     slip={t:[aus?'Unterrichtsausfall':'Geänderte Unterrichtszeiten',' der Klasse ',kl()],rows:[['Name des Kindes','']],
@@ -2355,7 +2355,7 @@ function brief(){
     const rows=[['Zeitraum',[v(dKurz(d.von),'Beginn'),' bis ',v(dKurz(d.bis2),'Ende')]]];
     if(d.abgabe)rows.push(['Vertrag abgeben bis',dLang(d.abgabe)]);
     B.push({box:rows});
-    B.push({p:['Bitte unterstützen Sie Ihr Kind bei der Suche nach einem passenden Praktikumsplatz. Den ausgefüllten und unterschriebenen Praktikumsvertrag gibt Ihr Kind bitte '+(d.abgabe?'bis zum '+dKurz(d.abgabe):'möglichst bald')+' bei '+W('mir','uns')+' ab.'+(vt?' Den Praktikumsvertrag finden Sie auf der letzten Seite dieses Schreibens.':'')]});
+    B.push({p:['Die Schülerinnen und Schüler suchen sich ihren Praktikumsplatz selbst. Bitte unterstützen Sie Ihr Kind dabei, zum Beispiel bei der Bewerbung. Den ausgefüllten und unterschriebenen Praktikumsvertrag gibt Ihr Kind bitte '+(d.abgabe?'bis zum '+dKurz(d.abgabe):'möglichst bald')+' bei '+W('mir','uns')+' ab.'+(vt?' Den Praktikumsvertrag finden Sie auf der letzten Seite dieses Schreibens.':'')]});
     if(lns(d.hinw).length){B.push({p:['Bitte beachten Sie außerdem:']});B.push({ul:lns(d.hinw)})}
     slip=null;void{t:[art,' der Klasse ',kl()],rows:[['Name des Kindes','']],
       txt:[`Ich habe die Informationen zum ${art} der Klasse ${eb.klasse.trim()||'…'}${d.von&&d.bis2?' vom '+dKurz(d.von)+' bis zum '+dKurz(d.bis2):''} zur Kenntnis genommen.`],cb:[],lines:['Praktikumsbetrieb (falls schon bekannt)']};break}
@@ -2363,7 +2363,7 @@ function brief(){
     bt=['Fehlendes Arbeitsmaterial'];
     B.push({p:[W('leider ist mir','leider ist uns')+' aufgefallen, dass ',...kn('n'),fach+' '+wie(d.anz)+' ohne das nötige Arbeitsmaterial zum Unterricht gekommen ist.']});
     const m=lns(d.mat);if(m.length){B.push({p:['Gefehlt hat zum Beispiel:']});B.push({ul:m})}else B.push({p:[eph('Material')]});
-    B.push({p:['Ohne das Material kann ',nm(),' im Unterricht nicht richtig mitarbeiten. Bitte achten Sie gemeinsam mit '+K.d+' darauf, dass die Schultasche am Vorabend vollständig gepackt wird.']});
+    B.push({p:['Ohne das Material kann ',nm(),' im Unterricht nicht richtig mitarbeiten. Das kann sich auch auf die Note auswirken. Bitte sprechen Sie mit ',nm(),' darüber und sorgen Sie dafür, dass das fehlende Material umgehend besorgt wird.']});
     slip=kenntnis('zum fehlenden Arbeitsmaterial');break}
   case'individuell':{
     const bet=(d.betreff||'').trim();
@@ -2375,10 +2375,10 @@ function brief(){
     if(eb.rueck)B.push({p:[`Bitte geben Sie den unteren Abschnitt ${d.bis?'bis zum '+dKurz(d.bis):'möglichst bald'} unterschrieben zurück.`]});
     slip={t:[v(bet,'Überschrift')],rows:[['Name des Kindes','']],txt:[`Ich habe / Wir haben das Schreiben „${bet||'…'}“ zur Kenntnis genommen.`],cb:d.termin?['Wir nehmen den Termin wahr.','Wir können den Termin leider nicht wahrnehmen.']:[],lines:[]};break}
   case'hausaufgaben':{
-    bt=['Fehlende Hausaufgaben'];
-    B.push({p:[W('leider muss ich','leider müssen wir')+' Ihnen mitteilen, dass ',...kn('n'),fach+' '+wie(d.anz)+' die Hausaufgaben nicht erledigt hat.']});
-    B.push({p:['Hausaufgaben dienen dazu, das im Unterricht Gelernte zu üben und zu festigen. Bitte unterstützen Sie ',nm(),', indem Sie regelmäßig nachfragen, ob alle Hausaufgaben erledigt sind.']});
-    slip=kenntnis('zu den fehlenden Hausaufgaben');break}
+    bt=['Fehlende Lernzeitaufgaben'];
+    B.push({p:[W('leider muss ich','leider müssen wir')+' Ihnen mitteilen, dass ',...kn('n'),fach+' '+wie(d.anz)+' die Lernzeitaufgaben nicht erledigt hat.']});
+    B.push({p:['Schülerinnen und Schüler sind verpflichtet, ihre Lernzeitaufgaben zu erledigen (§\u00a042 Abs.\u00a03 SchulG NRW). Wer sie regelmäßig nicht macht, verliert schnell den Anschluss. Bitte sprechen Sie mit ',nm(),' darüber. '+W('Ich erwarte','Wir erwarten')+', dass die Aufgaben ab sofort zuverlässig erledigt werden.']});
+    slip=kenntnis('zu den fehlenden Lernzeitaufgaben');break}
   }
   if(eb.zusatz.trim())for(const z of eb.zusatz.trim().split(/\n\s*\n/))B.push({p:[z.trim()]});
   {const z=[W('Bei Fragen stehe ich','Bei Fragen stehen wir')+' Ihnen gerne zur Verfügung.'],l=B[B.length-1];if(l&&l.join&&!eb.zusatz.trim())l.p=l.p.concat(' ',z);else B.push({p:z})}
@@ -2914,9 +2914,9 @@ async function ebPdf(btn,o={}){
 
 /* ---------- Lern- und Förderempfehlungen (Anhang zum Zeugnis) ---------- */
 /* Inhalte wie im Schulformular; auf dem Blatt erscheint nur, was angekreuzt bzw. eingetragen ist */
-const LOBS=['Deine Arbeitsmaterialien oft nicht dabei hast','nicht regelmäßig lernst','zu wenig im Unterricht mitarbeitest','nicht konzentriert an einer Sache arbeiten kannst','oft abgelenkt bist','Dein Heft nicht ordentlich führst','das Gelernte in neuen Situationen nicht anwenden kannst','sehr oft Deine Hausaufgaben vergisst','Dich nicht ausreichend auf schriftliche Übungen, Tests oder Klassenarbeiten vorbereitest','zu häufig fehlst oder zu spät kommst'];
+const LOBS=['Deine Arbeitsmaterialien oft nicht dabei hast','nicht regelmäßig lernst','zu wenig im Unterricht mitarbeitest','nicht konzentriert an einer Sache arbeiten kannst','oft abgelenkt bist','Dein Heft nicht ordentlich führst','das Gelernte in neuen Situationen nicht anwenden kannst','sehr oft Deine Lernzeitaufgaben nicht erledigst','Dich nicht ausreichend auf schriftliche Übungen, Tests oder Klassenarbeiten vorbereitest','zu häufig fehlst oder zu spät kommst'];
 const LLUE='Inhalte des Unterrichts nicht beherrschst und Lücken in folgenden Bereichen zeigst';
-const LEMP=['Deine Arbeitsmaterialien zu jeder Stunde mitbringen','den versäumten Unterrichtsstoff nacharbeiten, damit Du in Zukunft besser mitarbeiten kannst','Deine Hausaufgaben zu jeder Unterrichtsstunde erledigen','den Unterricht regelmäßig und pünktlich besuchen'];
+const LEMP=['Deine Arbeitsmaterialien zu jeder Stunde mitbringen','den versäumten Unterrichtsstoff nacharbeiten, damit Du in Zukunft besser mitarbeiten kannst','Deine Lernzeitaufgaben zu jeder Unterrichtsstunde erledigen','den Unterricht regelmäßig und pünktlich besuchen'];
 const LHEFT='Deine Heftführung verbessern';
 const LHS=['Arbeitsblätter einkleben, auf Vollständigkeit überprüfen und die richtige Reihenfolge beachten','sorgfältig von der Tafel abschreiben','sauber und deutlich schreiben'];
 const LFEX=[['Mathematik','Englisch','Deutsch'],['Deutsch','Mathematik','Englisch','Biologie'],['Englisch','Deutsch','Mathematik'],['Mathematik','Deutsch','Geschichte/Politik']];
@@ -2960,8 +2960,8 @@ const lPapers=(mark=true,n=1)=>{const F=lFach();return F.length?F.map(f=>{const 
 function lprev(){typeof lSamR==='function'&&lSamR();const p=$('lpaper');if(p){p.innerHTML=`<div class="papers">${lSam.length?lMappeHtml(true):lPapers()}</div>`;fitPaper()}const n=lFach().length;const c=$('lcount');if(c)c.textContent=n?(n===1?'1 Fach':n+' Fächer')+(lf.x2?' · wird je 2× ausgegeben':''):''}
 
 /* Formular: Fächer als Reiter, Auswahl als antippbare Felder (wie bei den Fördertexten) */
-const LOBS_S=['Material fehlt oft','lernt nicht regelmäßig','arbeitet zu wenig mit','kann sich nicht konzentrieren','oft abgelenkt','Heft nicht ordentlich','kann Gelerntes nicht anwenden','Hausaufgaben fehlen oft','bereitet sich nicht auf Tests vor','fehlt oft / kommt zu spät'];
-const LEMP_S=['Material mitbringen','Stoff nacharbeiten','Hausaufgaben erledigen','regelmäßig und pünktlich kommen'];
+const LOBS_S=['Material fehlt oft','lernt nicht regelmäßig','arbeitet zu wenig mit','kann sich nicht konzentrieren','oft abgelenkt','Heft nicht ordentlich','kann Gelerntes nicht anwenden','Lernzeitaufgaben fehlen oft','bereitet sich nicht auf Tests vor','fehlt oft / kommt zu spät'];
+const LEMP_S=['Material mitbringen','Stoff nacharbeiten','Lernzeitaufgaben erledigen','regelmäßig und pünktlich kommen'];
 const LHS_S=['Blätter einkleben und ordnen','sorgfältig abschreiben','sauber schreiben'];
 const lfld=(g,label,type,ex,req)=>`<label class="${type==='area'?'w':''}"><span>${esc(label)}${req?'':' <small>(optional)</small>'}</span>${type==='area'?`<textarea data-g="${g}" id="l_${g}" rows="4" placeholder="${esc(ex||'').replace(/\n/g,'&#10;')}">${esc(lf[g])}</textarea>`:`<input data-g="${g}" id="l_${g}" type="${type}" value="${esc(lf[g])}" placeholder="${esc(ex||'')}" autocomplete="off">`}</label>`;
 const lchip=(t,x,on,txt,full)=>`<button type="button" data-t="${t}" data-x="${x}" aria-pressed="${!!on}" title="${esc(full)}">${esc(txt)}</button>`;
@@ -3053,8 +3053,8 @@ $('lwipe').addEventListener('click',e=>arm(e.currentTarget,()=>{lf=lfNew();lSam=
 /* ---------- Blaue Briefe (APO-S I NRW) ---------- */
 const bbNew=()=>({mode:'g',step:0,name:'',kg:'k',klasse:'',hj:'2',ziel:'v',datum:todayISO(),F:[],adr:{name:'',str:'',ort:''},lk:'',lk2:'',gesp:false,gt:'',gz:'',graum:'',bis:'',sl:false});
 let bb=bbNew();
-const BZIEL={v:'Versetzung',hsa9:'Hauptschulabschluss (Klasse 9)',hsa10:'Hauptschulabschluss nach Klasse 10',for:'Mittlerer Schulabschluss (FOR)'};
-const BZG={hsa9:'des Hauptschulabschlusses',hsa10:'des Hauptschulabschlusses nach Klasse 10',for:'des mittleren Schulabschlusses (Fachoberschulreife)'};
+const BZIEL={v:'Versetzung',hsa9:'Erster Schulabschluss',hsa10:'Erweiterter Erster Schulabschluss',for:'Mittlerer Schulabschluss (Fachoberschulreife)'};
+const BZG={hsa9:'des Ersten Schulabschlusses',hsa10:'des Erweiterten Ersten Schulabschlusses',for:'des Mittleren Schulabschlusses (Fachoberschulreife)'};
 const bKl=()=>{const m=/^\s*(\d{1,2})/.exec(bb.klasse);return m?+m[1]:0};
 const bVor=()=>bb.name.trim().split(/\s+/)[0]||'';
 const bKurs=f=>false; /* Kurse werden direkt als Fach gewählt, z. B. „Englisch Grundkurs“ */
@@ -3105,8 +3105,8 @@ ${bb.gesp?`<div class="eg" style="margin-top:6px">${bf('gt','Datum','date','',fa
 <label class="chk w"><input type="checkbox" data-b="sl" id="b_sl"${bb.sl?' checked':''}> <span>Zusätzliche Unterschriftszeile für die Schulleitung</span></label></div>
 <details class="lmore"><summary>+ Adresse für Fensterumschlag (optional)</summary><div class="eg">${bf('adr.name','Empfänger','text','z. B. Familie Müller',false)}${bf('adr.str','Straße und Hausnummer','text','z. B. Schulstraße 1',false)}${bf('adr.ort','PLZ und Ort','text','z. B. 40472 Düsseldorf',false)}</div></details></div>
 <details class="lmore brecht"><summary>Kurz zum Recht (APO-S I NRW)</summary><ul>
-<li><b>Frist:</b> Die Eltern werden spätestens zehn Wochen vor dem Versetzungstermin schriftlich benachrichtigt (§ 7 Abs. 4 APO-S I, § 50 Abs. 4 SchulG). Im 1. Halbjahr gilt: spätestens zehn Wochen vor dem Halbjahreszeugnis (VV zu § 7).</li>
-<li><b>Ohne Mitteilung:</b> Unterbleibt die Benachrichtigung, können die Minderleistungen in diesem Fach bei der Versetzung unberücksichtigt bleiben (§ 50 Abs. 4 SchulG). Ein fehlender Vermerk begründet aber keinen Anspruch auf Versetzung (§ 7 Abs. 3).</li>
+<li><b>Frist:</b> Die Eltern werden spätestens zehn Wochen vor dem Versetzungstermin schriftlich benachrichtigt (§ 7 Abs. 4 APO-S I, § 50 Abs. 4 SchulG). Im 1. Halbjahr genügt der Vermerk im Halbjahreszeugnis (§ 7 Abs. 3). Nur bei Fächern, die nur ein Halbjahr unterrichtet werden, gilt: spätestens zehn Wochen vor dem Halbjahreszeugnis (VV 22.4.2).</li>
+<li><b>Ohne Mitteilung:</b> Unterbleibt die Benachrichtigung, wird die Minderleistung in <b>einem</b> Fach bei der Versetzung nicht berücksichtigt (§ 50 Abs. 4 SchulG). Das gilt nicht, wenn es um einen Abschluss oder eine Berechtigung geht (§ 7 Abs. 4 APO-S I). Ein fehlender Vermerk begründet aber keinen Anspruch auf Versetzung (§ 7 Abs. 3).</li>
 <li><b>Lern- und Förderempfehlung:</b> Wer versetzungsgefährdet ist, erhält eine individuelle Lern- und Förderempfehlung (§ 7 Abs. 5 APO-S I).</li>
 <li><b>Ausgleich an der Hauptschule (§ 25 Abs. 1):</b> Versetzt wird auch bei höchstens einem „mangelhaft“ in Deutsch, Mathematik oder Englisch; bei einem „mangelhaft“ dort und einem weiteren nicht ausreichenden übrigen Fach; oder bei höchstens zwei nicht ausreichenden übrigen Fächern, darunter höchstens ein „mangelhaft“. Bei der Versetzung in Klasse 9 und 10 Typ A zählt die Fremdsprache zu den übrigen Fächern (§ 25 Abs. 2).</li>
 <li><b>Erprobungsstufe:</b> Von Klasse 5 nach 6 gibt es keine Versetzung (§ 10 APO-S I).</li>
@@ -3220,7 +3220,7 @@ function ebtWarn(d){const n=+d.anz||0;if(d.art!=='tm'||!n)return'';const k=ebtSl
   if((+d.dauer||20)>15){const k3=ebtSlots({...d,dauer:'15'}).length;if(k3>=n)L.push('15 Minuten pro Gespräch ('+k3+' Termine)')}
   return`Es passen nur ${k} Termine in die Zeit, du brauchst ${n}.${L.length?' Möglich: '+L.join(' oder ')+'.':' Bitte Zeiten, Dauer oder Pausen anpassen.'}`}
 const EBTZR='8:00 – 10:00 Uhr\n10:00 – 12:00 Uhr\n12:00 – 13:00 Uhr Mittagspause\n13:00 – 15:00 Uhr\n15:00 – 18:00 Uhr';
-const SUART=[['mandat','Mandatsurlaub gemäß § 74 (3) LBG'],['amt','Wahrnehmung amtlicher Termine i. S. d. § 25 (1) FrUrlV, soweit nicht privat veranlasst (amtliche Ladung ist beigefügt)'],['pfl','Erfüllung allgemeiner staatsbürgerlicher Pflichten gemäß § 29 (2) TV-L'],['p33','wichtige persönliche Gründe gemäß § 33 FrUrlV i. V. m. § 29 (1) und (3) TV-L'],['p34','wichtige persönliche Gründe gemäß § 34 FrUrlV i. V. m. § 29 (1) und (3) TV-L (Zuständigkeit Bezirksregierung)'],['sonst','Sonstiges (z. B. §§ 28, 29 FrUrlV)']];
+const SUART=[['mandat','Mandatsurlaub gemäß § 72 (3) LBG'],['amt','Wahrnehmung amtlicher Termine i. S. d. § 25 (1) FrUrlV, soweit nicht privat veranlasst (amtliche Ladung ist beigefügt)'],['pfl','Erfüllung allgemeiner staatsbürgerlicher Pflichten gemäß § 29 (2) TV-L'],['p33','wichtige persönliche Gründe gemäß § 33 FrUrlV i. V. m. § 29 (1) und (3) TV-L'],['p34','wichtige persönliche Gründe gemäß § 34 FrUrlV i. V. m. § 29 (1) und (3) TV-L (Zuständigkeit Bezirksregierung)'],['sonst','Sonstiges (z. B. §§ 28, 29 FrUrlV)']];
 const ZKW=[['mge','Mathe-G','Mathe-E'],['meg','Mathe-E','Mathe-G'],['ege','Englisch-G','Englisch-E'],['eeg','Englisch-E','Englisch-G']];
 function zwRows(d){return d.R.map((r,i)=>`<div class="fsrow zwrow"><button type="button" class="ghost brm" data-zwrm="${i}" aria-label="Zeile entfernen" title="Zeile entfernen">✕</button><input data-zwn="${i}" value="${esc(r.n)}" placeholder="Name" aria-label="Name" autocomplete="off"><input data-zwv="${i}" value="${esc(r.v)}" placeholder="Vorname" aria-label="Vorname" autocomplete="off"><select data-zww="${i}" aria-label="Wechsel">${ZKW.map(([k,a,b])=>`<option value="${k}"${r.w===k?' selected':''}>${a} → ${b}</option>`).join('')}</select></div>`).join('')+`<button type="button" class="ghost" data-zwadd="1" style="min-height:36px;padding:4px 12px">+ Kind hinzufügen</button>`}
 /* 17.12. spät: Schulabsentismus – BASS 12-51 Nr. 5 Ziff. 3; §§ 41, 43, 53, 126 SchulG NRW; §§ 31, 55, 111 OWiG. Bußgeldbehörde für die WFS (Hauptschule): Schulamt für die Landeshauptstadt Düsseldorf */
@@ -3442,11 +3442,11 @@ const omInz=d=>d.umf==='s'||!d.inz.length?'':`In dieser Zeit gilt: ${d.inz.map(k
 const FORMS={
  om:OMF,
  kpf:{l:'Einladung zur Klassenpflegschaft',d:'Brief an die Eltern mit Tagesordnung und Rückmeldung',
-  init:()=>({nr:'1',sj:sjahr(todayISO()),klasse:'',tag:'',zeit:'',raum:'',datum:todayISO(),top:[],extra:'',spf:true,spfzeit:'18:15',spfort:'in der Mensa',lk:'',lk2:'',sl:true,slname:FSL,bis:''}),
+  init:()=>({nr:'1',sj:sjahr(todayISO()),klasse:'',tag:'',zeit:'',raum:'',datum:todayISO(),top:[],extra:'',spf:true,spfzeit:'18:15',spfort:'in der Mensa',lk:'',lk2:'',vs:false,vsname:'',sl:true,slname:FSL,bis:''}),
   steps:[
-   {t:'Termin',f:[['nr','Sitzung','chips',{ch:[['1','1. Sitzung'],['2','2. Sitzung'],['3','3. Sitzung'],['4','4. Sitzung']]}],['klasse','Klasse','text',{req:1,ex:'z. B. 7b'}],['sj','Schuljahr','text',{req:1,ex:'z. B. 2026/27'}],['tag','Datum der Sitzung','date',{req:1}],['zeit','Uhrzeit','time',{req:1}],['raum','Raum','text',{ex:'z. B. 2.04'}],['datum','Datum des Schreibens','date',{req:1}]]},
+   {t:'Termin',f:[['nr','Sitzung','chips',{ch:[['1','1. Sitzung'],['2','2. Sitzung'],['3','3. Sitzung'],['4','4. Sitzung']]}],['klasse','Klasse','text',{req:1,ex:'z. B. 7b'}],['sj','Schuljahr','text',{req:1,ex:'z. B. 2026/27'}],['tag','Datum der Sitzung','date',{req:1,warn:d=>d.tag&&d.datum&&(dObj(d.tag)-dObj(d.datum))/864e5<7?'Weniger als sieben Tage bis zur Sitzung. Die Einladung muss mindestens sieben Tage vorher verschickt werden (§ 63 Abs. 1 SchulG).':''}],['zeit','Uhrzeit','time',{req:1}],['raum','Raum','text',{ex:'z. B. 2.04'}],['datum','Datum des Schreibens','date',{req:1}]]},
    {t:'Tagesordnung',f:[['top','Tagesordnung (antippen)','multi',{ch:KPFTOP.map(x=>[x,x]),hint:'Die ersten fünf Punkte sind die üblichen Punkte der Schule. Weitere Themen einfach dazu antippen.'}],['extra','Weitere Punkte (ein Punkt pro Zeile)','area',{ex:'z. B.\nKlassenfahrt\nPraktikum'}],['spf','Hinweis auf die Schulpflegschaftssitzung im Anschluss','chk'],['spfzeit','Uhrzeit der Schulpflegschaft','time',{show:d=>d.spf}],['spfort','Ort der Schulpflegschaft','text',{show:d=>d.spf,ex:'z. B. in der Mensa'}]]},
-   {t:'Absender',f:[['lk','Klassenleitung (Name)','text',{req:1,ex:'z. B. M. Mustermann'}],['lk2','2. Klassenleitung (Name)','text',{ex:'z. B. A. Beispiel'}],['sl','Unterschriftszeile für die Schulleitung','chk'],['slname','Name der Schulleitung','text',{show:d=>d.sl}],['bis','Rückmeldung bis','date',{qd:'tag'}]]}],
+   {t:'Absender',f:[['lk','Klassenleitung (Name)','text',{req:1,ex:'z. B. M. Mustermann'}],['lk2','2. Klassenleitung (Name)','text',{ex:'z. B. A. Beispiel'}],['sl','Unterschriftszeile für die Schulleitung','chk'],['slname','Name der Schulleitung','text',{show:d=>d.sl}],['vs','Unterschriftszeile für den Vorsitz der Klassenpflegschaft','chk'],['vsname','Name der/des Vorsitzenden','text',{show:d=>d.vs,ex:'z. B. Frau Beispiel',hint:'Laut § 63 Abs. 1 SchulG lädt die oder der Vorsitzende ein.'}],['bis','Rückmeldung bis','date',{qd:'tag'}]]}],
   out(d,m){
    const kl=H(v(opt0(d.klasse),'Klasse'),m),B=[],t=`Einladung zur ${esc(d.nr)}. Klassenpflegschaftssitzung`;
    B.push(`<h1 class="bt">${t}</h1>`);
@@ -3458,36 +3458,37 @@ const FORMS={
    if(d.spf)B.push(`<p>Die Schulpflegschaftssitzung findet im Anschluss an die Klassenpflegschaftssitzungen um ${H(v(uhr(d.spfzeit),'Uhrzeit'),m)} ${esc(opt0(d.spfort)||'in der Mensa')} statt.</p>`);
    B.push(`<p>Bitte geben Sie den unteren Abschnitt ${d.bis?'bis zum '+esc(dKurz(d.bis)):'möglichst bald'} ausgefüllt zurück. Wir freuen uns auf Ihr Kommen.</p>`);
    const kln=[d.lk,d.lk2].map(opt0).filter(Boolean);
-   B.push(`<p>Mit freundlichen Grüßen</p>${fSigs([...(d.sl?[['',esc(opt0(d.slname)||'')+' · Schulleitung']]:[]),...(kln.length?kln:[H(v('','Klassenleitung'),m)]).map(n=>['',`${n} · Klassenleitung ${kl}`])])}`);
+   B.push(`<p>Mit freundlichen Grüßen</p>${fSigs([...(d.vs?[['',(opt0(d.vsname)?esc(opt0(d.vsname))+' · ':'')+'Vorsitz der Klassenpflegschaft']]:[]),...(d.sl?[['',esc(opt0(d.slname)||'')+' · Schulleitung']]:[]),...(kln.length?kln:[H(v('','Klassenleitung'),m)]).map(n=>['',`${n} · Klassenleitung ${kl}`])])}`);
    const sl=fSlip('RÜCKMELDUNG',`<p><b>${esc(d.nr)}. Klassenpflegschaftssitzung der Klasse ${kl} am ${H(v(dNum(d.tag),'Datum'),m)}</b></p>${fSigs([['','Vor- und Nachname des Kindes'],['','Vor- und Nachname der/des Erziehungsberechtigten']],'ss')}<div style="margin-top:4mm"><div class="cb"><i></i>Ich nehme an der Klassenpflegschaftssitzung teil.</div><div class="cb"><i></i>Ich nehme nicht an der Klassenpflegschaftssitzung teil.</div></div>${fSigs([['','Ort, Datum'],['','Unterschrift',1]],'ss')}`);
    return{t,B,sl,datum:d.datum}}},
 
  nv:{l:'Nichtversetzung',d:'Benachrichtigung der Eltern durch die Schulleitung, mit Rückantwort',next:['klasse','konf','np','ber','bt','bz','anheim','slname','rolle','datum'],
-  init:()=>({kind:'',kg:'k',klasse:'',konf:'',anr:'eltern',anrName:'',adrn:'',adrs:'',adro:'',np:'nein',npan:true,npf:'',nps:'',npz:'08:00',npm:'',npbis:'',nplk:'',ber:true,bt:'',bz:'',anheim:true,slname:FSL,rolle:'Schulleitung',datum:todayISO()}),
+  init:()=>({kind:'',kg:'k',klasse:'',konf:'',anr:'eltern',anrName:'',adrn:'',adrs:'',adro:'',np:'nein',npan:true,npf:'',npt:'sm',npp:false,nps:'',npz:'08:00',npm:'',npbis:'',ber:true,bt:'',bz:'',anheim:true,slname:FSL,rolle:'Schulleitung',datum:todayISO()}),
   steps:[
    {t:'Kind',f:[['kind','Vor- und Nachname des Kindes','text',{req:1,ex:'z. B. M. Mustermann'}],['kg','Das Kind ist','chips',{ch:[['t','Tochter'],['s','Sohn'],['k','ohne Angabe']]}],['klasse','Klasse','text',{req:1,ex:'z. B. 8c'}],['konf','Datum der Versetzungskonferenz','date',{req:1}]]},
    {t:'Anrede',f:[['anr','Anrede','chips',{ch:[['eltern','Sehr geehrte Eltern …'],['frau','Frau …'],['herr','Herr …'],['fh','Frau und Herrn …'],['fam','Familie …']]}],['anrName','Nachname','text',{show:d=>d.anr!=='eltern',req:1,ex:'z. B. Mustermann'}],['adrn','Empfänger (Fensterumschlag)','text',{ex:'z. B. Familie Mustermann'}],['adrs','Straße und Hausnummer','text',{ex:'z. B. Musterweg 1'}],['adro','PLZ und Ort','text',{ex:'z. B. 40472 Düsseldorf'}]]},
-   {t:'Nachprüfung & Gespräch',f:[['np','Nachprüfung','chips',{ch:[['ja','ist möglich'],['nein','ist nicht möglich']]}],['npan','Anlage „Zulassung zur Nachprüfung“ mit Rückmeldung beilegen','chk',{show:d=>d.np==='ja'}],['npf','Fach / Fächer der Nachprüfung','text',{show:d=>d.np==='ja'&&d.npan,req:1,ex:'z. B. Mathematik'}],['nps','Schriftliche Nachprüfung am','date',{show:d=>d.np==='ja'&&d.npan}],['npz','Uhrzeit der schriftlichen Nachprüfung','time',{show:d=>d.np==='ja'&&d.npan}],['npm','Mündliche Nachprüfung am','date',{show:d=>d.np==='ja'&&d.npan,hint:'Die genaue Uhrzeit der mündlichen Prüfung wird nachgereicht.'}],['npbis','Rückmeldung zur Nachprüfung bis','date',{qd:'nps',show:d=>d.np==='ja'&&d.npan}],['nplk','Klassenleitung (unterschreibt die Anlage)','text',{show:d=>d.np==='ja'&&d.npan,ex:'z. B. M. Mustermann'}],['ber','Beratungsgespräch anbieten','chk'],['bt','Datum des Gesprächs','date',{show:d=>d.ber}],['bz','Uhrzeit','time',{show:d=>d.ber}],['anheim','Anheimstellen: am letzten Schultag nicht am Unterricht teilnehmen','chk']]},
+   {t:'Nachprüfung & Gespräch',f:[['np','Nachprüfung','chips',{ch:[['ja','ist möglich'],['nein','ist nicht möglich']],warn:d=>d.np==='ja'&&/^[56](\D|$)/.test(String(d.klasse||'').trim())?'Eine Nachprüfung gibt es erst ab Klasse 7 (§ 23 APO-S I).':''}],['npan','Anlage „Zulassung zur Nachprüfung“ mit Rückmeldung beilegen','chk',{show:d=>d.np==='ja'}],['npf','Mögliche Fächer (mit Komma trennen)','text',{show:d=>d.np==='ja'&&d.npan,req:1,ex:'z. B. Mathematik',hint:'Geprüft wird nur in einem Fach. Bei mehreren möglichen Fächern wählt das Kind (§ 23 APO-S I).'}],['npt','Prüfungsteile','chips',{show:d=>d.np==='ja'&&d.npan,ch:[['sm','schriftlich und mündlich'],['m','nur mündlich']],hint:'Schriftlich nur in Fächern mit Klassenarbeiten. Die Nachprüfung liegt in der letzten Woche vor Unterrichtsbeginn.'}],['npp','Mit praktischem Prüfungsteil','chk',{show:d=>d.np==='ja'&&d.npan}],['nps','Schriftliche Nachprüfung am','date',{show:d=>d.np==='ja'&&d.npan&&d.npt!=='m'}],['npz','Uhrzeit der schriftlichen Nachprüfung','time',{show:d=>d.np==='ja'&&d.npan&&d.npt!=='m'}],['npm','Mündliche Nachprüfung am','date',{show:d=>d.np==='ja'&&d.npan,hint:'Die genaue Uhrzeit der mündlichen Prüfung wird nachgereicht.'}],['npbis','Anmeldeschluss für die Nachprüfung','date',{show:d=>d.np==='ja'&&d.npan}],['ber','Beratungsgespräch anbieten','chk'],['bt','Datum des Gesprächs','date',{show:d=>d.ber}],['bz','Uhrzeit','time',{show:d=>d.ber}],['anheim','Hinweis: Nach der Zeugnisausgabe ist die Teilnahme am Unterricht freigestellt','chk']]},
    {t:'Absender',f:[['slname','Name','text',{req:1}],['rolle','Funktion','text',{ex:'z. B. Schulleitung'}],['datum','Datum des Schreibens','date',{req:1}]]}],
   out(d,m){
    const K=FKIND[d.kg]||FKIND.k,nm=H(v(opt0(d.kind),'Name des Kindes'),m),B=[],t='Benachrichtigung über Nichtversetzung';
    const an=d.anr==='eltern'?'Sehr geehrte Eltern,<br>sehr geehrte Erziehungsberechtigte,':`${d.anr==='fh'?'Sehr geehrte Frau '+H(v(opt0(d.anrName),'Nachname'),m)+',<br>sehr geehrter Herr':d.anr==='herr'?'Sehr geehrter Herr':d.anr==='frau'?'Sehr geehrte Frau':'Sehr geehrte Familie'} ${H(v(opt0(d.anrName),'Nachname'),m)},`;
    B.push(`<h1 class="bt">${t}</h1>`);B.push(`<p>${an}</p>`);
-   B.push(`<p>bedauerlicherweise muss ich Ihnen mitteilen, dass ${K.n} <b>${nm}</b>, Klasse ${H(v(opt0(d.klasse),'Klasse'),m)}, aufgrund des Beschlusses der Versetzungskonferenz vom ${H(v(dNum(d.konf),'Datum der Konferenz'),m)} nicht in die nächsthöhere Klasse versetzt werden kann.</p>`);
+   B.push(`<p>leider muss ich Ihnen mitteilen, dass ${K.n} <b>${nm}</b>, Klasse ${H(v(opt0(d.klasse),'Klasse'),m)}, aufgrund des Beschlusses der Versetzungskonferenz vom ${H(v(dNum(d.konf),'Datum der Konferenz'),m)} nicht in die nächsthöhere Klasse versetzt werden kann.</p>`);
    B.push(d.np==='ja'?`<p><b>Eine Nachprüfung ist möglich.</b> In der Anlage überreiche ich Ihnen die Mitteilung über die Zulassung zur Nachprüfung.</p>`:`<p><b>Eine Nachprüfung ist nicht möglich.</b></p>`);
    if(d.ber)B.push(d.bt?`<p>Ich biete Ihnen ein persönliches oder telefonisches Beratungsgespräch am ${esc(dLang(d.bt))}${d.bz?' um '+esc(uhr(d.bz)):''} an.</p>`:`<p>Ich biete Ihnen ein persönliches oder telefonisches Beratungsgespräch an. Bitte vereinbaren Sie dazu einen Termin über das Sekretariat (Telefon 0211.89-92881).</p>`);
-   if(d.anheim)B.push(`<p>Ich stelle Ihnen anheim, dass ${K.n} am letzten Schultag nicht am Unterricht teilnimmt.</p>`);
+   if(d.anheim)B.push(`<p>Nach der Zeugnisausgabe ist ${({t:'Ihrer Tochter',s:'Ihrem Sohn'})[d.kg]||'Ihrem Kind'} die Teilnahme am Unterricht bis zu den Sommerferien freigestellt.</p>`);
    B.push(`<p>Mit freundlichen Grüßen</p>${fSigs([['',`${H(v(opt0(d.slname),'Name'),m)}${opt0(d.rolle)?' · '+esc(opt0(d.rolle)):''}`]])}`);
+   B.push(`<p style="font-size:8.5pt;line-height:1.35;margin-top:4mm">Gegen die Entscheidung, die Schülerin oder den Schüler nicht zu versetzen, kann innerhalb eines Monats nach Bekanntgabe des Zeugnisses Widerspruch erhoben werden. Der Widerspruch ist bei der Wilhelm-Ferdinand-Schüßler-Tagesschule, Rather\u00a0Kreuzweg\u00a021, 40472\u00a0Düsseldorf, zu erheben.</p>`);
    const sl=fSlip('RÜCKANTWORT',`<p>Ich habe Ihre Nachricht, dass ${K.p} <b>${nm}</b> laut Beschluss der Versetzungskonferenz vom ${H(v(dNum(d.konf),'Datum der Konferenz'),m)} nicht versetzt werden kann, erhalten.</p>${fSigs([['','Ort, Datum'],['','Unterschrift der/des Erziehungsberechtigten',1]],'ss')}`);
    return{t,B,sl,datum:d.datum,adr:[d.adrn,d.adrs,d.adro].map(opt0).filter(Boolean)}},
-  out2(d,m){if(d.np!=='ja'||!d.npan)return null;const K=FKIND[d.kg]||FKIND.k,nm=H(v(opt0(d.kind),'Name des Kindes'),m),B=[],t='Zulassung zur Nachprüfung';
+  out2(d,m){if(d.np!=='ja'||!d.npan)return null;const NF=String(d.npf||'').split(/\s*(?:[,;\n\/]|\sund\s|\soder\s)\s*/).map(x=>x.trim()).filter(Boolean),K=FKIND[d.kg]||FKIND.k,nm=H(v(opt0(d.kind),'Name des Kindes'),m),B=[],t='Zulassung zur Nachprüfung';
    B.push(`<p class="fsub" style="margin:0 0 1mm">Anlage zur Benachrichtigung über die Nichtversetzung</p><h1 class="bt">${t}</h1>`);
    B.push(`<p>Sehr geehrte Eltern,<br>sehr geehrte Erziehungsberechtigte,</p>`);
-   B.push(`<p>${K.n} <b>${nm}</b>, Klasse ${H(v(opt0(d.klasse),'Klasse'),m)}, hat die Möglichkeit, in folgendem Fach bzw. folgenden Fächern eine Nachprüfung abzulegen:</p><p class="fbox" style="font-weight:700">${H(v(opt0(d.npf),'Fach'),m)}</p>`);
-   B.push(`<p>Die <b>schriftliche Nachprüfung</b> findet am ${H(v(dLang(d.nps),'Datum'),m)}${d.npz?' um '+esc(uhr(d.npz)):''} statt.</p>`);
-   B.push(`<p>Die <b>mündliche Nachprüfung</b> findet am ${H(v(dLang(d.npm),'Datum'),m)} statt. Die genaue Uhrzeit wird Ihnen noch mitgeteilt.</p>`);
-   B.push(`<p>Bitte geben Sie den unteren Abschnitt ${d.npbis?'bis zum '+esc(dKurz(d.npbis)):'möglichst bald'} ausgefüllt zurück.</p>`);
-   B.push(`<p>Mit freundlichen Grüßen</p>${fSigs([['',`${H(v(opt0(d.nplk),'Name'),m)} · Klassenleitung`]])}`);
+   B.push(`<p>${K.n} <b>${nm}</b>, Klasse ${H(v(opt0(d.klasse),'Klasse'),m)}, wird zur Nachprüfung zugelassen. Die Nachprüfung ist ${NF.length>1?'in <b>einem</b> der folgenden Fächer':'in folgendem Fach'} möglich:</p><p class="fbox" style="font-weight:700">${NF.length?NF.map(esc).join(' · '):H(v('','Fach'),m)}</p>${NF.length>1?`<p>${K.n} wählt das Fach selbst.</p>`:''}`);
+   if(d.npt!=='m')B.push(`<p>Die <b>schriftliche Nachprüfung</b> findet am ${H(v(dLang(d.nps),'Datum'),m)}${d.npz?' um '+esc(uhr(d.npz)):''} statt.</p>`);
+   B.push(`<p>Die <b>mündliche${d.npp?' und praktische':''} Nachprüfung</b> findet am ${H(v(dLang(d.npm),'Datum'),m)} statt. Die genaue Uhrzeit wird Ihnen noch mitgeteilt.</p>`);
+   B.push(`<p>${d.npbis?`<b>Anmeldeschluss ist der ${esc(dLang(d.npbis))}.</b> Bitte geben Sie den unteren Abschnitt bis dahin ausgefüllt zurück.`:'Bitte geben Sie den unteren Abschnitt möglichst bald ausgefüllt zurück.'}</p>`);
+   B.push(`<p>Mit freundlichen Grüßen</p>${fSigs([['',`${H(v(opt0(d.slname),'Name'),m)}${opt0(d.rolle)?' · '+esc(opt0(d.rolle)):''}`]])}`);
    const sl=fSlip('RÜCKMELDUNG NACHPRÜFUNG',`${fSigs([[nm,'Name des Kindes'],[H(v(opt0(d.klasse),'Klasse'),m),'Klasse']],'ss')}<div style="margin-top:4mm"><div class="cb"><i></i>${K.p==='mein Kind'?'Mein Kind':K.p==='meine Tochter'?'Meine Tochter':'Mein Sohn'} macht keine Nachprüfung.</div><div class="cb"><i></i>${K.p==='mein Kind'?'Mein Kind':K.p==='meine Tochter'?'Meine Tochter':'Mein Sohn'} macht eine Nachprüfung im Fach ______________.</div></div>${fSigs([['','Ort, Datum'],['','Unterschrift der/des Erziehungsberechtigten',1]],'ss')}`);
    return{t,B,sl,datum:d.datum}}},
 
@@ -3574,7 +3575,7 @@ const FORMS={
   steps:[
    {t:'Kind',f:[['kind','Vor- und Nachname des Kindes','text',{req:1,ex:'z. B. M. Mustermann'}],['kg','Das Kind ist','chips',{ch:[['t','Tochter'],['s','Sohn'],['k','ohne Angabe']]}],['klasse','Klasse','text',{req:1,ex:'z. B. 8c'}]]},
    {t:'Anrede',f:[['anr','Anrede','chips',{ch:[['eltern','Sehr geehrte Eltern …'],['frau','Frau …'],['herr','Herr …'],['fh','Frau und Herrn …'],['fam','Familie …']]}],['anrName','Nachname','text',{show:d=>d.anr!=='eltern',req:1,ex:'z. B. Mustermann'}],['adrn','Empfänger (Fensterumschlag)','text',{ex:'z. B. Familie Mustermann'}],['adrs','Straße und Hausnummer','text',{ex:'z. B. Musterweg 1'}],['adro','PLZ und Ort','text',{ex:'z. B. 40472 Düsseldorf'}]]},
-   {t:'Vorfall',f:[['tag','Datum des Vorfalls','date',{}],['sv','Was ist passiert? (in ganzen Sätzen)','area',{req:1,rows:7,ex:'z. B. M. ist erneut ohne Englischheft erschienen. Als die Lehrkraft darauf hinwies, beleidigte M. sie vor der Klasse.',hint:'Sachlich beschreiben: was, wann, wo, wer war beteiligt. Keine Wertungen.'}],['ein','Hat das Kind Einsicht gezeigt?','chips',{ch:[['mit','mit Einsicht'],['ohne','ohne Einsicht']],hint:'„Ohne Einsicht“ ergänzt die Begründung um „der mangelnden Einsicht“.'}],['vorb','Satz „Weitere Maßnahmen nach § 53 SchulG behalte ich mir vor.“ (bei zwei Klassenleitungen: „behalten wir uns vor“)','chk'],['ruck','Rückmeldeabschnitt zur Kenntnisnahme anhängen','chk']]},
+   {t:'Vorfall',f:[['tag','Datum des Vorfalls','date',{}],['sv','Was ist passiert? (in ganzen Sätzen)','area',{req:1,rows:7,ex:'z. B. M. ist erneut ohne Englischheft erschienen. Als die Lehrkraft darauf hinwies, beleidigte M. sie vor der Klasse.',hint:'Sachlich beschreiben: was, wann, wo, wer war beteiligt. Keine Wertungen.'}],['ein','Hat das Kind Einsicht gezeigt?','chips',{ch:[['mit','mit Einsicht'],['ohne','ohne Einsicht']],hint:'„Ohne Einsicht“ ergänzt die Begründung um „und keine Einsicht gezeigt“.'}],['vorb','Satz „Weitere Maßnahmen nach § 53 SchulG behalte ich mir vor.“ (bei zwei Klassenleitungen: „behalten wir uns vor“)','chk'],['ruck','Rückmeldeabschnitt zur Kenntnisnahme anhängen','chk']]},
    {t:'Absender',f:[['rolle','Funktion','chips',{ch:[['Klassenleitung','Klassenleitung'],['Fachlehrkraft','Fachlehrkraft'],['Schulleitung','Schulleitung']]}],['absn','Name','text',{req:1,ex:'z. B. M. Mustermann'}],['absn2','2. Klassenleitung (Name)','text',{show:d=>d.rolle==='Klassenleitung',ex:'z. B. A. Beispiel'}],['datum','Datum des Schreibens','date',{req:1}]]}],
   out(d,m){
    const K=FKIND[d.kg]||FKIND.k,nm=H(v(opt0(d.kind),'Name des Kindes'),m),B=[],t='Schriftliche Missbilligung',W=d.rolle==='Klassenleitung'&&!!opt0(d.absn2);
@@ -3585,7 +3586,7 @@ const FORMS={
     const sv=opt0(d.sv)?d.sv.trim():'',CH=sv.length>1500?mbChunks(sv):[sv];
     if(!sv)B.push(`<p class="fbox mbx">${H(v('','Sachverhalt'),m)}</p>`);
     else CH.forEach((x,i)=>B.push(`<p class="fbox mbx${CH.length>1?' mbc'+(i?' mbn':'')+(i<CH.length-1?' mbo':''):''}">${esc(x).replace(/\n+/g,'<br>')}</p>`))}
-   B.push(`<p>Aufgrund der Schwere des Fehlverhaltens${d.ein==='ohne'?', der mangelnden Einsicht':''} und aus generalpräventiven Gründen ${W?'erteilen wir':'erteile ich'} hiermit ${nm} als erzieherische Einwirkung gemäß § 53 Abs. 2 SchulG NRW eine <b>schriftliche Missbilligung</b>.${d.vorb?(W?' Weitere Maßnahmen nach § 53 SchulG behalten wir uns vor.':' Weitere Maßnahmen nach § 53 SchulG behalte ich mir vor.'):''}</p>`);
+   B.push(`<p>Mit diesem Verhalten hat ${nm} gegen die Pflichten aus § 42 Abs. 3 SchulG NRW verstoßen${d.ein==='ohne'?' und keine Einsicht gezeigt':''}. ${W?'Wir erteilen':'Ich erteile'} ${nm} deshalb als erzieherische Einwirkung nach § 53 Abs. 2 SchulG NRW eine <b>schriftliche Missbilligung</b>.${d.vorb?(W?' Weitere Maßnahmen nach § 53 SchulG behalten wir uns vor.':' Weitere Maßnahmen nach § 53 SchulG behalte ich mir vor.'):''}</p>`);
    {const rz=`${esc(d.rolle||'Klassenleitung')}${d.rolle==='Klassenleitung'&&opt0(d.klasse)?' '+esc(opt0(d.klasse)):''}`;B.push(`<p>Mit freundlichen Grüßen</p>${fSigs([['',`${H(v(opt0(d.absn),'Name'),m)} · ${rz}`],...(W?[['',`${esc(opt0(d.absn2))} · ${rz}`]]:[])])}`)}
    const sl=d.ruck?fSlip('KENNTNISNAHME',`<p>Ich habe die schriftliche Missbilligung für <b>${nm}</b>, Klasse ${H(v(opt0(d.klasse),'Klasse'),m)}, vom ${esc(dNum(d.datum))} zur Kenntnis genommen.</p>${fSigs([['','Ort, Datum'],['','Unterschrift der/des Erziehungsberechtigten',1]],'ss')}`):'';
    return{t,B,sl,datum:d.datum,adr:[d.adrn,d.adrs,d.adro].map(opt0).filter(Boolean)}}},
@@ -3598,7 +3599,7 @@ const FORMS={
    {t:'Weitere Angaben',f:[['bisher','Ich habe im laufenden Kalenderjahr schon Sonderurlaub erhalten','chk'],['tage','Anzahl der Tage (ohne Mandatsurlaub)','num',{show:d=>d.bisher,ex:'z. B. 2'}],['fort','Falls nach § 33 FrUrlV nicht möglich: Sonderurlaub nach § 34 FrUrlV ohne Besoldung/Entgelt','chk'],['begr','Weitere Begründung','area',{rows:3,ex:'z. B. Die Feier findet in Polen statt, die Anreise dauert einen Tag.'}],['sb','Hinweis Schwerbehinderung','chips',{ch:[['nein','kein Hinweis'],['sb','schwerbehinderter Mensch'],['gl','gleichgestellt']]}],['rs','Seite 2 „Genehmigung“ mitdrucken','chk'],['datum','Datum des Antrags','date',{req:1}]]}],
   out(d,m){
    const B=[],t='Antrag auf Genehmigung von Sonderurlaub bzw. Arbeitsbefreiung',zr=d.von?(dNum(d.von)+(d.bis&&d.bis!==d.von?' bis '+dNum(d.bis):'')+(opt0(d.zeitx)?', '+String(d.zeitx).trim():'')):'';
-   B.push(`<h1 class="bt" style="font-size:17pt">${t}</h1><p class="fsub" style="text-transform:none;letter-spacing:0">(§§ 25, 33/34 FrUrlV; § 29 TV-L; § 74 LBG) · in doppelter Ausfertigung einreichen${d.rs?' · Seite 1/2':''}</p>`);
+   B.push(`<h1 class="bt" style="font-size:17pt">${t}</h1><p class="fsub" style="text-transform:none;letter-spacing:0">(§§ 25, 33/34 FrUrlV; § 29 TV-L; § 72 LBG) · in doppelter Ausfertigung einreichen${d.rs?' · Seite 1/2':''}</p>`);
    B.push(fxT([fxRow('1.5fr 1.3fr 1fr',[['Vor- und Zuname der Lehrkraft',H(v(opt0(d.name),'Name'),m)],['Dienst- / Amtsbezeichnung',esc(opt0(d.amt))],['Schulform',esc(opt0(d.sf))]]),
      fxRow('1.5fr 1fr',[['Anschrift der Schule','Wilhelm-Ferdinand-Schüßler-Tagesschule, Rather Kreuzweg 21, 40472 Düsseldorf'],['Aktenzeichen (Dez. / Kennz. / PA-Nr.)',esc(opt0(d.akz))]]),
      fxRow('1fr',[['Antrag an (auf dem Dienstweg)',`<span class="xbs">${xbx(d.an==='sl','die Schulleitung')}${xbx(d.an==='sa','das Schulamt')}${xbx(d.an==='br','die Bezirksregierung, Dezernat 47.'+(d.an==='br'&&opt0(d.dez)?opt0(d.dez):'___')+', Postfach 30 08 65, 40408 Düsseldorf')}</span>`]]),
@@ -3618,7 +3619,7 @@ const FORMS={
    B.push(`<h1 class="bt" style="font-size:17pt">Antrag auf Genehmigung von Sonderurlaub bzw. Arbeitsbefreiung</h1><p class="fsub" style="text-transform:none;letter-spacing:0">Seite 2/2 · wird von der Genehmigungsbehörde ausgefüllt</p>`);
    B.push(fxT([fxRow('1.4fr 1fr',[['Genehmigungsbehörde (Stempel)','&nbsp;<br>&nbsp;<br>&nbsp;'],['Ort, Datum','&nbsp;']])]));
    B.push(`<p>Sehr geehrte(r) Frau / Herr ${opt0(d.name)?esc(opt0(d.name)):'______________________'},</p>`);
-   B.push(`<div class="xbl suw"><div>${xbx(false,'Aufgrund Ihres Antrags (Seite 1/2) gewähre ich Ihnen für die Zeit / den Zeitraum ______________________ Urlaub gemäß')}</div>${['§ 74 (3) LBG bzw. § 29 (2) TV-L als Mandatsträger','§ 25 (1) FrUrlV bzw. § 29 (2) TV-L zur Wahrnehmung amtlicher Termine','§ 33 FrUrlV bzw. § 29 (1) TV-L aus wichtigen persönlichen Anlässen','§ 33 FrUrlV bzw. § 29 (3) Satz 1 TV-L aus einem sonstigen dringenden Fall','§ 34 FrUrlV bzw. § 29 (3) Satz 2 TV-L unter Fortfall der Besoldung / des Entgelts','__________________________________________'].map(x=>`<div style="margin-left:8mm">${xbx(false,x)}</div>`).join('')}<div>${xbx(false,'Die Genehmigung erfolgt mit der Auflage:')}<br>&nbsp;</div><div>${xbx(false,'Der Antrag (Seite 1/2) kann nicht bearbeitet werden, da er nicht ordnungsgemäß ausgefüllt vorgelegt wurde (fehlende Angaben / Anlagen).')}</div><div>${xbx(false,'Ihrem Antrag kann leider nicht entsprochen werden.')}<br>Begründung:<br>&nbsp;<br>&nbsp;</div></div>`);
+   B.push(`<div class="xbl suw"><div>${xbx(false,'Aufgrund Ihres Antrags (Seite 1/2) gewähre ich Ihnen für die Zeit / den Zeitraum ______________________ Urlaub gemäß')}</div>${['§ 72 (3) LBG bzw. § 29 (2) TV-L als Mandatsträger','§ 25 (1) FrUrlV bzw. § 29 (2) TV-L zur Wahrnehmung amtlicher Termine','§ 33 FrUrlV bzw. § 29 (1) TV-L aus wichtigen persönlichen Anlässen','§ 33 FrUrlV bzw. § 29 (3) Satz 1 TV-L aus einem sonstigen dringenden Fall','§ 34 FrUrlV bzw. § 29 (3) Satz 2 TV-L unter Fortfall der Besoldung / des Entgelts','__________________________________________'].map(x=>`<div style="margin-left:8mm">${xbx(false,x)}</div>`).join('')}<div>${xbx(false,'Die Genehmigung erfolgt mit der Auflage:')}<br>&nbsp;</div><div>${xbx(false,'Der Antrag (Seite 1/2) kann nicht bearbeitet werden, da er nicht ordnungsgemäß ausgefüllt vorgelegt wurde (fehlende Angaben / Anlagen).')}</div><div>${xbx(false,'Ihrem Antrag kann leider nicht entsprochen werden.')}<br>Begründung:<br>&nbsp;<br>&nbsp;</div></div>`);
    B.push(`<p>Mit freundlichen Grüßen</p>${fSigs([['','Schule / ZfsL'],['','Im Auftrag · Bezirksregierung Düsseldorf']])}`);
    return{t,B,sl:'',datum:d.datum}}},
 
@@ -3831,9 +3832,9 @@ const FORMS={
 const FPR=['pan','peg','pfk','pkp','pkt','plk','pnp','pzk'];let foPR=false;
 const PRNOTE=[['1','sehr gut (1)'],['2','gut (2)'],['3','befriedigend (3)'],['4','ausreichend (4)'],['5','mangelhaft (5)'],['6','ungenügend (6)']];
 const prNW=x=>(PRNOTE.find(n=>n[0]===x)||['',''])[1];
-const prAbT=r=>r.ab==='k'?'':r.ab==='m'?`${+r.ja||0} : ${+r.ne||0} : ${+r.en||0}`:'einstimmig';
+const prAbT=(r,no)=>r.ab==='k'?'':r.ab==='m'?(no?`${+r.ja||0} dafür, ${+r.ne||0} dagegen`:`${+r.ja||0} : ${+r.ne||0} : ${+r.en||0}`):'einstimmig';
 const prTag=(c,x)=>`<span class="zpt ${c}">${x}</span>`;
-const prAbS=r=>`<span class="zpa">${prAbT(r)}</span>`;
+const prAbS=(r,no)=>`<span class="zpa">${prAbT(r,no)}</span>`;
 const prL=n=>`<div class="prl">${'<i></i>'.repeat(n)}</div>`;
 const prJ=n=>{const m=/^(\d{1,2})/.exec(String(n||'').trim());return m?+m[1]:null};
 const prHdr=(cols,h)=>`<div class="prr prh" style="grid-template-columns:${cols}">${h.map(x=>`<span${/ß/.test(x)?' style="text-transform:none"':''}>${esc(x)}</span>`).join('')}</div>`;
@@ -3869,7 +3870,7 @@ const prF=k=>FORMS[fo.id].steps.flatMap(s=>s.f).find(f=>f[0]===k)[3];
 function prCell(k,i,c,r,d){const a=`data-rk="${k}" data-ri="${i}" data-rc="${c.k}"`,ch=c.chf?c.chf(r,d):c.ch;
   if(c.t==='chips')return`<div class="w"><span class="flab">${esc(c.l)}</span><div class="chips">${ch.map(([x,y])=>`<button type="button" ${a} data-rv="${esc(x)}" aria-pressed="${r[c.k]===x}">${esc(y)}</button>`).join('')}</div></div>`;
   if(c.t==='mch')return`<div class="w"><span class="flab">${esc(c.l)} <small>(mehrere möglich)</small></span><div class="chips">${ch.map(([x,y])=>`<button type="button" ${a} data-rm="${esc(x)}" aria-pressed="${(r[c.k]||[]).includes(x)}">${esc(y)}</button>`).join('')}</div></div>`;
-  if(c.t==='abst')return`<div class="w"><span class="flab">Abstimmung</span><div class="chips prab"><button type="button" ${a} data-rv="e" aria-pressed="${r.ab!=='m'&&r.ab!=='k'}">einstimmig</button><button type="button" ${a} data-rv="m" aria-pressed="${r.ab==='m'}">Stimmen eintragen</button><button type="button" ${a} data-rv="k" aria-pressed="${r.ab==='k'}">keine Abstimmung</button>${r.ab==='m'?['ja','ne','en'].map((x,j)=>`<label class="prst"><span>${['dafür','dagegen','Enthaltung'][j]}</span><input data-rk="${k}" data-ri="${i}" data-rc="${x}" type="number" min="0" inputmode="numeric" value="${esc(r[x]||'')}"></label>`).join(''):''}</div></div>`;
+  if(c.t==='abst')return`<div class="w"><span class="flab">Abstimmung</span><div class="chips prab"><button type="button" ${a} data-rv="e" aria-pressed="${r.ab!=='m'&&r.ab!=='k'}">einstimmig</button><button type="button" ${a} data-rv="m" aria-pressed="${r.ab==='m'}">Stimmen eintragen</button><button type="button" ${a} data-rv="k" aria-pressed="${r.ab==='k'}">keine Abstimmung</button>${r.ab==='m'?(c.noen&&c.noen(r,d)?['ja','ne']:['ja','ne','en']).map((x,j)=>`<label class="prst"><span>${['dafür','dagegen','Enthaltung'][j]}</span><input data-rk="${k}" data-ri="${i}" data-rc="${x}" type="number" min="0" inputmode="numeric" value="${esc(r[x]||'')}"></label>`).join(''):''}</div></div>`;
   if(c.t==='area')return`<label class="w"><span>${esc(c.l)}${c.opt?' <small>(optional)</small>':''}</span><textarea ${a} rows="${c.rows||3}" placeholder="${esc(c.ex||'')}">${esc(r[c.k]||'')}</textarea></label>`;
   return`<label class="${c.w?'w':''}"><span>${esc(c.l)}${c.opt?' <small>(optional)</small>':''}</span><input ${a} type="${c.t==='date'?'date':'text'}" value="${esc(r[c.k]||'')}" placeholder="${esc(c.ex||'')}" autocomplete="off"></label>`}
 function prRows(k,d){const o=prF(k),R=d[k];
@@ -3878,7 +3879,7 @@ function prRows(k,d){const o=prF(k),R=d[k];
 const prNew=(k,d)=>Object.assign({ab:'e'},prF(k).init?prF(k).init(d):{});
 function prRe(k,d,focus){const el=$('prw_'+k);if(el)el.innerHTML=prRows(k,d);foprev();if(focus&&el){const x=el.querySelectorAll('.prow');const l=x[x.length-1];const y=l&&l.querySelector('input,textarea');y&&y.focus()}}
 /* Beschlusslisten */
-const ZKB={ende:[['nv','nicht versetzt'],['np','Nachprüfung'],['vb','versetzt durch Beschluss'],['fw','freiwillige Wiederholung'],['ab','Abschluss erreicht'],['ke','Abschluss nicht erreicht'],['sf','Schulformwechsel'],['so','Sonstiges']],
+const ZKB={ende:[['nv','nicht versetzt'],['np','Nachprüfung'],['vb','versetzt durch Beschluss'],['fw','freiwillige Wiederholung'],['ab','Abschluss erreicht'],['ke','angestrebter Abschluss nicht erreicht'],['sf','Schulformwechsel'],['so','Sonstiges']],
  hj:[['vg','Versetzung gefährdet'],['ag','Abschluss gefährdet'],['sf','Schulformwechsel'],['so','Sonstiges']]};
 const ZKBC={nv:'r',np:'o',vb:'g',fw:'b',ab:'g',ke:'r',sf:'b',so:'b',vg:'o',ag:'o'};
 const ZKA=[['esa','Erster Schulabschluss (Hauptschulabschluss)'],['eesa','Erweiterter Erster Schulabschluss (HSA nach Klasse 10)'],['msa','Mittlerer Schulabschluss (FOR)'],['msaq','Mittlerer Schulabschluss mit Qualifikation (FOR-Q)']];
@@ -3889,19 +3890,19 @@ const zkHJ=d=>d.art==='hj'?'1. Halbjahr':'2. Halbjahr';
 function zkFolge(r,d){const j=prJ(d.klasse),nk=opt0(r.z);
   switch(r.b){case'nv':return`wiederholt Klasse ${j||'…'}${nk?` (neue Klasse ${nk})`:''}`;case'fw':return`wiederholt freiwillig Klasse ${j||'…'}${nk?` (neue Klasse ${nk})`:''}`;
    case'vb':return`versetzt in Klasse ${nk||(j?j+1:'…')}`;case'np':return`Fach ${opt0(r.f)||'…'}; bei Bestehen Klasse ${nk||(j?j+1:'…')}`;
-   case'ab':return esc((ZKA.find(a=>a[0]===r.a)||['','Abschluss: bitte antippen'])[1]);case'ke':return'Abgang ohne Abschluss';
+   case'ab':return esc((ZKA.find(a=>a[0]===r.a)||['','Abschluss: bitte antippen'])[1]);case'ke':return'';
    case'sf':return`Wechsel ${opt0(r.z)?'nach/zu '+opt0(r.z):'der Schulform'}`;case'vg':case'ag':return opt0(r.f)?`Fächer: ${opt0(r.f)}`:'';default:return''}}
 Object.assign(FORMS,{
  pzk:{l:'Zeugniskonferenz',d:'Versetzung, Abschlüsse, Kurswechsel',
   init:()=>({blank:'0',art:'ende',klasse:'',lk:'',lk2:'',sj:sjahr(todayISO()),datum:'',beg:'',end:'',raum:'',vors:'',prot:'',anw:'',sus:'',abst:'0',einl:true,bfg:true,tln:true,tnl:'',rest:true,noten:true,V:[],K:[],D:[],F:[],S:[],W:[],bem:''}),
   get steps(){return prSteps('pzk',{t:'Konferenz',f:[PF.blank,['art','Welche Zeugniskonferenz?','chips',{blankToo:1,ch:[['hj','1. Halbjahr'],['ende','2. Halbjahr (Ende des Schuljahres)']]}],PF.klasse,['lk','Klassenleitung','text',{ex:'z. B. M. Mustermann'}],['lk2','2. Klassenleitung','text',{ex:'z. B. A. Beispiel'}],PF.sj,PF.datum,PF.beg,PF.end,PF.raum,PF.vors,PF.prot,
-    ['anw','Stimmberechtigte Lehrkräfte anwesend','num',{ex:'z. B. 12'}],['sus','Kinder in der Klasse','num',{ex:'z. B. 24',hint:'Für den Kasten „Auf einen Blick“ (wie viele sind versetzt).'}],['abst','Wird über die Beschlüsse abgestimmt?','chips',{ch:[['0','Nein'],['1','Ja – Abstimmung eintragen']],hint:'Bei „Nein“ erscheint im Protokoll keine Abstimmung.'}],PF.einl,PF.bfg,PF.tln,PF.tnl,['noten','Die Zeugnisnoten wurden wie in der Notenliste vorgelegt beschlossen','chk']]},
-   [{t:'Einzelne Kinder',f:[['V','Beschlüsse zu einzelnen Kindern','rows',{add:'+ Kind hinzufügen',hint:'Nur Kinder eintragen, für die etwas beschlossen wird. Alle anderen gelten als versetzt.',
+    ['anw','Stimmberechtigte Lehrkräfte anwesend','num',{ex:'z. B. 12'}],['sus','Kinder in der Klasse','num',{ex:'z. B. 24',hint:'Für den Kasten „Auf einen Blick“ (wie viele sind versetzt).'}],['abst','Wird über die Beschlüsse abgestimmt?','chips',{ch:[['0','Nein'],['1','Ja – Abstimmung eintragen']],hint:'Bei „Nein“ erscheint im Protokoll keine Abstimmung. Am Ende des Schuljahres gilt: beschlussfähig ab zwei Dritteln der Mitglieder; bei Versetzung und Abschluss ist keine Enthaltung zulässig (VV 21.1 zur APO-S I).'}],PF.einl,PF.bfg,PF.tln,PF.tnl,['noten','Die Zeugnisnoten wurden wie in der Notenliste vorgelegt beschlossen','chk']]},
+   [{t:'Einzelne Kinder',f:[['V','Beschlüsse zu einzelnen Kindern','rows',{add:'+ Kind hinzufügen',hint:'Nur Kinder eintragen, für die etwas beschlossen wird. Alle anderen gelten als versetzt (Klasse 5: gehen in Klasse 6 über).',
      cols:[{k:'n',l:'Name des Kindes',ex:'z. B. M. Mustermann'},{k:'b',l:'Beschluss',t:'chips',chf:(r,d)=>ZKB[d.art]||ZKB.ende},
       {k:'f',l:'Fach',ex:'z. B. Mathematik',show:r=>r.b==='np'},{k:'f',l:'Fächer',ex:'z. B. Englisch, Mathematik',opt:1,show:r=>r.b==='vg'||r.b==='ag'},
       {k:'a',l:'Welcher Abschluss?',t:'chips',ch:ZKA,show:r=>r.b==='ab'},
       {k:'z',l:'Neue Klasse (falls schon bekannt)',ex:'z. B. 8c',opt:1,show:r=>['nv','fw','vb','np'].includes(r.b)},{k:'z',l:'Wohin?',ex:'z. B. Realschule',opt:1,show:r=>r.b==='sf'},
-      {k:'g',l:'Begründung / Bemerkung',ex:'z. B. auf Antrag der Eltern',opt:1,w:1},{...AB,show:(r,d)=>d.abst==='1'}]}],['rest','Alle anderen Schülerinnen und Schüler sind versetzt','chk',{show:d=>d.art==='ende',hint:'Erst die Einzelfälle oben eintragen, dann hier abhaken.'}]]},
+      {k:'g',l:'Begründung / Bemerkung',ex:'z. B. auf Antrag der Eltern',opt:1,w:1},{...AB,noen:(r,d)=>d.art!=='hj',show:(r,d)=>d.abst==='1'}]}],['rest',fo.id==='pzk'&&prJ(FDa().klasse)===5?'Alle anderen Schülerinnen und Schüler gehen in Klasse 6 über':'Alle anderen Schülerinnen und Schüler sind versetzt','chk',{show:d=>d.art==='ende',hint:'Erst die Einzelfälle oben eintragen, dann hier abhaken.'}]]},
     {t:'Kurse (E/G)',f:[['K','Kurswechsel (Fachleistungsdifferenzierung)','rows',{add:'+ Kurswechsel hinzufügen',
      cols:[{k:'n',l:'Name des Kindes',ex:'z. B. M. Mustermann'},{k:'fa',l:'Fach',t:'chips',ch:ZKF.map(x=>[x,x])},{k:'ri',l:'Wechsel',t:'chips',ch:[['ge','G-Kurs → E-Kurs'],['eg','E-Kurs → G-Kurs']]},{...AB,show:(r,d)=>d.abst==='1'}]}]]},
     {t:'DaZ & Förderbedarf',f:[['D','DaZ-Schülerinnen und -Schüler (Deutschförderung)','rows',{add:'+ Kind hinzufügen',cols:[{k:'n',l:'Name des Kindes',ex:'z. B. M. Mustermann',w:1},{k:'s',l:'Deutschförderung',t:'chips',ch:ZKDZ},{k:'g',l:'Bemerkung',ex:'z. B. Noten zunächst in Englisch und Mathematik',opt:1,w:1},{...AB,show:(r,d)=>d.abst==='1'}]}],
@@ -3915,27 +3916,27 @@ Object.assign(FORMS,{
     fxRow('1fr 1fr 1.2fr .8fr',[['Klassenleitung',prO(d,esc([d.lk,d.lk2].map(opt0).filter(Boolean).join(', ')))],['Vorsitz',prV(d,opt0(d.vors),'Vorsitz',m)],['Protokoll',prV(d,opt0(d.prot),'Protokoll',m)],['Stimmberechtigt anwesend',bl?'&nbsp;':prAnw(d,'Lehrkräfte')]])]));
    B.push(prChk(d,[[d.einl,'ordnungsgemäß eingeladen'],[d.bfg,'beschlussfähig'],[d.tln,'Teilnehmerliste liegt bei'],...(bl||d.noten?[[d.noten,'Zeugnisnoten wie vorgelegt beschlossen']]:[])]));
    const V=d.V.filter(r=>r.n||r.b),K=d.K.filter(r=>r.n||r.fa),W=d.W.filter(r=>opt0(r.t)),DZ=(d.D||[]).filter(r=>opt0(r.n)||r.s),FS=(d.F||[]).filter(r=>opt0(r.n)||r.s),SO=(d.S||[]).filter(r=>opt0(r.n)||opt0(r.t));
-   const rest=!hj&&!bl&&d.rest?`<div class="prb prv"><b>✓ Alle anderen Schülerinnen und Schüler sind versetzt.</b></div>`:'';
+   const rest=!hj&&!bl&&d.rest?`<div class="prb prv"><b>✓ Alle anderen Schülerinnen und Schüler ${prJ(d.klasse)===5?'gehen in Klasse 6 über':'sind versetzt'}.</b></div>`:'';
    if(bl){const C='1.3fr 1.6fr 1.5fr .8fr';
     B.push(prSec(1,'Beschlüsse zu einzelnen Schülerinnen und Schülern')+`<p class="zpn">Beschluss: ${(hj?ZKB.hj:ZKB.ende).map(x=>x[1]).join(' · ')}</p>`+prHdr(C,['Name','Beschluss','Fach / Folge','Abstimmung']));
     for(let i=0;i<4;i++)B.push(prRow(C,['','','',''],'pre'));
     B.push(prSec(2,'Kurswechsel (E-/G-Kurs)')+prHdr('1.3fr 1fr 1.9fr .8fr',['Name','Fach','Wechsel','Abstimmung']));
     for(let i=0;i<2;i++)B.push(prRow('1.3fr 1fr 1.9fr .8fr',['','☐ En &nbsp; ☐ Ma','☐ G → E &nbsp; ☐ E → G',''],'pre'));
-    if(!hj)B.push(`<p class="zpc"><span>${xbx(false,'Alle anderen Schülerinnen und Schüler sind versetzt.')}</span></p>`);
+    if(!hj)B.push(`<p class="zpc"><span>${xbx(false,'Alle anderen Schülerinnen und Schüler sind versetzt (Klasse 5: gehen in Klasse 6 über).')}</span></p>`);
     {const h=(n,t,hd,o)=>`<div>${prSec(n,t)}${prHdr('1fr 1.25fr',['Name',hd])}${[0,1].map(()=>prRow('1fr 1.25fr',['',o],'pre')).join('')}</div>`;B.push(`<div style="display:grid;grid-template-columns:1fr 1fr;gap:6mm">${h(3,'DaZ (Deutschförderung)','Deutschförderung','☐ weiterhin &nbsp;☐ endet, Noten')}${h(4,'Förderbedarf (§ 17 AO-SF)','Ergebnis','☐ besteht &nbsp;☐ Beendigung')}</div>`)}
     B.push(prSec(5,'Weitere Beschlüsse und Sonstiges')+prL(2));
    }else{
     const c=x=>V.filter(r=>r.b===x).length,j=prJ(d.klasse),sus=+d.sus||0,T=[];
-    if(!hj){if(sus)T.push(['',sus,'Schüler/innen']);if(sus&&(!j||j<10)&&d.rest)T.push(['',Math.max(0,sus-c('nv')-c('np')-c('fw')-c('ke')-c('sf')),'versetzt']);T.push(['r',c('nv'),'nicht versetzt'],['o',c('np'),'Nachprüfung']);if(c('fw'))T.push(['bl',c('fw'),'freiw. Wiederholung']);if(c('vb'))T.push(['g',c('vb'),'durch Beschluss']);if(c('ab')||c('ke'))T.push(['g',c('ab'),'Abschlüsse'])}
+    if(!hj){if(sus)T.push(['',sus,'Schüler/innen']);if(sus&&(!j||j<10)&&d.rest)T.push(['',Math.max(0,sus-c('nv')-c('np')-c('fw')-c('ke')-c('sf')),j===5?'gehen in Kl. 6':'versetzt']);T.push(['r',c('nv'),'nicht versetzt'],['o',c('np'),'Nachprüfung']);if(c('fw'))T.push(['bl',c('fw'),'freiw. Wiederholung']);if(c('vb'))T.push(['g',c('vb'),'durch Beschluss']);if(c('ab')||c('ke'))T.push(['g',c('ab'),'Abschlüsse'])}
     else{if(sus)T.push(['',sus,'Schüler/innen']);T.push(['o',c('vg'),'Versetzung gefährdet']);if(c('ag'))T.push(['o',c('ag'),'Abschluss gefährdet'])}
     T.push(['bl',K.length,'Kurswechsel']);
     const nn=[];
     B.push(`<h2 class="zph">Auf einen Blick</h2><div class="zps" style="grid-template-columns:repeat(${T.length},1fr)">${T.map(([k,n,l])=>`<div class="${k}"><b>${n}</b>${esc(l)}</div>`).join('')}</div>${nn.length?`<p class="zpn">${nn.join(' ')}</p>`:''}`);
-    let s=1;const ac=(c,a)=>AJ?c+' .85fr':c,ah=a=>AJ?[...a,'Abstimmung']:a,av=(a,r)=>AJ?[...a,prAbS(r)]:a,nmB=r=>`<b>${H(v(opt0(r.n),'Name'),m)}</b>`;
+    let s=1;const ac=(c,a)=>AJ?c+' .85fr':c,ah=a=>AJ?[...a,'Abstimmung']:a,av=(a,r,no)=>AJ?[...a,prAbS(r,no)]:a,nmB=r=>`<b>${H(v(opt0(r.n),'Name'),m)}</b>`;
     {const C=ac('1.25fr 1.35fr 2fr');
     B.push(prSec(s++,hj?'Beschlüsse zu einzelnen Schülerinnen und Schülern':'Versetzung, Wiederholung und Abschluss')+(V.length?prHdr(C,ah(['Name','Beschluss','Folge / Bemerkung'])):(rest?'':`<p>Keine Beschlüsse zu einzelnen Schülerinnen und Schülern.</p>`)));
     for(const r of V){const b=(ZKB.ende.concat(ZKB.hj)).find(x=>x[0]===r.b);const f=[zkFolge(r,d),opt0(r.g)].filter(Boolean).join('; ');
-     B.push(prRow(C,av([nmB(r),b?prTag(ZKBC[r.b],esc(b[1])):H(v('','Beschluss antippen'),m),f],r)))}
+     B.push(prRow(C,av([nmB(r),b?prTag(ZKBC[r.b],esc(b[1])):H(v('','Beschluss antippen'),m),f],r,!hj)))}
     if(rest)B.push(rest)}
     if(K.length){const C2=ac('1.25fr 1.2fr 2.15fr');B.push(prSec(s++,'Kurszuweisung (E-/G-Kurs)')+prHdr(C2,ah(['Name','Fach','Wechsel'])));
      for(const r of K)B.push(prRow(C2,av([nmB(r),H(v(opt0(r.fa),'Fach'),m),r.ri==='ge'?prTag('g','G-Kurs → E-Kurs'):r.ri==='eg'?prTag('o','E-Kurs → G-Kurs'):H(v('','Wechsel antippen'),m)],r)))}
@@ -3954,15 +3955,15 @@ Object.assign(FORMS,{
    [{t:'Tagesordnung',f:[['T','Tagesordnungspunkte','rows',{add:'+ eigenen Punkt hinzufügen',quick:KPFTOP,ql:'Punkt antippen:',nr:i=>'TOP '+(i+1),init:()=>({t:'',x:'',b:''}),
      cols:[{k:'t',l:'Thema',ex:'z. B. Klassenfahrt',w:1},{k:'x',l:'Was wurde besprochen?',t:'area',rows:3,opt:1,ex:'z. B. Die Klassenleitung stellt die Ziele der Klassenfahrt vor. Die Eltern fragen nach den Kosten.'},{k:'b',l:'Beschluss',opt:1,ex:'z. B. Die Klasse fährt im Mai nach Xanten.',w:1},{...AB,show:r=>!!opt0(r.b)}]}]]},
     {t:'Wahlen',f:[['wahl','In dieser Sitzung wurde gewählt','chk'],['wv','Vorsitz der Klassenpflegschaft','text',{show:d=>d.wahl,ex:'z. B. Frau Beispiel'}],['ws','Stellvertretung','text',{show:d=>d.wahl,ex:'z. B. Herr Muster'}],
-     ['wab','Wahlergebnis','chips',{show:d=>d.wahl,ch:[['e','einstimmig'],['m','mit Mehrheit']]}]]}])},
+     ['wab','Wahlergebnis','chips',{show:d=>d.wahl,ch:[['e','einstimmig'],['m','mit Mehrheit']],hint:'Vorsitz und Stellvertretung werden geheim gewählt (§ 64 SchulG). Eltern haben je Kind eine gemeinsame Stimme (§ 73 SchulG).'}]]}])},
   outs(d,m){const B=[],bl=d.blank==='1',t=`Protokoll der ${bl?'___':esc(d.nr)}. Klassenpflegschaftssitzung`,kl=prV(d,opt0(d.klasse),'Klasse',m);
    B.push(`<h1 class="bt">${t}</h1>${prFs(`Schuljahr ${bl?'20___/___':esc(opt0(d.sj))} · Klasse ${bl?'______':kl}`)}`);
    B.push(fxT([fxRow('1fr 1fr 1.2fr .8fr',[['Klasse',kl],['Datum',prV(d,dNum(d.datum),'Datum',m)],['Uhrzeit',bl?'&nbsp;':prO(d,prZeit(d))],['Raum',prO(d,esc(raum(opt0(d.raum))))]]),
     fxRow('1fr 1fr 1.2fr .8fr',[['Vorsitz',prV(d,opt0(d.vors),'Vorsitz',m)],['Protokoll',prV(d,opt0(d.prot),'Protokoll',m)],['Klassenleitung',prO(d,[d.lk,d.lk2].map(opt0).filter(Boolean).join(', '))],['Eltern anwesend',bl?'&nbsp;':prO(d,esc(d.eltern))]])]));
    B.push(prChk(d,[[d.einl,'ordnungsgemäß eingeladen'],[d.tl,'Teilnehmerliste liegt bei']]));
-   if(bl){B.push(`<h2 class="zph">Gewählt</h2><div class="prw2"><div><i>Vorsitz der Klassenpflegschaft</i>&nbsp;</div><div><i>Stellvertretung</i>&nbsp;</div></div>`);
+   if(bl){B.push(`<h2 class="zph">In geheimer Wahl gewählt</h2><div class="prw2"><div><i>Vorsitz der Klassenpflegschaft</i>&nbsp;</div><div><i>Stellvertretung</i>&nbsp;</div></div>`);
     for(let i=1;i<=3;i++)B.push(prSecB(i)+prL(4));B.push(`<p class="zpn">Beschlüsse bitte mit Abstimmungsergebnis (Ja : Nein : Enthaltung) notieren.</p>`)}
-   else{if(d.wahl)B.push(`<h2 class="zph">Gewählt ${prTag('g',d.wab==='m'?'mit Mehrheit':'einstimmig')}</h2><div class="prw2"><div><i>Vorsitz der Klassenpflegschaft</i>${H(v(opt0(d.wv),'Name'),m)}</div><div><i>Stellvertretung</i>${H(v(opt0(d.ws),'Name'),m)}</div></div>`);
+   else{if(d.wahl)B.push(`<h2 class="zph">In geheimer Wahl gewählt ${prTag('g',d.wab==='m'?'mit Mehrheit':'einstimmig')}</h2><div class="prw2"><div><i>Vorsitz der Klassenpflegschaft</i>${H(v(opt0(d.wv),'Name'),m)}</div><div><i>Stellvertretung</i>${H(v(opt0(d.ws),'Name'),m)}</div></div>`);
     const T=d.T.filter(r=>opt0(r.t)||opt0(r.x));if(!T.length)B.push(`<p>${H(v('','Tagesordnungspunkte'),m)}</p>`);
     T.forEach((r,i)=>{const p=lns2(r.x);B.push(prSec(i+1,opt0(r.t)?String(r.t).trim():'Punkt '+(i+1))+(p.length?`<p>${esc(p[0])}</p>`:''));p.slice(1).forEach(x=>B.push(`<p>${esc(x)}</p>`));if(opt0(r.b))B.push(`<div class="prb"><b>Beschluss:</b> ${esc(opt0(r.b))} ${prAbS(r)}</div>`)})}
    B.push(fSigs([['','Unterschrift Protokollführung',1],['','Unterschrift Vorsitz',1]]));
@@ -3971,13 +3972,13 @@ Object.assign(FORMS,{
     D.push({t:'Teilnehmerliste',B:[L+prHdr(C,['Name des Kindes','Name Elternteil','Unterschrift']),...(()=>{const N=bl?[]:lnsU(d.kinder),n=N.length?N.length+4:22;return Array.from({length:n},(x,i)=>prRow(C,[N[i]?esc(N[i]):'','',''],'pre'))})()],datum:d.datum||todayISO(),side:false,zoom:false,fit:true})}
    return D}},
  pnp:{l:'Nachprüfung',d:'Prüfungsteile und Gesamtergebnis',
-  init:()=>({blank:'0',name:'',klasse:'',fach:'',datum:'',vors:'',beis:'',pruef:'',teil:'sm',sT:'',sBeg:'',sEnd:'',sErg:'',mT:'',mBeg:'',mEnd:'',mErg:'',mAb:'e',ges:'',best:'',nkl:''}),
+  init:()=>({blank:'0',name:'',klasse:'',fach:'',datum:'',vors:'',beis:'',pruef:'',teil:'sm',prk:false,pT:'',pErg:'',abs:'',sT:'',sBeg:'',sEnd:'',sErg:'',mT:'',mBeg:'',mEnd:'',mErg:'',mAb:'e',ges:'',best:'',nkl:''}),
   get steps(){const dd=fo.id==='pnp'?FDa():null;return prSteps('pnp',{t:'Prüfung',f:[PF.blank,['name','Vor- und Nachname des Kindes','text',{req:1,ex:'z. B. M. Mustermann'}],PF.klasse,['fach','Fach','text',{req:1,ex:'z. B. Mathematik'}],['datum','Datum der Nachprüfung','date',{req:1}],
     ['vors','Vorsitz des Prüfungsausschusses','text',{req:1,ex:'z. B. M. Mustermann'}],['beis','Beisitz (Protokoll)','text',{req:1,ex:'z. B. A. Beispiel'}],['pruef','Prüfer/in (Fachlehrkraft)','text',{req:1,ex:'z. B. B. Muster'}],
-    ['teil','Prüfungsteile','chips',{ch:[['sm','schriftlich und mündlich'],['m','nur mündlich']]}]]},
+    ['teil','Prüfungsteile','chips',{ch:[['sm','schriftlich und mündlich'],['m','nur mündlich']],hint:'Schriftlich nur in Fächern mit Klassenarbeiten (§ 23 APO-S I).'}],['prk','Mit praktischem Prüfungsteil','chk']]},
    [{t:'Schriftlich',f:[['sT','Aufgabe / Thema der schriftlichen Arbeit','area',{rows:2,ex:'z. B. Lineare Funktionen (3 Aufgaben)'}],['sBeg','Beginn','time',{}],['sEnd','Ende','time',{}],['sErg','Ergebnis schriftlich','chips',{ch:PRNOTE}]].map(f=>[f[0],f[1],f[2],{...f[3],show:d=>d.teil==='sm'}])},
-    {t:'Mündlich',f:[['mT','Themen und Fragen der mündlichen Prüfung','area',{rows:4,ex:'z. B.\n1. Steigung aus dem Graphen bestimmen\n2. Textaufgabe zu Handytarifen'}],['mBeg','Beginn','time',{}],['mEnd','Ende','time',{}],['mErg','Ergebnis mündlich','chips',{ch:PRNOTE}],['mAb','Abstimmung im Ausschuss','chips',{ch:[['e','einstimmig'],['m','mit Mehrheit']]}]]},
-    {t:'Ergebnis',f:[['ges','Gesamtergebnis','chips',{req:1,ch:PRNOTE}],['best','Die Nachprüfung wurde','chips',{ch:[['ja','bestanden'],['nein','nicht bestanden']]}],['nkl','Besucht ab sofort Klasse','text',{show:d=>d.best==='ja',ex:'z. B. 9a',hint:'Leer = nächsthöhere Klasse.'}]]}].filter(x=>x.t!=='Schriftlich'||!dd||dd.teil==='sm'))},
+    {t:'Mündlich',f:[['mT','Themen und Fragen der mündlichen Prüfung','area',{rows:4,ex:'z. B.\n1. Steigung aus dem Graphen bestimmen\n2. Textaufgabe zu Handytarifen'}],['mBeg','Beginn','time',{}],['mEnd','Ende','time',{}],['mErg','Ergebnis mündlich','chips',{ch:PRNOTE}],['pT','Aufgabe der praktischen Prüfung','area',{rows:2,show:d=>d.prk,ex:'z. B. Werkstück nach Zeichnung anfertigen'}],['pErg','Ergebnis praktisch','chips',{show:d=>d.prk,ch:PRNOTE}],['mAb','Abstimmung im Ausschuss','chips',{ch:[['e','einstimmig'],['m','mit Mehrheit']]}]]},
+    {t:'Ergebnis',f:[['ges','Gesamtergebnis','chips',{req:1,ch:PRNOTE}],['best','Die Nachprüfung wurde','chips',{ch:[['ja','bestanden'],['nein','nicht bestanden']],warn:d=>d.best==='nein'?'Die Eltern bekommen dieses Ergebnis schriftlich und mit Rechtsbehelfsbelehrung (VV 23.5.2 zur APO-S I).':''}],['abs','Erworbener Abschluss / Berechtigung','text',{show:d=>d.best==='ja'&&prJ(d.klasse)===10,ex:'z. B. Erweiterter Erster Schulabschluss'}],['nkl','Besucht ab sofort Klasse','text',{show:d=>d.best==='ja'&&prJ(d.klasse)!==10,ex:'z. B. 9a',hint:'Leer = nächsthöhere Klasse.'}]]}].filter(x=>x.t!=='Schriftlich'||!dd||dd.teil==='sm'))},
   out(d,m){const B=[],bl=d.blank==='1',t='Protokoll der Nachprüfung',j=prJ(d.klasse);
    B.push(`<h1 class="bt">${t}</h1>${prFs(`Nachprüfung nach der APO-S I NRW${bl?'':` · Fach ${H(v(opt0(d.fach),'Fach'),m)}`}`)}`);
    B.push(fxT([fxRow('1.6fr .8fr 1.2fr 1fr',[['Schüler/in',prV(d,opt0(d.name),'Name',m)],['Klasse',prV(d,opt0(d.klasse),'Klasse',m)],['Fach',prV(d,opt0(d.fach),'Fach',m)],['Datum',prV(d,dNum(d.datum),'Datum',m)]]),
@@ -3989,9 +3990,11 @@ Object.assign(FORMS,{
    if(bl)B.push(fxT([fxRow('1fr',[['Zeit','&nbsp;']])])+`<p class="zpn">Themen und Fragen, Verlauf:</p>`+prL(6)+fxT([fxRow('1fr 1fr',[['Ergebnis (Note)','&nbsp;'],['Abstimmungsergebnis','&nbsp;']])]));
    else{B.push(`<p class="zpn">Zeit: ${esc(Z(d.mBeg,d.mEnd))||'–'}</p>`);const p=lns2(d.mT);B.push(p.length?`<ul>${p.map(x=>`<li>${esc(x.replace(/^\d+[.)]\s*/,''))}</li>`).join('')}</ul>`:`<p>${H(v('','Themen der mündlichen Prüfung'),m)}</p>`);
     B.push(`<p><b>Ergebnis mündlich:</b> ${N(d.mErg)||H(v('','Note antippen'),m)} <span class="zpa">· ${d.mAb==='m'?'mit Mehrheit':'einstimmig'}</span></p>`)}
+   if(!bl&&d.prk){B.push(prSec(n++,'Praktische Prüfung'));B.push(fxT([fxRow('3fr 1fr',[['Aufgabe',esc(opt0(d.pT))||'–'],['Ergebnis',N(d.pErg)||H(v('','Note antippen'),m)]])]))}
+   if(bl)B.push(prSec(n++,'Praktische Prüfung (falls vorgesehen)')+fxT([fxRow('3fr 1fr',[['Aufgabe','&nbsp;'],['Ergebnis (Note)','&nbsp;']])]));
    const nk=opt0(d.nkl)||(j?String(j+1):'');
-   B.push(bl?`<div class="prg"><div><i>Gesamtergebnis</i>&nbsp;</div><div class="prgx">${xbx(false,'bestanden – besucht ab sofort die Klasse ________')}<br>${xbx(false,'nicht bestanden')}</div></div>`
-    :`<div class="prg"><div><i>Gesamtergebnis</i>${d.ges?esc(prNW(d.ges)):H(v('','Note'),m)}</div><div class="prgx">${d.best==='ja'?`${prTag('g','bestanden')} Die Schülerin / der Schüler besucht ab sofort die Klasse <b>${nk?esc(nk):H(v('','Klasse'),m)}</b>.`:d.best==='nein'?`${prTag('r','nicht bestanden')} Die Schülerin / der Schüler wiederholt die Klasse ${j||''}.`:H(v('','bestanden / nicht bestanden antippen'),m)}</div></div>`);
+   B.push(bl?`<div class="prg"><div><i>Gesamtergebnis</i>&nbsp;</div><div class="prgx">${xbx(false,'bestanden – besucht ab sofort die Klasse ________')}<br>${xbx(false,'bestanden – Abschluss / Berechtigung erworben: ____________________')}<br>${xbx(false,'nicht bestanden')}</div></div>`
+    :`<div class="prg"><div><i>Gesamtergebnis</i>${d.ges?esc(prNW(d.ges)):H(v('','Note'),m)}</div><div class="prgx">${j===10&&d.best==='ja'?`${prTag('g','bestanden')} Damit ist ${opt0(d.abs)?'erworben: <b>'+esc(opt0(d.abs))+'</b>':'der angestrebte Abschluss oder die Berechtigung erworben'}.`:j===10&&d.best==='nein'?`${prTag('r','nicht bestanden')} Der angestrebte Abschluss oder die Berechtigung ist nicht erworben.`:d.best==='ja'?`${prTag('g','bestanden')} Die Schülerin / der Schüler besucht ab sofort die Klasse <b>${nk?esc(nk):H(v('','Klasse'),m)}</b>.`:d.best==='nein'?`${prTag('r','nicht bestanden')} Die Schülerin / der Schüler wiederholt die Klasse ${j||''}.`:H(v('','bestanden / nicht bestanden antippen'),m)}</div></div>`);
    B.push(fSigs([['','Unterschrift Vorsitz des Prüfungsausschusses',1],['','Unterschrift Beisitz (Protokoll)',1]]));
    return{t,B,sl:'',datum:d.datum||todayISO(),side:false,zoom:false}}},
  pan:{l:'Aktennotiz',d:'Vorfall kurz festhalten',
@@ -4016,7 +4019,7 @@ Object.assign(FORMS,{
     ['eltern','Teilnehmende Eltern / Erziehungsberechtigte','text',{req:1,ex:'z. B. Frau Mustermann (Mutter)'}],['schule','Teilnehmende der Schule','text',{req:1,ex:'z. B. M. Mustermann (Klassenleitung)'}],['wei','Weitere Teilnehmende','text',{ex:'z. B. Schüler/in, Schulsozialarbeit, Dolmetscher/in'}]]},
    [{t:'Anlass & Inhalt',f:[['anl','Anlass des Gesprächs','multi',{ch:ABC(PEGA).map(x=>[x,x])}],['anlx','Anderer Anlass','text',{ex:'z. B. Vorfall vom 12.11.2026'}],
      ['inh','Gesprächsinhalt (wichtigste Punkte, ein Punkt pro Zeile)','area',{rows:6,ex:'z. B.\nDie Klassenleitung schildert die Lage im Unterricht.\nDie Mutter berichtet, dass M. zu Hause wenig über die Schule erzählt.'}]]},
-    {t:'Vereinbarungen',f:[['V','Vereinbarungen','rows',{add:'+ Vereinbarung hinzufügen',init:()=>({w:'',r:'',b:''}),cols:[{k:'w',l:'Was wird vereinbart?',ex:'z. B. Hausaufgabenheft täglich vorzeigen',w:1},{k:'r',l:'Wer?',ex:'z. B. M. / Eltern / Klassenleitung'},{k:'b',l:'Bis wann?',opt:1,ex:'z. B. bis zu den Herbstferien'}]}],
+    {t:'Vereinbarungen',f:[['V','Vereinbarungen','rows',{add:'+ Vereinbarung hinzufügen',init:()=>({w:'',r:'',b:''}),cols:[{k:'w',l:'Was wird vereinbart?',ex:'z. B. Lernzeitaufgaben täglich vorzeigen',w:1},{k:'r',l:'Wer?',ex:'z. B. M. / Eltern / Klassenleitung'},{k:'b',l:'Bis wann?',opt:1,ex:'z. B. bis zu den Herbstferien'}]}],
      ['next','Nächster Gesprächstermin','date',{}],['usus','Unterschriftszeile für das Kind','chk']]},
     {t:'Kopie per Post',f:[['post','Kopie des Protokolls per Post an die Eltern schicken','chk',{hint:'Dann kommt vorne ein Anschreiben im Briefkopf (mit Anschrift für den Fensterumschlag) dazu, dahinter das Protokoll unverändert.'}],
      ['kg','Das Kind ist','chips',{show:d=>d.post,ch:[['t','Tochter'],['s','Sohn'],['k','ohne Angabe']]}],['anr','Anrede','chips',{show:d=>d.post,ch:[['eltern','Sehr geehrte Eltern …'],['frau','Frau …'],['herr','Herr …'],['fh','Frau und Herrn …'],['fam','Familie …']]}],
@@ -4045,7 +4048,7 @@ Object.assign(FORMS,{
    A2.push(`<p>Mit freundlichen Grüßen</p>${fSigs([['',`${H(v(opt0(d.absn),'Name'),m)}${opt0(d.rolle)?' · '+opt0(d.rolle):''}`]])}`,`<p class="zpn"><b>Anlage:</b> Protokoll des Gesprächs vom ${gd}</p>`);
    return[{t:'Protokoll unseres Gesprächs',B:A2,adr:[d.adrn,d.adrs,d.adro].map(opt0).filter(Boolean),datum:d.datB||todayISO(),fit:true},P]}}
 });
-const PEGA=['Arbeits- und Sozialverhalten','Fehlzeiten und Verspätungen','Fehlende Hausaufgaben und Arbeitsmaterialien','Häufiges Stören des Unterrichts','Mitarbeit im Unterricht','Schulische Leistungen','Umgang mit Mitschülerinnen und Mitschülern','Versetzung / Schullaufbahn'];
+const PEGA=['Arbeits- und Sozialverhalten','Fehlzeiten und Verspätungen','Fehlende Lernzeitaufgaben und Arbeitsmaterialien','Häufiges Stören des Unterrichts','Mitarbeit im Unterricht','Schulische Leistungen','Umgang mit Mitschülerinnen und Mitschülern','Versetzung / Schullaufbahn'];
 /* Lehrer- und Fachkonferenz: TOPs mit Beschlüssen B1, B2 … */
 const KQ={plk:['Mitteilungen der Schulleitung','Genehmigung des letzten Protokolls','Termine','Fortbildung','Verschiedenes','Schulprogramm','Vertretungskonzept'],pfk:['Wahl des Vorsitzes und der Stellvertretung','Genehmigung des letzten Protokolls','Leistungsbewertung','Schulinterner Lehrplan','Lehrmittel und Anschaffungen','Klassenarbeiten und Termine','Zentrale Prüfungen (ZP10)','Fortbildung','Verschiedenes']};
 const prKonf=(id,l,d0)=>({l,d:d0,
@@ -4645,7 +4648,7 @@ const SRKW={esbtt:'termin termine terminvergabe terminzettel terminliste uhrzeit
  idee:'idee vorschlag wunsch neues formular',lke:'lehrerkonferenz konferenz gesamtkonferenz glk einladung aushang programm tagesordnung top schulleitung kollegium',om:'ordnungsmaßnahme ordnungsmaßnahmen paragraph 53 verweis ausschluss überweisung parallelklasse entlassung androhung teilkonferenz anhörung bescheid gefahr',avu:'ausschluss störung krank krankheit entlassung laufzettel nach hause schicken sonstiges',bbf:'beiblatt zeugnis fehlzeiten fehlstunden abschlusszeugnis abgangszeugnis klasse 10',spk:'speaking test englisch mündliche prüfung termine termin vorbereitung terminzettel',pzk:'zeugniskonferenz konferenz zeugnis',pkp:'klassenpflegschaft elternabend pflegschaft',pkt:'krisenteam krise notfall notfallordner amok gefährdung',pnp:'nachprüfung prüfung',plk:'lehrerkonferenz konferenz',pfk:'fachkonferenz konferenz fachschaft',pan:'aktennotiz notiz vermerk',peg:'elterngespräch gespräch eltern',
  '#blauerbrief':'blauer brief briefe gefährdung versetzung mahnung warnung','#elternbrief':'elternbrief brief briefe eltern','#foerdertext':'zeugnistext zeugnistexte förderempfehlung text texte zeugnis bemerkung','#foerderempfehlung':'lern förderempfehlung lfe empfehlung sammelmappe',
  '#notenschluessel':'notenschlüssel punkte klassenarbeit notenspiegel test arbeit','#zeugnisnote':'zeugnisnote note noten berechnen durchschnitt gewichtung','#links':'links untis webuntis logineo mail schild homepage','#protokolle':'protokoll protokolle konferenz','#formulare':'formular formulare antrag','#baustelle':'externe formulare download bezirksregierung stadt jugendamt but',
- ausflug:'ausflug wandertag exkursion klassenfahrt',gespraech:'gespräch einladung elterngespräch',praktikum:'praktikum betriebspraktikum langzeitpraktikum',verspaetung:'verspätung zuspätkommen',material:'material vergessen',hausaufgaben:'hausaufgaben',zeiten:'unterrichtsausfall ausfall zeiten'};
+ ausflug:'ausflug wandertag exkursion klassenfahrt',gespraech:'gespräch einladung elterngespräch',praktikum:'praktikum betriebspraktikum langzeitpraktikum',verspaetung:'verspätung zuspätkommen',material:'material vergessen',hausaufgaben:'lernzeitaufgaben lernzeit hausaufgaben',zeiten:'unterrichtsausfall ausfall zeiten'};
 const srN=x=>String(x||'').toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss').replace(/[^a-z0-9]+/g,' ').trim();
 let SRIX=null;
 function srIndex(){if(SRIX)return SRIX;const R=[];
@@ -4831,7 +4834,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20261222135811', later=0, last=0;
+  var APPV='20261222142910', later=0, last=0;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
