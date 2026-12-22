@@ -811,6 +811,20 @@ html body header:not(.hero) .top>div:has(>.mode:not([hidden]):not([style*="none"
 @media(min-width:641px){html body header:not(.hero) .top>div>.howto[open]:not(#_){flex:0 0 calc(100% + 150px);max-width:none;margin-right:-150px!important;box-sizing:border-box}}
 @media(max-width:640px){html body :is(#v-formulare,#v-protokolle,#v-zeugnisnote) header:not(.hero) .top>div:not(:has(>.mode:not([hidden]):not([style*="none"])))>.howto[open]:not(#_){flex:0 0 calc(100% + 135px);max-width:none;margin-right:-135px!important;margin-top:8px!important;box-sizing:border-box}}
 @media(max-width:389px){html body :is(#v-formulare,#v-protokolle,#v-zeugnisnote) header:not(.hero) .top>div:not(:has(>.mode:not([hidden]):not([style*="none"])))>.howto[open]:not(#_){flex-basis:calc(100% + 130px);margin-right:-130px!important}}
+/* 22.12.: Platz besser nutzen */
+.fopick{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px;font-size:15px;color:var(--soft);margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid var(--line)}.fopick i{font-style:normal}.fopick b{color:var(--ink)}.fopick .lnk{min-height:32px;padding:0}
+.fopick+.esec{border-top:0;padding-top:0;margin-top:0}
+#v-formulare:has(#fostepsband[hidden]) header:not(.hero){padding-bottom:20px}
+@media(min-width:821px){#v-formulare.nosel .cols:has(.pw),#v-formulare.nosel .cols{grid-template-columns:minmax(0,1fr)}#v-formulare.nosel .fochoose{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#v-formulare.nosel #foprev{display:none}
+@media(max-width:640px){
+.band{padding-inline:12px}.card{padding:16px 14px}
+.eg{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 10px}.eg>*{grid-column:1/-1}.eg>.hs{grid-column:auto;min-width:0}.eg>.hs input,.eg>.hs select{min-width:0;width:100%;padding-inline:10px}
+.fochoose{gap:7px}.fochoose button{min-height:0;padding:7px 12px}.fochoose button span{line-height:1.3}.fochoose button small{margin-top:1px;font-size:13px;line-height:1.35}.fochoose button small.slt{margin-top:1px;font-size:13px}
+.fopick{flex-wrap:nowrap}.fopick i{display:none}.fopick .lnk{flex:none}
+}
+@media(max-width:379px){html body #v-foerderempfehlung header:not(.hero) .top>div>h1:not(#_){flex:0 0 146px;font-size:17px!important;line-height:1.15;padding-right:0!important}}
+@media(min-width:380px) and (max-width:640px){html body #v-foerderempfehlung header:not(.hero) .top>div:not(#_){padding-right:100px;column-gap:0!important}html body #v-foerderempfehlung header:not(.hero) .top>div>h1:not(#_){flex:0 0 146px;min-width:0;font-size:17px!important;line-height:1.15;padding-right:0!important;margin:0 0 0 8px!important}html body #v-foerderempfehlung header:not(.hero) .top>div>.howto:not([open]):not(#_){order:3;margin:0 0 0 2px!important}html body #v-foerderempfehlung header:not(.hero) .top>div>p:not(#_){display:none}html body #v-foerderempfehlung header:not(.hero) .top>div>.howto[open]:not(#_){flex:0 0 calc(100% + 100px);max-width:none;margin-right:-100px!important;margin-top:8px!important}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1634,7 +1648,11 @@ function egAlign(){const L=[...document.querySelectorAll('.eg>label:not(.w):not(
   L.forEach(l=>l.firstElementChild.style.paddingTop='');const G=new Map();
   L.forEach(l=>{const k=l.parentNode,t=Math.round(l.offsetTop);if(!G.has(k))G.set(k,new Map());const m=G.get(k);(m.get(t)||m.set(t,[]).get(t)).push(l)});
   G.forEach(m=>m.forEach(a=>{if(a.length<2)return;const y=a.map(l=>l.querySelector('input,select,textarea').getBoundingClientRect().top),x=Math.max(...y);a.forEach((l,i)=>{if(x-y[i]>1)l.firstElementChild.style.paddingTop=(x-y[i])+'px'})}))}
-let egT=0;const egQ=()=>{cancelAnimationFrame(egT);egT=requestAnimationFrame(egAlign)};
+const EGK=/^(klasse|kurs|klasse \/ kurs|raum|ort|halbjahr|schuljahr|datum|beginn|ende|uhrzeit|von|bis|note|vorname|pronomen|anzahl.*|ja-stimmen|nein-stimmen|enthaltungen|dauer in minuten|datum de[sr] .*|.*raum|stunden?|punkte)$/i;
+function egPack(){for(const g of document.querySelectorAll('.eg')){let run=[];const end=()=>{run.forEach((x,i)=>x.classList.toggle('hs',run.length>1&&!(run.length%2&&i===run.length-1)));run=[]};
+  for(const l of g.children){const sp=l.tagName==='LABEL'&&!l.matches('.w,.chk')&&l.firstElementChild,t=sp&&sp.tagName==='SPAN'?sp.textContent.replace(/\(optional\)/,'').trim():'';
+    if(t&&t.length<=22&&(EGK.test(t)||l.querySelector('input[type=time],input[type=number]'))&&!l.querySelector('.qd,textarea,.nwarn,p'))run.push(l);else{l.classList.remove('hs');end()}}end()}}
+let egT=0;const egQ=()=>{cancelAnimationFrame(egT);egT=requestAnimationFrame(()=>{egPack();egAlign()})};
 const egRO=new ResizeObserver(egQ);new MutationObserver(()=>{document.querySelectorAll('.eg').forEach(x=>egRO.observe(x));egQ()}).observe(document.body,{childList:true,subtree:true});addEventListener('resize',egQ);document.fonts&&document.fonts.ready.then(egQ);
 
 /* 20.12.: „Ansicht“ am Computer/iPad oben rechts in den Kopf neben das Logo */
@@ -3151,7 +3169,7 @@ function omSteps(d){const F=FORMS.om.all,S=(t,ks,sl)=>({t,sl,f:ks.map(k=>[k,...F
     R.push(S('Entscheidung',[...(h('pro')?[]:['tag','ahErg']),'bes','uebK','uebV','uebB',...(w==='g'?[]:['ausV','ausB','inz','inzT']),...(w==='g'?[]:['geeig','erford','angem']),'ja','nein','enth'],true));
     if(h('bes','ant'))R.push(S('Bescheid',['datB','slname','spfl','sa','svz','svzBeg','anl'],true))}
   return R}
-const OMF={l:'Ordnungsmaßnahme (§ 53)',d:'Einladung, Protokoll, Teilnehmerliste und Bescheid – passend zur Maßnahme',multi:true,sl:'Teile nur für die Schulleitung',
+const OMF={l:'Ordnungsmaßnahme (§ 53)',d:'Einladung, Protokoll, Bescheid',multi:true,sl:'Teile nur für die Schulleitung',
  infoT:'Hinweis: Regeln für Ordnungsmaßnahmen',info:`<p>Es gilt § 53 Schulgesetz NRW in der Fassung ab <b>15.12.2026</b>. Der Werkzeugkasten ersetzt keine Rechtsberatung.</p><ul>
 <li><b>Grundsatz (Abs. 1):</b> Eine Ordnungsmaßnahme ist nur zulässig, wenn erzieherische Einwirkungen nicht ausreichen und sie verhältnismäßig ist.</li>
 <li><b>Verweis, Überweisung, Ausschluss (Abs. 3 Nr. 1 bis 3, Abs. 6):</b> Die Schulleitung entscheidet nach Anhörung des Kindes. Eltern und Klassenleitung können vorher Stellung nehmen. In dringenden Fällen wird die Anhörung nachgeholt.</li>
@@ -3326,7 +3344,7 @@ const FORMS={
    const sl=fSlip('RÜCKMELDUNG NACHPRÜFUNG',`${fSigs([[nm,'Name des Kindes'],[H(v(opt0(d.klasse),'Klasse'),m),'Klasse']],'ss')}<div style="margin-top:4mm"><div class="cb"><i></i>${K.p==='mein Kind'?'Mein Kind':K.p==='meine Tochter'?'Meine Tochter':'Mein Sohn'} macht keine Nachprüfung.</div><div class="cb"><i></i>${K.p==='mein Kind'?'Mein Kind':K.p==='meine Tochter'?'Meine Tochter':'Mein Sohn'} macht eine Nachprüfung im Fach ______________.</div></div>${fSigs([['','Ort, Datum'],['','Unterschrift der/des Erziehungsberechtigten',1]],'ss')}`);
    return{t,B,sl,datum:d.datum}}},
 
- esbt:{l:'Beratungstag (ESBT)',d:'Dokumentation der Beratung am Eltern-Schüler/Schülerinnen-Beratungstag',next:['datum','klasse','hj','sj','prog','lk','lk2'],
+ esbt:{l:'Beratungstag (ESBT)',d:'Dokumentation der Beratung',next:['datum','klasse','hj','sj','prog','lk','lk2'],
   init:()=>({datum:todayISO(),name:'',klasse:'',hj:'1',sj:sjahr(todayISO()),fsp:['Nein'],fehl:'',unent:'',asv:'',S:['Deutsch','Mathematik','Englisch'].map(f=>({f,n:'',b:'',bb:false})),prog:false,lk:'',lk2:''}),
   steps:[
    {t:'Kind',f:[['name','Name des Kindes','text',{req:1,ex:'z. B. M. Mustermann'}],['klasse','Klasse','text',{req:1,ex:'z. B. 7b'}],['hj','Halbjahr','chips',{ch:[['1','1. Halbjahr'],['2','2. Halbjahr']]}],['sj','Schuljahr','text',{ex:'z. B. 2026/27'}],['datum','Datum der Beratung','date',{req:1}]]},
@@ -3347,7 +3365,7 @@ const FORMS={
    B.push(fSigs([['','Schülerin/Schüler'],['','Eltern/Erziehungsberechtigte'],['',`Klassenleitung${opt0(d.lk)?' · '+esc(opt0(d.lk)):''}`],...(opt0(d.lk2)?[['',`Klassenleitung · ${esc(opt0(d.lk2))}`]]:[])],opt0(d.lk2)?'f3 f4':'f3'));
    return{t,B,sl:'',datum:d.datum}}},
 
- ausflug:{l:'Ausflug / Projekt anmelden',d:'Interne Anmeldung – mindestens eine Woche vorher',
+ ausflug:{l:'Ausflug / Projekt anmelden',d:'Interne Anmeldung, eine Woche vorher',
   init:()=>({art:'Ausflug',klasse:'',tag:'',von:'',bis:'',leit:'',leit2:'',begl:'',fin:'',thema:'',ort:'in',ortx:'',u15:'',o15:'',datum:todayISO()}),
   steps:[
    {t:'Was & wann',f:[['art','Art','chips',{ch:[['Ausflug','Ausflug'],['Projekt','Projekt']]}],['klasse','Klasse','text',{req:1,ex:'z. B. 7b'}],['tag','Datum','date',{req:1,warn:d=>d.tag&&d.tag<isoAdd(todayISO(),7)?'Achtung: Bitte mindestens eine Woche vorher anmelden!':''}],['von','Beginn','time',{}],['bis','Ende','time',{}]]},
@@ -3367,7 +3385,7 @@ const FORMS={
    B.push(fSigs([['','genehmigt<br>Dincklage'],['','in den Vertretungsplan aufgenommen<br>Jacob'],['','gesehen/eingetragen<br>Sekretariat']],'ftri'));
    return{t,B,sl:'',datum:d.datum}}},
 
- ub:{l:'Unterrichtsbesuch anmelden',d:'Für Lehramtsanwärter/innen – Kopie an alle Beteiligten',
+ ub:{l:'Unterrichtsbesuch anmelden',d:'Für Lehramtsanwärter/innen',
   init:()=>({laa:'',tag:'',std:'',kl:'',fach:'',alk:'',teil:'',kopie:[],datum:todayISO()}),
   steps:[
    {t:'Unterrichtsbesuch',f:[['laa','Lehramtsanwärter/in','text',{req:1,ex:'z. B. M. Mustermann'}],['tag','Datum','date',{req:1}],['std','Stunde','chips',{ch:['1','2','3','4','5','6','7','8'].map(x=>[x,x+'.']),hint:'Wenn möglich die 1., 3. oder 5. Stunde wählen.'}],['kl','Klasse/Lerngruppe','text',{req:1,ex:'z. B. 7b'}],['fach','Fach','text',{req:1,ex:'z. B. Englisch'}]]},
@@ -3425,7 +3443,7 @@ const FORMS={
    const sl=d.ruck?fSlip('KENNTNISNAHME',`<p>Ich habe die schriftliche Missbilligung für <b>${nm}</b>, Klasse ${H(v(opt0(d.klasse),'Klasse'),m)}, vom ${esc(dNum(d.datum))} zur Kenntnis genommen.</p>${fSigs([['','Ort, Datum'],['','Unterschrift der/des Erziehungsberechtigten',1]],'ss')}`):'';
    return{t,B,sl,datum:d.datum,adr:[d.adrn,d.adrs,d.adro].map(opt0).filter(Boolean)}}},
 
- su:{l:'Sonderurlaub beantragen',d:'Antrag auf Sonderurlaub bzw. Arbeitsbefreiung für Lehrkräfte',
+ su:{l:'Sonderurlaub beantragen',d:'Arbeitsbefreiung für Lehrkräfte',
   init:()=>({name:'',amt:'',sf:'Hauptschule',akz:'',an:'sl',dez:'',von:'',bis:'',zeitx:'',anlass:'',art:'',bisher:false,tage:'',fort:false,begr:'',sb:'nein',rs:true,datum:todayISO()}),
   steps:[
    {t:'Lehrkraft',f:[['name','Vor- und Zuname','text',{req:1,ex:'z. B. M. Mustermann'}],['amt','Dienst- / Amtsbezeichnung','text',{ex:'z. B. Lehrerin, StR, Lehrkraft im Tarifbeschäftigtenverhältnis'}],['sf','Schulform','text',{}],['akz','Aktenzeichen (Dezernat / Kennziffer / Personalaktennummer)','text',{ex:'z. B. 47.12-1234'}],['an','Antrag an','chips',{ch:[['sl','die Schulleitung'],['sa','das Schulamt'],['br','die Bezirksregierung']],hint:'Bei Sonderurlaub nach § 34 FrUrlV ist die Bezirksregierung zuständig. Der Antrag geht immer auf dem Dienstweg über die Schulleitung.'}],['dez','Dezernat 47.','text',{show:d=>d.an==='br',ex:'z. B. 2'}]]},
@@ -3457,7 +3475,7 @@ const FORMS={
    B.push(`<p>Mit freundlichen Grüßen</p>${fSigs([['','Schule / ZfsL'],['','Im Auftrag · Bezirksregierung Düsseldorf']])}`);
    return{t,B,sl:'',datum:d.datum}}},
 
- zkw:{l:'Wechsel E-/G-Kurs (Anlage Zeugniskonferenz)',d:'Anlage zum Zeugnisprotokoll: Wechsel der Differenzierungskurse',
+ zkw:{l:'Wechsel E-/G-Kurs',d:'Anlage zur Zeugniskonferenz',
   init:()=>({sj:sjahr(todayISO()),hj:'1',klasse:'',lk:'',R:[{n:'',v:'',w:'mge'}],leer:true,datum:todayISO()}),
   steps:[
    {t:'Klasse',f:[['klasse','Klasse','text',{req:1,ex:'z. B. 8c'}],['sj','Schuljahr','text',{req:1,ex:'z. B. 2026/27'}],['hj','Schulhalbjahr','chips',{ch:[['1','1. Halbjahr'],['2','2. Halbjahr']]}],['lk','Klassenleitung','text',{req:1,ex:'z. B. M. Mustermann'}],['lk2','2. Klassenleitung','text',{ex:'z. B. A. Beispiel'}],['datum','Datum','date',{req:1}]]},
@@ -3727,7 +3745,7 @@ function zkFolge(r,d){const j=prJ(d.klasse),nk=opt0(r.z);
    case'ab':return esc((ZKA.find(a=>a[0]===r.a)||['','Abschluss: bitte antippen'])[1]);case'ke':return'Abgang ohne Abschluss';
    case'sf':return`Wechsel ${opt0(r.z)?'nach/zu '+opt0(r.z):'der Schulform'}`;case'vg':case'ag':return opt0(r.f)?`Fächer: ${opt0(r.f)}`:'';default:return''}}
 Object.assign(FORMS,{
- pzk:{l:'Zeugniskonferenz',d:'Versetzung, Nachprüfung, Abschlüsse und Kurswechsel zum Antippen',
+ pzk:{l:'Zeugniskonferenz',d:'Versetzung, Abschlüsse, Kurswechsel',
   init:()=>({blank:'0',art:'ende',klasse:'',lk:'',lk2:'',sj:sjahr(todayISO()),datum:'',beg:'',end:'',raum:'',vors:'',prot:'',anw:'',sus:'',abst:'0',einl:true,bfg:true,tln:true,tnl:'',rest:true,noten:true,V:[],K:[],D:[],F:[],S:[],W:[],bem:''}),
   get steps(){return prSteps('pzk',{t:'Konferenz',f:[PF.blank,['art','Welche Zeugniskonferenz?','chips',{blankToo:1,ch:[['hj','1. Halbjahr'],['ende','2. Halbjahr (Ende des Schuljahres)']]}],PF.klasse,['lk','Klassenleitung','text',{ex:'z. B. M. Mustermann'}],['lk2','2. Klassenleitung','text',{ex:'z. B. A. Beispiel'}],PF.sj,PF.datum,PF.beg,PF.end,PF.raum,PF.vors,PF.prot,
     ['anw','Stimmberechtigte Lehrkräfte anwesend','num',{ex:'z. B. 12'}],['sus','Kinder in der Klasse','num',{ex:'z. B. 24',hint:'Für den Kasten „Auf einen Blick“ (wie viele sind versetzt).'}],['abst','Wird über die Beschlüsse abgestimmt?','chips',{ch:[['0','Nein'],['1','Ja – Abstimmung eintragen']],hint:'Bei „Nein“ erscheint im Protokoll keine Abstimmung.'}],PF.einl,PF.bfg,PF.tln,PF.tnl,['noten','Die Zeugnisnoten wurden wie in der Notenliste vorgelegt beschlossen','chk']]},
@@ -3782,7 +3800,7 @@ Object.assign(FORMS,{
     if(SO.length||lns2(d.bem).length){B.push(prSec(s++,'Sonstiges'));if(SO.length){const C6='1.25fr 3.35fr';B.push(prHdr(C6,['Name','Info / Änderung']));for(const r of SO)B.push(prRow(C6,[nmB(r),esc(opt0(r.t))]))}B.push(...prP(d.bem))}}
    B.push(fSigs([['','Datum, Unterschrift Protokollführung',1]]));
    return[{t,B,datum:d.datum||todayISO(),side:false,zoom:false,fit:true},...(d.tln?[prTL(d,`Zeugniskonferenz ${zkHJ(d)} · Klasse ${bl?'______':kl} · ${bl?'Datum ______________':prV(d,dNum(d.datum),'Datum',m)}`,m)]:[])]}},
- pkp:{l:'Klassenpflegschaft',d:'Tagesordnung, Wahlen und Beschlüsse – mit Teilnehmerliste',
+ pkp:{l:'Klassenpflegschaft',d:'Wahlen, Beschlüsse, Teilnehmerliste',
   init:()=>({blank:'0',nr:'1',klasse:'',sj:sjahr(todayISO()),datum:'',beg:'',end:'',raum:'',vors:'',prot:'',eltern:'',lk:'',einl:true,tl:true,kinder:'',wahl:true,wv:'',ws:'',wab:'e',T:[]}),
   get steps(){return prSteps('pkp',{t:'Sitzung',f:[PF.blank,['nr','Sitzung','chips',{blankToo:1,ch:[['1','1. Sitzung'],['2','2. Sitzung'],['3','3. Sitzung'],['4','4. Sitzung']]}],PF.klasse,PF.sj,PF.datum,PF.beg,PF.end,PF.raum,
     ['vors','Vorsitz / Sitzungsleitung','text',{req:1,ex:'z. B. Frau Beispiel (Klassenpflegschaftsvorsitz)'}],PF.prot,['lk','Klassenleitung','text',{ex:'z. B. M. Mustermann'}],['lk2','2. Klassenleitung','text',{ex:'z. B. A. Beispiel'}],['eltern','Anzahl anwesender Eltern','num',{ex:'z. B. 14'}],PF.einl,['tl','Teilnehmerliste (Kind | Elternteil | Unterschrift) als 2. Blatt','chk',{blankToo:1}],['kinder','Namen der Kinder für die Teilnehmerliste (eins pro Zeile)','area',{rows:6,show:d=>d.tl,ex:'z. B.\nM. Mustermann\nA. Beispiel',hint:'Dann sind die Namen schon eingetragen und die Eltern unterschreiben nur noch. Leer lassen = leere Liste.'}]]},
@@ -3805,7 +3823,7 @@ Object.assign(FORMS,{
    if(d.tl){const L=`<h1 class="bt">Teilnehmerliste</h1>${prFs(`${bl?'___':esc(d.nr)}. Klassenpflegschaftssitzung am ${bl?'______________':prV(d,dNum(d.datum),'Datum',m)} · Klasse ${bl?'______':kl}`)}`,C='1fr 1fr 1fr';
     D.push({t:'Teilnehmerliste',B:[L+prHdr(C,['Name des Kindes','Name Elternteil','Unterschrift']),...(()=>{const N=bl?[]:lnsU(d.kinder),n=N.length?N.length+4:22;return Array.from({length:n},(x,i)=>prRow(C,[N[i]?esc(N[i]):'','',''],'pre'))})()],datum:d.datum||todayISO(),side:false,zoom:false,fit:true})}
    return D}},
- pnp:{l:'Nachprüfung',d:'Schriftlicher und mündlicher Teil, Gesamtergebnis, neue Klasse',
+ pnp:{l:'Nachprüfung',d:'Prüfungsteile und Gesamtergebnis',
   init:()=>({blank:'0',name:'',klasse:'',fach:'',datum:'',vors:'',beis:'',pruef:'',teil:'sm',sT:'',sBeg:'',sEnd:'',sErg:'',mT:'',mBeg:'',mEnd:'',mErg:'',mAb:'e',ges:'',best:'',nkl:''}),
   get steps(){const dd=fo.id==='pnp'?FDa():null;return prSteps('pnp',{t:'Prüfung',f:[PF.blank,['name','Vor- und Nachname des Kindes','text',{req:1,ex:'z. B. M. Mustermann'}],PF.klasse,['fach','Fach','text',{req:1,ex:'z. B. Mathematik'}],['datum','Datum der Nachprüfung','date',{req:1}],
     ['vors','Vorsitz des Prüfungsausschusses','text',{req:1,ex:'z. B. M. Mustermann'}],['beis','Beisitz (Protokoll)','text',{req:1,ex:'z. B. A. Beispiel'}],['pruef','Prüfer/in (Fachlehrkraft)','text',{req:1,ex:'z. B. B. Muster'}],
@@ -3829,7 +3847,7 @@ Object.assign(FORMS,{
     :`<div class="prg"><div><i>Gesamtergebnis</i>${d.ges?esc(prNW(d.ges)):H(v('','Note'),m)}</div><div class="prgx">${d.best==='ja'?`${prTag('g','bestanden')} Die Schülerin / der Schüler besucht ab sofort die Klasse <b>${nk?esc(nk):H(v('','Klasse'),m)}</b>.`:d.best==='nein'?`${prTag('r','nicht bestanden')} Die Schülerin / der Schüler wiederholt die Klasse ${j||''}.`:H(v('','bestanden / nicht bestanden antippen'),m)}</div></div>`);
    B.push(fSigs([['','Unterschrift Vorsitz des Prüfungsausschusses',1],['','Unterschrift Beisitz (Protokoll)',1]]));
    return{t,B,sl:'',datum:d.datum||todayISO(),side:false,zoom:false}}},
- pan:{l:'Aktennotiz',d:'Vorfall kurz festhalten: wer, was, wer informiert, Maßnahmen',
+ pan:{l:'Aktennotiz',d:'Vorfall kurz festhalten',
   init:()=>({blank:'0',datum:todayISO(),zeit:'',ort:'',name:'',klasse:'',notiz:'',kli:'',sli:'',wei:'',mass:'',lk:''}),
   get steps(){return prSteps('pan',{t:'Aktennotiz',f:[PF.blank,['datum','Datum','date',{req:1}],['zeit','Zeit / Stunde','text',{ex:'z. B. 3. Stunde, 10:05 Uhr'}],['ort','Ort','text',{ex:'z. B. Schulhof'}],
     ['name','Name des Kindes','text',{req:1,ex:'z. B. M. Mustermann'}],PF.klasse,['notiz','Notiz: Was ist passiert?','area',{req:1,rows:6,ex:'z. B. M. hat in der großen Pause einen Mitschüler geschubst. Ich habe die beiden getrennt und mit ihnen gesprochen.'}]]},
@@ -3845,7 +3863,7 @@ Object.assign(FORMS,{
    B.push(prSec(3,'Sofortige Maßnahmen'));B.push(...(bl?[prL(3)]:lns2(d.mass).length?prP(d.mass):['<p>–</p>']));
    B.push(fSigs([[bl?'':opt0(d.lk),'Datum, Unterschrift Lehrkraft',1]]));
    return{t,B,sl:'',datum:d.datum||todayISO(),side:false,zoom:false}}},
- peg:{l:'Elterngespräch',d:'Anlass, Gesprächsinhalt und Vereinbarungen (wer macht was bis wann)',
+ peg:{l:'Elterngespräch',d:'Anlass, Inhalt, Vereinbarungen',
   init:()=>({blank:'0',name:'',klasse:'',datum:'',beg:'',end:'',raum:'',anl:[],anlx:'',eltern:'',schule:'',wei:'',inh:'',V:[],next:'',usus:false,post:false,kg:'k',anr:'eltern',anrName:'',adrn:'',adrs:'',adro:'',absn:'',rolle:'Klassenleitung',datB:todayISO()}),
   get steps(){return prSteps('peg',{t:'Gespräch',f:[PF.blank,['name','Name des Kindes','text',{req:1,ex:'z. B. M. Mustermann'}],PF.klasse,['datum','Datum des Gesprächs','date',{req:1}],PF.beg,PF.end,PF.raum,
     ['eltern','Teilnehmende Eltern / Erziehungsberechtigte','text',{req:1,ex:'z. B. Frau Mustermann (Mutter)'}],['schule','Teilnehmende der Schule','text',{req:1,ex:'z. B. M. Mustermann (Klassenleitung)'}],['wei','Weitere Teilnehmende','text',{ex:'z. B. Schüler/in, Schulsozialarbeit, Dolmetscher/in'}]]},
@@ -3902,8 +3920,8 @@ const prKonf=(id,l,d0)=>({l,d:d0,
     T.forEach((r,i)=>{const p=lns2(r.x);B.push(prSec(i+1,opt0(r.t)?String(r.t).trim():'Punkt '+(i+1))+(p.length?`<p>${esc(p[0])}</p>`:''));p.slice(1).forEach(x=>B.push(`<p>${esc(x)}</p>`));if(opt0(r.b))B.push(`<div class="prb"><b>B${++bn}:</b> ${esc(opt0(r.b))} ${prAbS(r)}</div>`)})}
    B.push(fSigs([['','Datum, Unterschrift Vorsitz',1],['','Datum, Unterschrift Protokollführung',1]]));
    return[{t,B,datum:d.datum||todayISO(),side:false,zoom:false,fit:true},...(d.tln?[(id==='plk'?prTL2:prTL)(d,`${id==='pfk'?'Fachkonferenz '+(bl&&!fa?'______________':fa):'Lehrerkonferenz'} · ${bl?'Datum ______________':prV(d,dNum(d.datum),'Datum',m)}`,m)]:[])]}});
-FORMS.plk=prKonf('plk','Lehrerkonferenz','Tagesordnung mit Beschlüssen (B1, B2 …) und Abstimmung');
-FORMS.pfk=prKonf('pfk','Fachkonferenz','Fach, Tagesordnung, Beschlüsse und Abstimmung');
+FORMS.plk=prKonf('plk','Lehrerkonferenz','Tagesordnung und Beschlüsse');
+FORMS.pfk=prKonf('pfk','Fachkonferenz','Tagesordnung und Beschlüsse');
 /* 18.12.: Protokoll Krisenteam – nach der Meldekette und den Rollen des schuleigenen Krisenteams (Notfallordner NRW, 3. Auflage 2023). Keine Personennamen im Code: Rollen + Platzhalter. */
 const KTR=[['1','1 Leitung des Krisenteams'],['2','2 Psychosoziale / medizinische Versorgung'],['3','3 Externe und Presse'],['4','4 Dokumentation und Nachbereitung']];
 const KTRK={'1':'Leitung','2':'Psychosoz./med.','3':'Externe & Presse','4':'Dokumentation'};
@@ -3924,7 +3942,7 @@ const KTS={
  ue:[{t:'Übung',f:[['szen','Szenario der Übung','area',{req:1,rows:2,ex:'z. B. Räumungsalarm in der 3. Stunde, ein Kind fehlt am Sammelplatz.'}],
    ['beob','Beobachtungen','area',{rows:3,ex:'z. B. Alle Klassen waren nach 6 Minuten am Sammelplatz.'}],['bess','Verbesserungen','area',{rows:3,ex:'z. B. Anwesenheitslisten in jedem Klassenraum bereitlegen.'}]]},
   {t:'Aufgaben & Abschluss',f:[KTAF,KTNX]}]};
-FORMS.pkt={l:'Krisenteam',d:'Meldung, Einstufung, Alarmierung, zeitlicher Verlauf und Aufgaben nach Rollen',
+FORMS.pkt={l:'Krisenteam',d:'Meldung, Verlauf, Aufgaben',
  init:()=>({blank:'0',art:'',datum:todayISO(),beg:'',end:'',raum:'',vors:'',prot:'',anwk:'',weit:'',tln:false,tnl:'',ereig:'',gg:'',mz:'',mvon:'',sv:'',betr:'',akut:'',ext:[],extx:'',info:[],infox:'',slent:'',Z:[],A:[],kern:'',nach:'',next:'',stat:'',T:[],edat:'',gut:'',bess:'',szen:'',beob:''}),
  get steps(){const a=(fo.id==='pkt'?FDa():{}).art;return prSteps('pkt',{t:'Sitzung',f:[PF.blank,['art','Anlass der Sitzung','chips',{req:1,blankToo:1,ch:KTA,hint:'Je nach Anlass zeigt das Protokoll nur die passenden Abschnitte.'}],PF.datum,PF.beg,PF.end,PF.raum,
    ['vors','Leitung der Sitzung','text',{req:1,ex:'z. B. M. Mustermann'}],['prot','Protokoll','text',{req:1,ex:'z. B. A. Beispiel'}],
@@ -4040,11 +4058,11 @@ const FEB=['kpf','nv','ebt','mb','sab','esbtt'];let foEB=false;
 const FOHOW={fo:'<li>Das <b>Formular antippen</b>.</li><li>Schritt für Schritt ausfüllen und auf <b>„Weiter“</b> tippen – oder oben <b>„Profi-Ansicht“</b>: alles auf einer Seite.</li><li>In der Vorschau prüfen: <span class="hl">Gelb</span> = fehlt noch.</li><li><b>„Als PDF speichern“</b> oder <b>„Drucken“</b>. Bei mehreren Kindern sammelt <b>„Nächstes Kind“</b> alles in einer Mappe.</li>',
  pr:'<li>Das <b>Protokoll antippen</b> – am Gerät ausfüllen oder als <b>Blanko-Vorlage</b> zum Mitschreiben.</li><li>Schritt für Schritt ausfüllen. Tagesordnungspunkte und Beschlüsse einfach <b>antippen</b>.</li><li>In der Vorschau prüfen: <span class="hl">Gelb</span> = fehlt noch.</li><li><b>„Als PDF speichern“</b> oder <b>„Drucken“</b>.</li>',
  eb:'<li>Schritt für Schritt ausfüllen und auf <b>„Weiter“</b> tippen – oder oben <b>„Profi-Ansicht“</b>: alles auf einer Seite.</li><li>In der Vorschau prüfen: <span class="hl">Gelb</span> = fehlt noch.</li><li><b>„Als PDF speichern“</b> oder <b>„Drucken“</b>.</li>'};
-function foSetEB(on){foPR=on==='pr';foEB=on===true;if(foPR?!FPR.includes(fo.id):!foEB&&FOFF.includes(fo.id)){fo.id='';fo.step=0}const V=$('v-formulare'),a=V.querySelector('.back'),h=V.querySelector('h1');a.href=foEB?'#elternbrief':'#menu';a.innerHTML=foEB?'<span aria-hidden="true" style="font-size:20px;line-height:1;margin-top:-2px">‹</span>Elternbriefe':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Menü';a.setAttribute('aria-label',foEB?'Zurück zu den Elternbriefen':'Zurück zum Menü');h.textContent=foEB?'Elternbriefe':foPR?'Protokolle':'Formulare';{const o=$('fohow');if(o)o.innerHTML=foEB?FOHOW.eb:foPR?FOHOW.pr:FOHOW.fo}const sp=h.nextElementSibling;if(sp&&sp.tagName==='P')sp.textContent=foEB?'Schritt für Schritt zum fertigen Brief.':foPR?'Beschlüsse antippen statt abtippen.':'Formulare der Schule am Gerät ausfüllen.';forender()}
+function foSetEB(on){fo.pick=false;foPR=on==='pr';foEB=on===true;if(foPR?!FPR.includes(fo.id):!foEB&&FOFF.includes(fo.id)){fo.id='';fo.step=0}const V=$('v-formulare'),a=V.querySelector('.back'),h=V.querySelector('h1');a.href=foEB?'#elternbrief':'#menu';a.innerHTML=foEB?'<span aria-hidden="true" style="font-size:20px;line-height:1;margin-top:-2px">‹</span>Elternbriefe':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Menü';a.setAttribute('aria-label',foEB?'Zurück zu den Elternbriefen':'Zurück zum Menü');h.textContent=foEB?'Elternbriefe':foPR?'Protokolle':'Formulare';{const o=$('fohow');if(o)o.innerHTML=foEB?FOHOW.eb:foPR?FOHOW.pr:FOHOW.fo}const sp=h.nextElementSibling;if(sp&&sp.tagName==='P')sp.textContent=foEB?'Schritt für Schritt zum fertigen Brief.':foPR?'Beschlüsse antippen statt abtippen.':'Formulare der Schule am Gerät ausfüllen.';forender()}
 const FKEY={nv:'kind',esbt:'name',mb:'kind',sab:'kind'},FNAME={get pzk(){return'Protokoll Zeugniskonferenz'+(FDa().blank==='1'?' blanko':'')},get pkt(){return'Protokoll Krisenteam'+(FDa().blank==='1'?' blanko':'')},get pkp(){return'Protokoll Klassenpflegschaft'+(FDa().blank==='1'?' blanko':'')},get pnp(){return'Protokoll Nachpruefung'+(FDa().blank==='1'?' blanko':'')},get plk(){return'Protokoll Lehrerkonferenz'+(FDa().blank==='1'?' blanko':FDa().datum?' '+dNum(FDa().datum):'')},get pfk(){return'Protokoll Fachkonferenz'+(FDa().blank==='1'?' blanko':'')},get peg(){return'Protokoll Elterngespraech'+(FDa().blank==='1'?' blanko':'')},get pan(){return'Aktennotiz'+(FDa().blank==='1'?' blanko':'')},esbtt:'ESBT Terminzettel',get sab(){return({ges:'Einladung Gespraech Fehlzeiten',auf:'Aufforderung Schulbesuch',anh:'Anhoerung Bussgeld',zuf:'Letzte Aufforderung Zufuehrung',pro:FDa().pblank==='1'?'Protokoll Schulabsentismus blanko':'Protokoll Schulabsentismus'})[FDa().doc]||'Schulabsentismus'},ebt:'Einladung Beratungstag',mb:'Missbilligung',su:'Antrag Sonderurlaub',zkw:'Anlage Kurswechsel',kpf:'Klassenpflegschaft',nv:'Nichtversetzung',esbt:'Beratungstag',ausflug:'Ausflug-Projekt',ub:'Unterrichtsbesuch',fm:'Antrag Foerdermittel',get om(){return({pro:'Niederschrift',bes:'Bescheid'}[FDa().doc]||'Einladung')+' Ordnungsmassnahme'}};
 /* Entwurf: Formularidee einreichen */
 const IDML='sinan.hadjeri@wfs-tagesschule.nrw.schule';
-FORMS.idee={l:'Formularidee einreichen',d:'Du hast eine Idee für ein neues Formular? Beschreib sie hier.',
+FORMS.idee={l:'Formularidee einreichen',d:'Neues Formular vorschlagen',
  init:()=>({name:'',art:'',fuer:[],wer:[],oft:'',nutzen:'',felder:'',rueck:'',seiten:'',recht:'',vorl:'',sig:[],sonst:'',kname:'',kmail:'',datum:todayISO()}),
  steps:[{t:'Das Formular',f:[['name','Wie soll das Formular heißen?','text',{req:1,ex:'z. B. Antrag auf Nachteilsausgleich'}],
    ['art','Offiziell oder intern?','chips',{ch:[['off','offiziell (geht an Eltern, Ämter …, mit Briefkopf)'],['int','intern (nur im Kollegium)']]}],
@@ -4085,7 +4103,7 @@ FORMS.avu={infoT:'Hinweis: Wer entscheidet über den Ausschluss?',info:`<p>Seit 
 <li><b>Rest des Schultages:</b> möglich, aber nur mit <b>Zustimmung der Schulleitung</b> (§ 53 Abs. 2).</li>
 <li><b>Über den Tag hinaus, bis zu vier Wochen:</b> Das ist eine Ordnungsmaßnahme. Die <b>Schulleitung</b> entscheidet nach Anhörung (§ 53 Abs. 3 Nr. 3 und Abs. 6). Dafür reicht dieser Laufzettel nicht.</li>
 <li><b>Gefahr im Verzug:</b> Die Schulleitung kann bis zu zwei Wochen vom Schulbesuch ausschließen und die Anhörung nachholen (§ 53a).</li>
-<li><b>Bei wiederholtem Fehlverhalten</b> sollen die Eltern informiert werden (§ 53 Abs. 2).</li></ul><p class="src">Quelle: Schulgesetz NRW, §§ 53 und 53a, Fassung ab 15.12.2026 (recht.nrw.de), geändert durch Gesetz vom 8.12.2026 (GV. NRW. S. 926). Die BASS 1-1 im Internet zeigte am 22.12.2026 noch die alte Fassung.</p>`,l:'Ausschluss vom Unterricht',d:'Laufzettel bei Störung, Krankheit oder aus anderem Grund – auch blanko',
+<li><b>Bei wiederholtem Fehlverhalten</b> sollen die Eltern informiert werden (§ 53 Abs. 2).</li></ul><p class="src">Quelle: Schulgesetz NRW, §§ 53 und 53a, Fassung ab 15.12.2026 (recht.nrw.de), geändert durch Gesetz vom 8.12.2026 (GV. NRW. S. 926). Die BASS 1-1 im Internet zeigte am 22.12.2026 noch die alte Fassung.</p>`,l:'Ausschluss vom Unterricht',d:'Laufzettel, auch blanko',
  init:()=>({blank:'0',art:'st',kind:'',klasse:'',datum:todayISO(),std:'',gr:[],grund:'',geh:'',wied:'',lk:''}),
  get steps(){const a=d=>d.blank!=='1';return[
   {t:'Laufzettel',f:[FBLF,['art','Warum verlässt das Kind den Unterricht?','chips',{ch:[['st','Störung'],['kr','Krankheit'],['so','Sonstiges']]}],
@@ -4110,7 +4128,7 @@ FORMS.avu={infoT:'Hinweis: Wer entscheidet über den Ausschluss?',info:`<p>Seit 
    <div class="ft"><b class="fw">WFS</b><span class="fs">|</span><span class="gs"><i>GEMEINSAM</i> <i>SIND WIR</i> <i>STARK</i></span></div></div></div>`}};
 Object.defineProperty(FNAME,'avu',{get(){const d=FDa();return(d.art==='kr'?'Entlassung wegen Krankheit':'Ausschluss vom Unterricht')+(d.blank==='1'?' blanko':'')}});
 
-FORMS.bbf={l:'Beiblatt Fehlzeiten (Jg. 10)',d:'Fehlstunden zum Abschluss- oder Abgangszeugnis',next:['art','sj','klasse','lk','lk2','datum'],
+FORMS.bbf={l:'Beiblatt Fehlzeiten (Jg. 10)',d:'Anlage zum Abschlusszeugnis',next:['art','sj','klasse','lk','lk2','datum'],
  init:()=>({art:'ab',sj:sjahr(todayISO()),klasse:'',kind:'',ges:'',un:'',datum:todayISO(),lk:'',lk2:''}),
  steps:[{t:'Zeugnis',f:[['art','Beiblatt zum','chips',{ch:[['ab','Abschlusszeugnis'],['ag','Abgangszeugnis']]}],['sj','Schuljahr','text',{req:1,ex:'z. B. 2026/27'}],['klasse','Klasse','text',{req:1,ex:'z. B. 10A1'}],['datum','Datum (wie auf dem Zeugnis)','date',{req:1}],['lk','Klassenleitung (Name)','text',{req:1,ex:'z. B. M. Mustermann'}],['lk2','2. Klassenleitung (Name)','text',{ex:'z. B. A. Beispiel'}]]},
   {t:'Kind & Fehlstunden',f:[['kind','Name, Vorname','text',{req:1,ex:'z. B. Mustermann, M.'}],['ges','Fehlstunden gesamt','num',{req:1,ex:'z. B. 24'}],['un','davon unentschuldigt','num',{req:1,ex:'z. B. 2',warn:d=>d.un!==''&&d.ges!==''&&+d.un>+d.ges?'Unentschuldigt ist mehr als gesamt – bitte prüfen.':''}]]}],
@@ -4127,7 +4145,7 @@ const spV=x=>{x=String(x||'').trim();const c=x.indexOf(',');if(c>0&&x.slice(c+1)
 /* 22.12.: Einladung und Aushang zur Lehrerkonferenz (für die Schulleitung) */
 const LKA=[['I','Information'],['AT','Austausch'],['B','Beschluss'],['MB','Meinungsbildung'],['A','Anweisung'],['AP','Appell'],['LR','Lehrerrat'],['FM','Feedback und Metakommunikation'],['V','Verschiedenes']];
 const lkPause=r=>/^pause\b/i.test(String(r.t||'').trim()),lkMin=d=>d.T.reduce((a,r)=>a+(parseInt(r.z)||0),0),lkT=x=>{const m=/^(\d\d?):(\d\d)/.exec(x||'');return m?+m[1]*60+ +m[2]:null};
-FORMS.lke={l:'Lehrerkonferenz: Einladung und Aushang',d:'Tagesordnung zum Aushängen und Verschicken',sl:true,
+FORMS.lke={l:'Lehrerkonferenz: Einladung',d:'Tagesordnung, auch zum Aushängen',sl:true,
  infoT:'Hinweis: Fristen für die Einladung',info:`<ul><li><b>Frist (§ 63 Abs. 1):</b> Die Einladung geht mindestens sieben Tage vorher schriftlich raus, zusammen mit der Tagesordnung und den Beratungsunterlagen.</li><li><b>Vorsitz (§ 68 Abs. 1):</b> Die Schulleitung leitet die Lehrerkonferenz.</li></ul><p class="src">Quelle: Schulgesetz NRW, §§ 63 und 68, Fassung ab 15.12.2026 (recht.nrw.de).</p>`,
  init:()=>({nr:'',sj:'',tag:'',beg:'',end:'',ort:'',prot:'',hin:'',T:[],leg:true,datE:todayISO(),slname:FSL}),
  steps:[{t:'Konferenz',f:[['tag','Datum der Konferenz','date',{req:1}],['nr','Die wievielte im Schuljahr?','num',{ex:'z. B. 1'}],['beg','Beginn','time',{req:1}],['end','Ende','time',{warn:d=>{const a=lkT(d.beg),b=lkT(d.end),n=lkMin(d);return a==null||b==null?'':b<=a?'Das Ende liegt vor dem Beginn.':n>b-a?`Die Tagesordnung braucht ${n} Minuten, geplant sind nur ${b-a}.`:''}}],['ort','Ort','text',{req:1,ex:'z. B. Mensa'}],['prot','Protokollführung','text',{ex:'z. B. A. Beispiel'}]]},
@@ -4152,7 +4170,7 @@ FORMS.lke={l:'Lehrerkonferenz: Einladung und Aushang',d:'Tagesordnung zum Aushä
   B.push(`<div class="gksx"><p>Düsseldorf, ${H(v(dNum(d.datE),'Datum'),m)}</p>${fSigs([['',`${opt0(d.slname)||H(v('','Name'),m)} · Schulleitung`]])}</div>`);
   return[{t:'Einladung zur Lehrerkonferenz',B,datum:d.datE,side:false,fit:true,zoom:false,pnum:true,mw:174}]}};
 Object.defineProperty(FNAME,'lke',{configurable:true,get(){return'Einladung Lehrerkonferenz'+(FDa().tag?' '+dNum(FDa().tag):'')}});
-FORMS.spk={l:'Speaking Test Terminvergabe',d:'Vorbereitung und Prüfung · Zettel für die Schüler/innen · Terminliste',
+FORMS.spk={l:'Speaking Test Terminvergabe',d:'Zettel und Terminliste',
  init:()=>({klasse:'',tag:'',lk:'',lk2:'',vraum:'',praum:'',beg:'',vor:'10',dauer:'10',abst:'0',namen:'',aus:['z','l','e'],pro:'4',thema:'',datum:todayISO()}),
  steps:[{t:'Speaking Test',f:[['klasse','Klasse / Kurs','text',{req:1,ex:'z. B. 9b oder E-Kurs 9'}],['tag','Datum','date',{req:1}],['vraum','Vorbereitungsraum','text',{ex:'z. B. 3.09'}],['praum','Prüfungsraum','text',{ex:'z. B. 3.01'}],['lk','Lehrkraft (Name)','text',{req:1,ex:'z. B. M. Mustermann'}],['lk2','2. Lehrkraft (Name)','text',{ex:'z. B. A. Beispiel'}],['thema','Hinweis zur Vorbereitung','area',{rows:2,ex:'z. B. Bitte bring einen Stift mit.'}]]},
   {t:'Termine',f:[['beg','Erste Vorbereitung um','time',{req:1}],['vor','Vorbereitungszeit (Minuten)','num',{req:1,ex:'z. B. 10',warn:d=>+d.vor>(+d.dauer||0)+(+d.abst||0)?'Die Vorbereitung dauert länger als eine Prüfung: Im Vorbereitungsraum sitzen dann mehrere gleichzeitig.':''}],['dauer','Dauer einer Prüfung (Minuten)','num',{req:1,ex:'z. B. 10'}],['abst','Pause zwischen zwei Prüfungen (Minuten)','num',{ex:'z. B. 5'}],['namen','Schüler/innen und Beginn der Vorbereitung','tzn']]},
@@ -4205,17 +4223,20 @@ function forender(){
   V.classList.toggle('pro',pro);V.classList.toggle('last',!!last);
   let choose=`<div class="esec"><h3>${foPR?'Welches Protokoll?':'Welches Formular?'}</h3><div class="anl fochoose">${Object.entries(FORMS).filter(([k])=>foPR?FPR.includes(k):!FOFF.includes(k)).sort((a,b)=>a[1].l.localeCompare(b[1].l,'de')).map(([k,x])=>`<button type="button" data-form="${k}"${x.sl===true?' class="slk"':''} aria-pressed="${fo.id===k}"><span>${esc(x.l)}</span><small>${esc(x.d)}</small>${x.sl?`<small class="slt">${x.sl===true?'Nur für die Schulleitung':x.sl}</small>`:''}</button>`).join('')}</div></div>`;
   const chooseEB=F?`<div class="esec"><p class="muted" style="margin:0;font-size:15px">Elternbrief: <b>${esc(F.l)}</b> · <a class="lnk" href="#elternbrief">anderes Anliegen wählen</a></p></div>`:'';
+  const isw=foPR?'Protokoll':'Formular',cur=F?`<div class="fopick"><span><i>${isw}: </i><b>${esc(F.l)}</b></span><button type="button" class="lnk" id="foswitch">anderes wählen</button></div>`:'';
+  if(F&&!fo.pick)choose=cur;
   if(foEB)choose=chooseEB;
   let h='';
-  if(!F)h=choose;
+  V.classList.toggle('nosel',!foEB&&(!F||!!fo.pick));
+  if(!F||(fo.pick&&!foEB))h=choose;
   else if(pro)h=choose+F.steps.map((s,i)=>`<div class="esec${s.sl||F.sl===true?' slz':''}"><h3>${i+1}. ${esc(s.t)}${s.sl?SLT:''}</h3><div class="eg">${fStepH(s,d,i)}</div></div>`).join('');
   else if(last)h=`<p class="sn">Schritt ${fo.step+1} von ${fo.step+1}</p><h2>Fertig!</h2><p class="lead">${foPR?'Protokoll':'Formular'} prüfen, dann <b>„Als PDF speichern“</b> oder <b>„Drucken“</b> antippen.${F.next?' Für weitere Kinder: <b>„Nächstes Kind“</b>.':''}</p>${missBox('f',foMiss(),phMiss(fPapers()))}`;
   else{const s=F.steps[fo.step];h=(fo.step===0?choose:'')+`<div class="esec${s.sl||F.sl===true?' slz':''}"><p class="sn">Schritt ${fo.step+1} von ${F.steps.length+1}</p><h2>${esc(s.t)}</h2>${s.sl?SLT:''}<div class="eg">${fStepH(s,d,fo.step)}</div></div>`}
-  if(F&&!pro&&fo.step&&!foEB)h=`<p class="muted" style="margin:0 0 10px;font-size:15px">${foPR?'Protokoll':'Formular'}: <b>${esc(F.l)}</b> · <button type="button" class="lnk" id="foswitch">anderes ${foPR?'Protokoll':'Formular'} wählen</button></p>`+h;
-  if(F&&!pro)h+=`<p class="err" id="foerr" role="alert"></p><div class="nav">${fo.step?'<button type="button" class="ghost" id="foback">‹ Zurück</button>':'<span></span>'}${!last?'<button type="button" class="fw" id="fofw">Weiter ›</button>':F.next?'<button type="button" class="fw" id="fonext2">Nächstes Kind ›</button>':'<span></span>'}</div>`;
+  if(F&&!pro&&fo.step&&!foEB&&!fo.pick)h=cur+h;
+  if(F&&!pro&&!(fo.pick&&!foEB))h+=`<p class="err" id="foerr" role="alert"></p><div class="nav">${fo.step?'<button type="button" class="ghost" id="foback">‹ Zurück</button>':'<span></span>'}${!last?'<button type="button" class="fw" id="fofw">Weiter ›</button>':F.next?'<button type="button" class="fw" id="fonext2">Nächstes Kind ›</button>':'<span></span>'}</div>`;
   $('fostep').innerHTML=h;
   $('foprev').innerHTML=`<h2>Vorschau</h2>${F?`<div class="row2" style="margin:0 0 14px"><button type="button" id="fopdf" style="background:var(--blue);color:#fff">Als PDF speichern</button><button type="button" class="ghost" id="foprint">Drucken</button><span id="fomsg" class="toast" role="status"></span></div>`:''}${F?'<div id="fopaper" class="pw"></div>':'<p class="muted">Bitte zuerst ein Formular auswählen.</p>'}${F?`<p class="muted note">Gelb markiert = fehlt noch.${PNOTE(1)}</p>${F.next?'<div class="row2"><button type="button" class="ghost" id="fonext">Nächstes Kind</button></div><p class="muted note">„Nächstes Kind“ legt das fertige Formular in die <b>Sammelmappe</b> und leert nur die Angaben zum Kind. Am Ende kannst du die ganze Klasse auf einmal als PDF speichern oder drucken.</p><div id="fosam"></div>':''}`:''}`;
-  $('fostepsband').hidden=pro||!F;
+  $('fostepsband').hidden=pro||!F||(!!fo.pick&&!foEB);
   $('fomode').hidden=!F;{const I=F&&F.info||'',X=$('foinfo');X.hidden=!I;if(!I)X.open=false;$('foinfos').textContent=F&&F.infoT||'Hinweis';$('foinfob').innerHTML=I.replace(/(§§?|Abs\.|Nr\.) (?=\d)/g,'$1&nbsp;')}
   foprev();
 }
@@ -4242,9 +4263,9 @@ $('fostep').addEventListener('input',e=>{const t=e.target,d=fo.id&&FDa();if(!d)r
   if(dep&&f.find(x=>x[0]===k)&&f.find(x=>x[0]===k)[3]&&f.find(x=>x[0]===k)[3].warn){const w=f.find(x=>x[0]===k)[3].warn(d);let el=t.parentNode.querySelector('.nwarn');if(w&&!el){t.insertAdjacentHTML('afterend',`<p class="nwarn" style="margin:6px 0 0"></p>`);el=t.parentNode.querySelector('.nwarn')}if(el){if(w)el.textContent=w;else el.remove()}}
   if($('foerr'))$('foerr').textContent='';foprev()});
 $('fostep').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.form){if(fo.id!==b.dataset.form){fo.id=b.dataset.form;fo.step=0}forender();return}
+  if(b.dataset.form){if(fo.id!==b.dataset.form){fo.id=b.dataset.form;fo.step=0}fo.pick=false;forender();window.scrollTo({top:0});return}
   const d=fo.id&&FDa();
-  if(b.id==='foswitch'){fo.step=0;forender();return}if(b.id==='fofw')return fogo(fo.step+1);if(b.id==='foback')return fogo(fo.step-1);if(b.id==='fonext2')return foNext();
+  if(b.id==='foswitch'){fo.pick=true;forender();window.scrollTo({top:0});return}if(b.id==='fofw')return fogo(fo.step+1);if(b.id==='foback')return fogo(fo.step-1);if(b.id==='fonext2')return foNext();
   if(!d)return;
   if(b.dataset.rmv){const R=d[b.dataset.rk],i=+b.dataset.ri,j=i+ +b.dataset.rmv;if(R[j]){[R[i],R[j]]=[R[j],R[i]];prRe(b.dataset.rk,d)}return}
   if(b.dataset.rm){const r=d[b.dataset.rk][+b.dataset.ri],a=r[b.dataset.rc]||(r[b.dataset.rc]=[]),i=a.indexOf(b.dataset.rm);if(i<0)a.push(b.dataset.rm);else a.splice(i,1);prRe(b.dataset.rk,d);return}
@@ -4494,7 +4515,7 @@ function srFind(q){const W=srN(q).split(' ').filter(Boolean);if(!W.length)return
  return srIndex().map(r=>{let s=0;for(const w of W){const kw=r.k.split(' ');const ht=r.h.split(' ');if(ht.some(x=>x.startsWith(w)))s+=4;else if(w.length>3&&ht.some(x=>x.includes(w)))s+=3;else if(kw.some(x=>x.startsWith(w)))s+=1;else if(w.length>3&&r.k.includes(w))s+=.5;else return null}return{r,s}}).filter(Boolean).sort((a,b)=>b.s-a.s||a.r.t.localeCompare(b.r.t,'de')).slice(0,8).map(x=>x.r)}
 function srGo(r){const box=$('srr');box.hidden=true;$('srq').value='';
  if(r.go.url){const a=document.createElement('a');a.href=r.go.url;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();return}
- location.hash=r.go.hash;if(r.go.sel)setTimeout(()=>{const b=[...document.querySelectorAll(r.go.sel)].find(x=>x.offsetParent);if(b){b.click();b.scrollIntoView({block:'center',behavior:'smooth'})}},250)}
+ location.hash=r.go.hash;if(r.go.sel)setTimeout(()=>{if(/^#(formulare|protokolle)$/.test(r.go.hash)&&fo.id){fo.pick=true;forender()}const b=[...document.querySelectorAll(r.go.sel)].find(x=>x.offsetParent);if(b){b.click();b.scrollIntoView({block:'center',behavior:'smooth'})}},250)}
 (function(){const q=$('srq'),box=$('srr');if(!q)return;let L=[];const fimg='data:image/webp;base64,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';
  const draw=()=>{const v=q.value.trim();if(!v){box.hidden=true;return}L=srFind(v);
   box.innerHTML=`<div class="srh">${fimg?`<span class="srf"><img src="${fimg}" alt=""></span>`:''}<p>${L.length?`Ferdi hat ${L.length===1?'einen Treffer':L.length+' Treffer'} für „${esc(v)}“ gefunden:`:`Ferdi hat zu „${esc(v)}“ leider nichts gefunden. Versuch es mit einem anderen Wort, z. B. „Brief“, „Antrag“ oder „Konferenz“.`}</p></div>`+(L.length?`<ul>${L.map((r,i)=>`<li><button type="button" data-sr="${i}"><b>${esc(r.t)}</b><small>${esc(r.p)}</small></button></li>`).join('')}</ul>`:'');
@@ -4639,7 +4660,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20261222074501', later=false;
+  var APPV='20261222075330', later=false;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
