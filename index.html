@@ -4701,10 +4701,34 @@ function vWays(G,goal,bad,max=6){if(goal(G))return[];const I=G.map((x,i)=>i).fil
  return hit.map(H=>H.map((x,i)=>x.n!==G[i].n?{f:x.f,to:x.n}:null).filter(Boolean)).sort((a,b)=>a.length-b.length)}
 const V_L={1:'sehr gut (1)',2:'gut (2)',3:'befriedigend (3)',4:'ausreichend (4)',5:'mangelhaft (5)'};
 const vF=f=>f.replace(' (Gesamtnote)','').replace(/ Grundkurs$/,' (G-Kurs)').replace(/ Erweiterungskurs$/,' (E-Kurs)'),vWay=w=>w.map(x=>`${vF(x.f)} mindestens ${V_L[x.to]}`).join(' und '),vOr=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' oder '+a[a.length-1];
+/* Ziel weit weg: konkrete Beispiele mit möglichst wenigen Notenstufen (Zielnoten 5 bis 2; die besten übrigen Fächer zuerst) */
+function vMin(G,goal){const gr=()=>{const l=all.lo??99;return l>9?l:l+2},K=x=>vDME(x.f)||vNW(x.f)||vWA(x.f),c=G.filter(K),all=[],L=[],T=n=>[n,...[5,4,3,2].filter(z=>z<n)];
+ /* Obergrenze vorab: alle Fächer auf 4, 3 oder 2 – hält die Suche kurz */
+ for(const t of[4,3,2]){const H=G.map(x=>({...x,n:Math.min(x.n,t)}));if(goal(H)){all.lo=G.reduce((q,x,i)=>q+x.n-H[i].n,0);break}}
+ const W=G.some(x=>vW(x.f))?[-1,1]:[1];
+ for(const w of W){const o=G.filter(x=>!K(x)).sort((a,b)=>a.n-b.n||w*(vW(a.f)-vW(b.f))),m=o.length,h6=o.some(x=>x.n>5),da=new Set();
+  for(let a=0;a<=m;a++)for(let b=a;b<=m;b++)for(let e=b;e<=m;e++)for(let g=e;g<=(h6?m:e);g++){const O=o.map((x,i)=>({...x,n:Math.min(x.n,i<a?2:i<b?3:i<e?4:i<g?5:6)}));
+   const co=O.reduce((q,x,i)=>q+o[i].n-x.n,0);const key=O.map(x=>x.n).join('');if(co>gr()||da.has(key))continue;da.add(key);
+   L.push([co,O,o])}}
+ /* billigste Kombinationen zuerst, dann abbrechen */
+ let Cs=[[0,[]]];for(const x of c)Cs=Cs.flatMap(([d,C])=>T(x.n).map(n=>[d+x.n-n,[...C,{...x,n}]]));Cs.sort((a,b)=>a[0]-b[0]);L.sort((a,b)=>a[0]-b[0]);
+ const mC=Cs[Cs.length-1][0],mL=L[L.length-1][0];
+ for(let D=0;D<=gr()&&D<=mC+mL;D++)for(const[co,O,o]of L){if(co>D)break;for(const C of byC(D-co)){const H=[...C,...O];if(!goal(H))continue;all.lo=Math.min(all.lo??99,D);const A=[...c,...o];
+  all.push({d:D,mx:Math.max(...H.map((x,j)=>A[j].n-x.n)),k:C.map(x=>x.n).join(''),w:H.filter((x,j)=>x.n<A[j].n)})}}
+ function byC(d){if(!byC.m){byC.m={};for(const[q,C]of Cs)(byC.m[q]=byC.m[q]||[]).push(C)}return byC.m[d]||[]}
+ return all.sort((a,b)=>a.d-b.d||a.mx-b.mx||a.w.length-b.w.length)}
+function vBsp(G,goal){let A=vMin(G,goal),ek='';
+ if(!A.length){A=vMin(G.map(x=>vM(x.f)||vE(x.f)?{...x,ek:true}:x),goal);ek=' Außerdem muss Englisch oder Mathematik im E-Kurs belegt sein.'}
+ if(!A.length)return'Dafür sind zu wenige Fächer eingetragen.';
+ if(!A[0].d)return'Die Noten reichen schon. Es fehlt nur der E-Kurs in Englisch oder Mathematik.';
+ const nr=x=>G.findIndex(y=>y.f===x.f),und=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' und '+a[a.length-1],txt=w=>und([5,4,3,2].map(z=>[z,w.filter(x=>x.n===z).sort((a,b)=>nr(a)-nr(b))]).filter(q=>q[1].length).map(([z,l])=>und(l.map(x=>vF(x.f)))+' auf '+V_L[z]));
+ /* zweites Beispiel nur, wenn es wirklich ein anderer Weg ist und die Liste kurz bleibt */
+ const B=A[0].w.length>5?null:A.find(x=>x.k!==A[0].k&&x.d<=A[0].d+2&&x.w.length<6&&A[0].w.some(y=>(x.w.find(q=>q.f===y.f)||{n:9}).n>y.n));
+ return`Zum Beispiel: ${txt(A[0].w)}${B?' – oder: '+txt(B.w):''}. ${A[0].d===1?'Es fehlt':'Es fehlen'} insgesamt mindestens ${A[0].d===1?'eine Notenstufe':A[0].d+' Notenstufen'}.${ek}`}
 function vCheck(kl,G){const r={cls:'',head:'',sub:'',L:[]},have=[vD,vM,vE].map(t=>G.some(x=>t(x.f)));
  if(have.includes(false)){r.head='Noch nicht genug Noten';r.sub='Es fehlt: '+['Deutsch','Mathematik','Englisch'].filter((x,i)=>!have[i]).join(', ')+'.';return r}
  const goal=vGoal(kl),ok=goal(G),np=vNP(G,kl,goal,false),nx={6:'Klasse 7',7:'Klasse 8',8:'Klasse 9',9:'Klasse 10'}[kl],wy=(g,bad)=>vWays(G,g,bad).slice(0,3).map(vWay);
- const need=(t,g,bad)=>{const w=wy(g,bad);r.L.push([t,w.length?w.join(' – oder ')+'.':'Dafür wären in mehreren Fächern deutlich bessere Noten nötig.'])};
+ const need=(t,g,bad)=>{const w=wy(g,bad);r.L.push([t,w.length?w.join(' – oder ')+'.':vBsp(G,g)])};
  const npL=a=>r.L.push(['Nachprüfung möglich in '+vOr(a.map(x=>vF(x.f))),`Bei Bestehen (${a.length>1?'jeweils ':''}eine Notenstufe besser) ist das Ziel erreicht.${a.length>1?' Das Kind wählt ein Fach.':''}`]);
  if(kl==='9'){const B=vTypB(G),nb=vNP(G,kl,vTypB,true);r.ok=ok;r.goal=ok;
   if(B){r.cls='g';r.head='Versetzt in Klasse 10 Typ B';r.sub='Mit der Versetzung ist auch der Erste Schulabschluss erreicht.'}
@@ -4807,7 +4831,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20261222124721', later=0, last=0;
+  var APPV='20261222125154', later=0, last=0;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
