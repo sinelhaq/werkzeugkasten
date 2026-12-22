@@ -1089,7 +1089,7 @@ html body header:not(.hero) .top>div:has(>.mode:not([hidden]):not([style*="none"
 </ul>
 
 <h2>Hosting der Handy-App</h2>
-<p>Die Handy-App wird über GitHub Pages bereitgestellt (GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA). Beim Aufruf der Seite verarbeitet GitHub technisch notwendige Verbindungsdaten wie die IP-Adresse und den Zeitpunkt des Aufrufs, um die Seite auszuliefern und vor Missbrauch zu schützen. Rechtsgrundlage ist das berechtigte Interesse an einer sicheren und funktionierenden Bereitstellung (Art. 6 Abs. 1 lit. f DSGVO). Deine Eingaben im Werkzeugkasten erhält GitHub nicht. Mehr dazu in der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">Datenschutzerklärung von GitHub</a>.</p>
+<p>Die Web-App wird über Cloudflare Pages bereitgestellt (Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA). Unter der bisherigen Adresse (github.io) läuft sie zusätzlich über GitHub Pages (GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA). Beim Aufruf der Seite verarbeitet der jeweilige Anbieter technisch notwendige Verbindungsdaten wie die IP-Adresse und den Zeitpunkt des Aufrufs, um die Seite auszuliefern und vor Missbrauch zu schützen. Rechtsgrundlage ist das berechtigte Interesse an einer sicheren und funktionierenden Bereitstellung (Art. 6 Abs. 1 lit. f DSGVO). Deine Eingaben im Werkzeugkasten erhalten Cloudflare und GitHub nicht. Mehr dazu in der <a href="https://www.cloudflare.com/de-de/privacypolicy/" target="_blank" rel="noopener">Datenschutzrichtlinie von Cloudflare</a> und in der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">Datenschutzerklärung von GitHub</a>.</p>
 <p>Damit die App auch ohne Internet startet, legt der Browser eine Kopie der App-Dateien auf dem Gerät ab. Darin stehen nur die Programmdateien, keine Eingaben.</p>
 <p>Die Offline-Datei läuft vollständig ohne Internetverbindung. Dabei werden keinerlei Daten übertragen.</p>
 
@@ -4660,7 +4660,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20261222081539', later=0, last=0;
+  var APPV='20261222085855', later=0, last=0;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
