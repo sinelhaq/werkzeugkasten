@@ -228,6 +228,7 @@ label small{font-weight:400;color:var(--soft)}
 .paper .side{position:absolute;left:168.5mm;top:37.5mm;width:36mm;font:400 7.6pt/1.42 Verdana,'DejaVu Sans',sans-serif;color:#1a1a1a}
 .paper .side b{display:block;font-weight:700}
 .paper .side .dl{display:block;border-bottom:.25mm solid #7f97ad;width:30mm;min-height:4.6mm;padding-top:1.4mm}
+.paper .side .sml{display:block;white-space:nowrap;letter-spacing:-.1mm}
 .paper .s2{top:197mm}
 .paper .dusw{position:absolute;left:170mm;top:141.5mm;width:34mm}
 .prow{border:1px solid var(--line);border-radius:12px;padding:8px 12px 12px;margin:0 0 10px;background:var(--card)}
@@ -2525,7 +2526,7 @@ function sheet({blocks,sl='',adr=[],ftt='',datum='',mark=true,fit=true,side=true
   const n=pages.length,ft=i=>`<div class="ft"><b class="fw">WFS</b><span class="fs">|</span><span class="gs"><i>GEMEINSAM</i> <i>SIND WIR</i> <i>STARK</i></span>${n>1||pnum?` · Seite ${i+1} von ${n}`:''}</div>`;
   const head=`<div class="lh"><img class="dus" src="${IMG_DUS}" alt=""><div class="sn_">Wilhelm-Ferdinand-Schüßler-Tagesschule<br>Landeshauptstadt Düsseldorf</div><img class="wfs" src="${IMG_WFS}" alt=""></div>
 <div class="rule"><i></i><i></i><i></i></div>
-<aside class="side"><b>Landeshauptstadt<br>Düsseldorf</b>Wilhelm-Ferdinand-<br>Schüßler-Tagesschule<br>Städt. Gemeinschafts-<br>hauptschule<br>Sekundarstufe I<br><br>Rather Kreuzweg 21<br>40472 Düsseldorf<br><br><b>Telefon</b>0211.89-92881<br><b>Fax</b>0211.89-29305<br><b>E-Mail</b>gh.ratherkreuzweg@wfs<br>-tagesschule.nrw.schule<br><b>Datum</b><span class="dl">${H(v(dKurzZ(datum),'Datum'),mark)}</span></aside>
+<aside class="side"><b>Landeshauptstadt<br>Düsseldorf</b>Wilhelm-Ferdinand-<br>Schüßler-Tagesschule<br>Städt. Gemeinschafts-<br>hauptschule<br>Sekundarstufe I<br><br>Rather Kreuzweg 21<br>40472 Düsseldorf<br><br><b>Telefon</b>0211.89-92881<br><b>Fax</b>0211.89-29305<br><b>E-Mail</b><span class="sml">gh.ratherkreuzweg<br>@wfs-tagesschule.nrw.schule</span><b>Datum</b><span class="dl">${H(v(dKurzZ(datum),'Datum'),mark)}</span></aside>
 <img class="dusw" src="${IMG_DUSW}" alt="Düsseldorf – Nähe trifft Freiheit">
 <aside class="side s2"><b>Öffnungszeiten<br>Sekretariat</b>Mo-Fr<br>07:45 - 13:00 Uhr<br><br><b>Bus</b>730, 776, M1<br>Rath Mitte<br><br><b>Bahn</b>701<br>Rath Mitte<br><br><b>U-Bahn</b>U71<br>Rath Mitte<br><br><b>S-Bahn</b>S6<br>Rath-Mitte-S</aside>`;
   const headN=`<div class="lhn">Wilhelm-Ferdinand-Schüßler-Tagesschule · ${ftt}</div><div class="rule rn"><i></i><i></i><i></i></div>`;
@@ -4846,7 +4847,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20261222221037', later=0, last=0;
+  var APPV='20261224090717', later=0, last=0;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
