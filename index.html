@@ -3966,9 +3966,9 @@ function prRows(k,d){const o=prF(k),R=d[k];
 const prNew=(k,d)=>Object.assign({ab:'e'},prF(k).init?prF(k).init(d):{});
 function prRe(k,d,focus){const el=$('prw_'+k);if(el)el.innerHTML=prRows(k,d);foprev();if(focus&&el){const x=el.querySelectorAll('.prow');const l=x[x.length-1];const y=l&&l.querySelector('input,textarea');y&&y.focus()}}
 /* Beschlusslisten */
-const ZKB={ende:[['nv','nicht versetzt'],['np','Nachprüfung'],['vb','versetzt durch Beschluss'],['fw','freiwillige Wiederholung'],['ab','Abschluss erreicht'],['ke','angestrebter Abschluss nicht erreicht'],['sf','Schulformwechsel'],['so','Sonstiges']],
- hj:[['vg','Versetzung gefährdet'],['ag','Abschluss gefährdet'],['sf','Schulformwechsel'],['so','Sonstiges']]};
-const ZKBC={nv:'r',np:'o',vb:'g',fw:'b',ab:'g',ke:'r',sf:'b',so:'b',vg:'o',ag:'o'};
+const ZKB={ende:[['nv','nicht versetzt'],['np','Nachprüfung'],['vb','versetzt durch Beschluss'],['fw','freiwillige Wiederholung'],['ab','Abschluss erreicht'],['ke','angestrebter Abschluss nicht erreicht'],['sf','Schulformwechsel'],['fa','Frühabgänger'],['so','Sonstiges']],
+ hj:[['vg','Versetzung gefährdet'],['ag','Abschluss gefährdet'],['sf','Schulformwechsel'],['fa','Frühabgänger'],['so','Sonstiges']]};
+const ZKBC={nv:'r',np:'o',vb:'g',fw:'b',ab:'g',ke:'r',sf:'b',fa:'o',so:'b',vg:'o',ag:'o'};
 const ZKA=[['esa','Erster Schulabschluss (Hauptschulabschluss)'],['eesa','Erweiterter Erster Schulabschluss (HSA nach Klasse 10)'],['msa','Mittlerer Schulabschluss (FOR)'],['msaq','Mittlerer Schulabschluss mit Qualifikation (FOR-Q)']];
 const ZKF=['Englisch','Mathematik'];
 const ZKDZ=[['w','nimmt weiterhin an der Deutschförderung teil'],['n','nimmt nicht mehr an der Deutschförderung teil und erhält Noten']];
@@ -3983,7 +3983,7 @@ function zkFolge(r,d){const j=prJ(d.klasse),nk=opt0(r.z);
   switch(r.b){case'nv':return`wiederholt Klasse ${j||'…'}${nk?` (neue Klasse ${nk})`:''}`;case'fw':return`wiederholt freiwillig Klasse ${j||'…'}${nk?` (neue Klasse ${nk})`:''}`;
    case'vb':{const g=ZKG.find(x=>x[0]===r.vw),k=nk||(r.vw==='c'?'10 Typ A':j?j+1:'…');return(g?`Klasse ${k}`:`versetzt in Klasse ${k}`)+(g?` (${g[2].replace(/ /g,'\u00a0')})`:'')};case'np':return`Fach ${opt0(r.f)||'…'}; bei Bestehen Klasse ${nk||(j?j+1:'…')}`;
    case'ab':return esc((ZKA.find(a=>a[0]===r.a)||['','Abschluss: bitte antippen'])[1]);case'ke':return'';
-   case'sf':return`Wechsel ${opt0(r.z)?'nach/zu '+opt0(r.z):'der Schulform'}`;case'vg':case'ag':return opt0(r.f)?`Fächer: ${opt0(r.f)}`:'';default:return''}}
+   case'sf':return`Wechsel ${opt0(r.z)?'nach/zu '+opt0(r.z):'der Schulform'}`;case'fa':return`Nach dem Abgang: ${esc(opt0(r.na))||'noch offen'}`;case'vg':case'ag':return opt0(r.f)?`Fächer: ${opt0(r.f)}`:'';default:return''}}
 Object.assign(FORMS,{
  pzk:{l:'Zeugniskonferenz',d:'Versetzung, Abschlüsse, Kurswechsel',
   init:()=>({blank:'0',art:'ende',klasse:'',lk:'',lk2:'',sj:sjahr(todayISO()),datum:'',beg:'',end:'',raum:'',vors:'',prot:'',anw:'',sus:'',abst:'0',einl:true,bfg:true,tln:true,tnl:'',rest:true,noten:true,V:[],K:[],D:[],F:[],S:[],W:[],bem:''}),
@@ -3993,7 +3993,7 @@ Object.assign(FORMS,{
      cols:[{k:'n',l:'Name des Kindes',ex:'z. B. M. Mustermann'},{k:'b',l:'Beschluss',t:'chips',chf:zkB},{k:'vw',l:'Welcher Beschluss?',t:'chips',chf:zkG,show:(r,d)=>r.b==='vb'&&d.art!=='hj'},
       {k:'f',l:'Fach',ex:'z. B. Mathematik',show:r=>r.b==='np'},{k:'f',l:'Fächer',ex:'z. B. Englisch, Mathematik',opt:1,show:r=>r.b==='vg'||r.b==='ag'},
       {k:'a',l:'Welcher Abschluss?',t:'chips',ch:ZKA,show:r=>r.b==='ab'},
-      {k:'z',l:'Neue Klasse (falls schon bekannt)',ex:'z. B. 8c',opt:1,show:r=>['nv','fw','vb','np'].includes(r.b)},{k:'z',l:'Wohin?',ex:'z. B. Realschule',opt:1,show:r=>r.b==='sf'},
+      {k:'z',l:'Neue Klasse (falls schon bekannt)',ex:'z. B. 8c',opt:1,show:r=>['nv','fw','vb','np'].includes(r.b)},{k:'z',l:'Wohin?',ex:'z. B. Realschule',opt:1,show:r=>r.b==='sf'},{k:'na',l:'Was macht das Kind nach dem Abgang?',ex:'z. B. Berufskolleg, Ausbildung als Maler/in',w:1,show:r=>r.b==='fa'},
       {k:'g',l:'Begründung / Bemerkung',ex:'z. B. auf Antrag der Eltern',opt:1,w:1,show:r=>r.b!=='vb'},{k:'g',l:'Grund in Stichworten',ex:'z. B. lange Erkrankung im 2. Halbjahr',w:1,show:r=>r.b==='vb'},{...AB,noen:(r,d)=>d.art!=='hj',show:(r,d)=>d.abst==='1'}]}],['rest',fo.id==='pzk'&&prJ(FDa().klasse)===5?'Alle anderen Schülerinnen und Schüler gehen in Klasse 6 über':'Alle anderen Schülerinnen und Schüler sind versetzt','chk',{show:d=>d.art==='ende',hint:'Erst die Einzelfälle oben eintragen, dann hier abhaken.'}]]},
     {t:'Kurse (E/G)',f:[['K','Kurswechsel (Fachleistungsdifferenzierung)','rows',{add:'+ Kurswechsel hinzufügen',
      cols:[{k:'n',l:'Name des Kindes',ex:'z. B. M. Mustermann'},{k:'fa',l:'Fach',t:'chips',ch:ZKF.map(x=>[x,x])},{k:'ri',l:'Wechsel',t:'chips',ch:[['ge','G-Kurs → E-Kurs'],['eg','E-Kurs → G-Kurs']]},{...AB,show:(r,d)=>d.abst==='1'}]}]]},
@@ -4019,9 +4019,9 @@ Object.assign(FORMS,{
     B.push(prSec(5,'Weitere Beschlüsse und Sonstiges')+`<div class="fx"><div class="r"><div class="c" style="min-height:17mm"></div></div></div>`);
    }else{
     const c=x=>V.filter(r=>r.b===x).length,j=prJ(d.klasse),sus=+d.sus||0,T=[];
-    if(!hj){if(sus)T.push(['',sus,'Schüler/innen']);if(sus&&(!j||j<10)&&d.rest)T.push(['',Math.max(0,sus-c('nv')-c('np')-c('fw')-c('ke')-c('sf')-V.filter(zkU).length),j===5?'gehen in Kl. 6':'versetzt']);T.push(['r',c('nv'),'nicht versetzt'],['o',c('np'),'Nachprüfung']);if(c('fw'))T.push(['bl',c('fw'),'freiw. Wiederholung']);if(c('vb'))T.push(['g',c('vb'),'durch Beschluss']);if(c('ab')||c('ke'))T.push(['g',c('ab'),'Abschlüsse'])}
+    if(!hj){if(sus)T.push(['',sus,'Schüler/innen']);if(sus&&(!j||j<10)&&d.rest)T.push(['',Math.max(0,sus-c('nv')-c('np')-c('fw')-c('ke')-c('sf')-c('fa')-V.filter(zkU).length),j===5?'gehen in Kl. 6':'versetzt']);T.push(['r',c('nv'),'nicht versetzt'],['o',c('np'),'Nachprüfung']);if(c('fw'))T.push(['bl',c('fw'),'freiw. Wiederholung']);if(c('vb'))T.push(['g',c('vb'),'durch Beschluss']);if(c('ab')||c('ke'))T.push(['g',c('ab'),'Abschlüsse'])}
     else{if(sus)T.push(['',sus,'Schüler/innen']);T.push(['o',c('vg'),'Versetzung gefährdet']);if(c('ag'))T.push(['o',c('ag'),'Abschluss gefährdet'])}
-    T.push(['bl',K.length,'Kurswechsel']);
+    if(c('fa'))T.push(['o',c('fa'),'Frühabgänger']);T.push(['bl',K.length,'Kurswechsel']);
     const nn=[];
     B.push(`<h2 class="zph">Auf einen Blick</h2><div class="zps" style="grid-template-columns:repeat(${T.length},1fr)">${T.map(([k,n,l])=>`<div class="${k}"><b>${n}</b>${esc(l)}</div>`).join('')}</div>${nn.length?`<p class="zpn">${nn.join(' ')}</p>`:''}`);
     let s=1;const ac=(c,a)=>AJ?c+' .85fr':c,ah=a=>AJ?[...a,'Abstimmung']:a,av=(a,r,no)=>AJ?[...a,prAbS(r,no)]:a,nmB=r=>`<b>${H(v(opt0(r.n),'Name'),m)}</b>`;
@@ -4964,7 +4964,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20261224150408', later=0, last=0;
+  var APPV='20261224152010', later=0, last=0;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
