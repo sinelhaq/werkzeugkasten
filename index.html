@@ -793,6 +793,7 @@ html body header:not(.hero) .top>div:has(>.mode:not([hidden]):not([style*="none"
 .vhead{border-radius:12px;padding:14px 16px;font:700 21px/1.25 var(--cond);color:#fff;background:#5f6b76}.vhead small{display:block;font:400 15px/1.35 'Fira Sans',sans-serif;margin-top:4px}
 .vhead.g{background:#0a7d24}.vhead.r{background:#b3261e}.vhead.o{background:#9a5200}
 .vli{margin:14px 0 0;padding:0;list-style:none}.vli li{padding:8px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.4}.vli li b{display:block}
+.vli .vwl{padding:12px 0 10px}.vli .vwl>b{font-size:15px;margin-bottom:4px}.vwz{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:4px 0;font-size:15px;line-height:1.35}.vwz>span:first-child{min-width:0}.vst{flex:none;white-space:nowrap;font-variant-numeric:tabular-nums;color:light-dark(#5b6670,#9fb0c0)}.vst i{font-style:normal}.vli li .vst b{display:inline;color:var(--ink);font-weight:700}.vwz small{font-size:13.5px;color:light-dark(#5b6670,#9fb0c0)}.vwe{margin:4px 0 0;font-size:13.5px;color:light-dark(#5b6670,#9fb0c0)}.vwb{display:grid;grid-template-columns:68px minmax(0,1fr);gap:10px;padding:5px 0}.vwb+.vwb{border-top:1px solid var(--line)}.vwb em{font-style:normal;font-size:13.5px;color:light-dark(#5b6670,#9fb0c0);padding-top:5px}.vwb .vwz{padding:2.5px 0}
 .vbar{display:none}
 @media(max-width:820px){.vck .vbar.on{display:block;position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;border-radius:12px;padding:12px 16px;color:#fff;text-decoration:none;font:700 16px var(--cond);box-shadow:0 6px 20px #0005;background:#5f6b76}.vck .vbar.g{background:#0a7d24}.vck .vbar.r{background:#b3261e}.vck .vbar.o{background:#9a5200}.vck main.vc{padding-bottom:80px}}
 @media(max-width:640px){.vrow{grid-template-columns:minmax(0,1fr)}.vrow>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:10px}.vrow br{display:none}.vk{margin:0}.vn{gap:6px}.vn button{flex:1;width:auto}}
@@ -4857,24 +4858,39 @@ function vBsp(G,goal){let A=vMin(G,goal),ek='';
  const nr=x=>G.findIndex(y=>y.f===x.f),und=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' und '+a[a.length-1],txt=w=>und([5,4,3,2].map(z=>[z,w.filter(x=>x.n===z).sort((a,b)=>nr(a)-nr(b))]).filter(q=>q[1].length).map(([z,l])=>und(l.map(x=>vF(x.f)))+' auf '+V_L[z]));
  /* zweites Beispiel nur, wenn es wirklich ein anderer Weg ist und die Liste kurz bleibt */
  const B=A[0].w.length>5?null:A.find(x=>x.k!==A[0].k&&x.d<=A[0].d+2&&x.w.length<6&&A[0].w.some(y=>(x.w.find(q=>q.f===y.f)||{n:9}).n>y.n));
+ vBsp.w=[A[0],...(B?[B]:[])].map(q=>[...q.w].sort((a,b)=>nr(a)-nr(b)).map(x=>({f:x.f,to:x.n})));vBsp.e=`${A[0].d===1?'Es fehlt':'Es fehlen'} insgesamt mindestens ${A[0].d===1?'eine Notenstufe':A[0].d+' Notenstufen'}.${ek}`;
  return`Zum Beispiel: ${txt(A[0].w)}${B?' – oder: '+txt(B.w):''}. ${A[0].d===1?'Es fehlt':'Es fehlen'} insgesamt mindestens ${A[0].d===1?'eine Notenstufe':A[0].d+' Notenstufen'}.${ek}`}
+/* Wege als Liste „Fach 4 → 3“ statt Fließtext; Text zum Kopieren bleibt */
+function vWegH(o,G){const a=f=>(G.find(x=>x.f===f)||{}).n,st=x=>`<span class="vst"><i>${a(x.f)}</i> → <b>${x.to}</b></span>`,row=x=>`<div class="vwz"><span>${esc(vF(x.f))}</span>${st(x)}</div>`;
+ if(o.np)return o.np.map(row).join('');
+ const m=Math.min(...o.w.map(w=>w.length)),W=o.bsp?o.w:o.w.filter(w=>w.length===m);
+ if(!o.bsp&&W.length>1){/* austauschbare Fächer zusammenfassen – nur, wenn jede Kombination wirklich reicht */
+  const ix=f=>G.findIndex(x=>x.f===f),kk=x=>{const g=G[ix(x.f)];return[vDME(x.f)?0:1,g.ek?1:0,vW(x.f)?1:0,g.n,x.to].join()},mem=q=>G.filter(g=>kk({f:g.f,to:+q.split(',')[4]})===q).map(g=>g.f),P=new Map();
+  for(const w of W){const c={};for(const x of w){const q=kk(x);c[q]=(c[q]||0)+1}const e=Object.entries(c).sort();P.set(JSON.stringify(e),e)}
+  const comb=(a,n)=>!n?[[]]:a.flatMap((x,i)=>comb(a.slice(i+1),n-1).map(y=>[x,...y])),pr=[...P.values()];
+  const ok=pr.every(e=>{let H=[G];for(const[q,n]of e){const to=+q.split(',')[4];H=H.flatMap(h=>comb(mem(q),n).map(c=>h.map(x=>c.includes(x.f)?{...x,n:to}:x)));if(H.length>400)return false}return H.every(o.goal)});
+  if(ok){const zl=e=>e.map(([q,n])=>{const M=mem(q),t=+q.split(',')[4];if(n===M.length)return M.map(f=>row({f,to:t})).join('');
+    return`<div class="vwz"><span>${n>1?`<small>${['','','zwei','drei','vier'][n]||n} davon:</small> `:M.length>2?'<small>eins davon:</small> ':''}${n===1&&M.length===2?M.map(f=>esc(vF(f))).join(' oder '):M.map(f=>esc(vF(f))).join(', ')}</span>${st({f:M[0],to:t})}</div>`}).join('');
+   const Q=pr.slice(0,3);return Q.length===1?zl(Q[0]):Q.map((e,i)=>`<div class="vwb"><em>Weg ${i+1}</em><div>${zl(e)}</div></div>`).join('')}}
+ const S=W.slice(0,3);if(S.length===1)return S[0].map(row).join('');
+ return S.map((w,i)=>`<div class="vwb"><em>${o.bsp?'Beispiel':'Weg'} ${i+1}</em><div>${w.map(row).join('')}</div></div>`).join('')}
 function vCheck(kl,G){const r={cls:'',head:'',sub:'',L:[]},have=[vD,vM,vE].map(t=>G.some(x=>t(x.f)));
  if(have.includes(false)){r.head='Noch nicht genug Noten';r.sub='Es fehlt: '+['Deutsch','Mathematik','Englisch'].filter((x,i)=>!have[i]).join(', ')+'.';return r}
  const goal=vGoal(kl),ok=goal(G),np=vNP(G,kl,goal,false),nx={6:'Klasse 7',7:'Klasse 8',8:'Klasse 9',9:'Klasse 10'}[kl],wy=(g,bad)=>vWays(G,g,bad).slice(0,3).map(vWay);
- const need=(t,g,bad)=>{const w=wy(g,bad);r.L.push([t,w.length?w.join(' – oder ')+'.':vBsp(G,g)])};
- const npL=a=>r.L.push(['Nachprüfung möglich in '+vOr(a.map(x=>vF(x.f))),`Bei Bestehen (${a.length>1?'jeweils ':''}eine Notenstufe besser) ist das Ziel erreicht.${a.length>1?' Das Kind wählt ein Fach.':''}`]);
+ const need=(t,g,bad)=>{const w=wy(g,bad);vBsp.w=null;vBsp.e='';const T=w.length?w.join(' – oder ')+'.':vBsp(G,g);r.L.push([t,T,w.length?{w:vWays(G,g,bad),goal:g}:vBsp.w?{w:vBsp.w,bsp:1,e:vBsp.e}:null])};
+ const npL=a=>r.L.push(['Nachprüfung möglich in '+vOr(a.map(x=>vF(x.f))),`Bei Bestehen (${a.length>1?'jeweils ':''}eine Notenstufe besser) ist das Ziel erreicht.${a.length>1?' Das Kind wählt ein Fach.':''}`,{np:a,t:'Nachprüfung möglich',e:a.length>1?'Das Kind wählt ein Fach.':''}]);
  if(kl==='9'){const B=vTypB(G),nb=vNP(G,kl,vTypB,true);r.ok=ok;r.goal=ok;
   if(B){r.cls='g';r.head='Versetzt in Klasse 10 Typ B';r.sub='Mit der Versetzung ist auch der Erste Schulabschluss erreicht.'}
   else if(ok){r.cls='g';r.head='Versetzt in Klasse 10 Typ A';r.sub='Erster Schulabschluss erreicht. Die Voraussetzungen für Typ B fehlen noch.'}
   else{r.cls=np.length?'o':'r';r.head=np.length?'Nicht versetzt – Nachprüfung möglich':'Nicht versetzt';if(np.length)npL(np);need('Nötig für Klasse 10 Typ A',goal,true)}
   if(ok&&!vBase(G,vCore['9']))r.L.push(['Der E-Kurs gibt hier den Ausschlag','Für den Ersten Schulabschluss darf die Note im E-Kurs eine Stufe schlechter sein: Eine 5 zählt wie eine 4 (VV 40.2 zu § 40 APO-S I).']);
   if(!B){if(ok&&vTypB(G.map(x=>vM(x.f)||vE(x.f)?{...x,ek:true}:x)))r.L.push(['Für Typ B fehlt nur der E-Kurs','Die nötige Note muss in Englisch oder Mathematik im E-Kurs erreicht sein.']);
-   if(nb.length)r.L.push(['Nachprüfung für Typ B möglich in '+vOr(nb.map(x=>vF(x.f))),'Eine Notenstufe besser in einem dieser Fächer reicht für die Berechtigung (§ 44).']);else if(ok)need('Kürzester Weg zu Typ B',vTypB,false)}
+   if(nb.length)r.L.push(['Nachprüfung für Typ B möglich in '+vOr(nb.map(x=>vF(x.f))),'Eine Notenstufe besser in einem dieser Fächer reicht für die Berechtigung (§ 44).',{np:nb,t:'Nachprüfung für Typ B möglich',e:nb.length>1?'Ein Fach davon reicht (§ 44).':'§ 44 APO-S I'}]);else if(ok)need('Kürzester Weg zu Typ B',vTypB,false)}
   return r}
  if(kl==='10b'){const q=ok&&vQua(G);r.ok=ok;
   if(ok){r.cls='g';r.head=q?'Mittlerer Schulabschluss mit Qualifikation':'Mittlerer Schulabschluss ohne Qualifikation';r.sub=q?'Das Kind darf die gymnasiale Oberstufe besuchen.':'Die Berechtigung für die gymnasiale Oberstufe ist nicht erreicht.';
    const G1=G.filter(x=>!vW(x.f));if(G1.length<G.length&&vQua(G1)!==q)r.L.push(['WPU entscheidet hier mit','Ohne die WPU-Note wäre das Ergebnis bei der Qualifikation anders. Bitte mit der Schulleitung klären.']);
-   if(!q){const nq=vNP(G,kl,vQua,true);if(nq.length)r.L.push(['Nachprüfung für die Qualifikation möglich in '+vOr(nq.map(x=>vF(x.f))),'Eine Notenstufe besser in einem dieser Fächer reicht (§ 44).']);else need('Kürzester Weg zur Qualifikation',vQua,false)}}
+   if(!q){const nq=vNP(G,kl,vQua,true);if(nq.length)r.L.push(['Nachprüfung für die Qualifikation möglich in '+vOr(nq.map(x=>vF(x.f))),'Eine Notenstufe besser in einem dieser Fächer reicht (§ 44).',{np:nq,t:'Nachprüfung für die Qualifikation möglich',e:nq.length>1?'Ein Fach davon reicht (§ 44).':'§ 44 APO-S I'}]);else need('Kürzester Weg zur Qualifikation',vQua,false)}}
   else{r.cls=np.length?'o':'r';r.head='Kein Mittlerer Schulabschluss'+(np.length?' – Nachprüfung möglich':'');if(np.length)npL(np);need('Nötig für den Mittleren Schulabschluss',goal,true);
    if(vBase(G,vCore['10b']))r.L.push(['Erweiterter Erster Schulabschluss','Die Anforderungen dafür sind nach den Noten erfüllt (§ 41).'])}
   return r}
@@ -4897,7 +4913,7 @@ function vrender(){$('vkl').innerHTML=VKL.map(([k,l])=>`<button type="button" da
 function vres(){const bar=$('vbar');if(!vs.kl){$('vres').innerHTML='<h2>Ergebnis</h2><p class="muted" style="margin:0">Bitte zuerst die Klasse antippen.</p>';bar.className='vbar';return}
  if(!vs.go){$('vres').innerHTML='<h2>Ergebnis</h2><p class="muted" style="margin:0">Erst die Fächer auswählen, dann die Noten antippen.</p>';bar.className='vbar';return}
  const G=vG(),fe=vHas().flat().filter(f=>!vs.n[f]),r=fe.length?{cls:'',head:G.length?'Es fehlen noch Noten':'Noch keine Noten',sub:'Noch offen: '+fe.map(vF).join(', ')+'.',L:[]}:vCheck(vs.kl,G),mk=vs.kl==='9'&&['Englisch','Mathematik'].some(f=>vs.n[f]&&!vs.k[f]);
- $('vres').innerHTML=`<h2>Ergebnis</h2><div class="vhead ${r.cls}">${esc(r.head)}${r.sub?`<small>${esc(r.sub)}</small>`:''}</div>${r.L.length||mk?`<ul class="vli">${mk?'<li><b>G- oder E-Kurs?</b>Bitte bei Englisch und Mathematik antippen. Davon hängt das Ergebnis ab.</li>':''}${r.L.map(([a,b])=>`<li><b>${esc(a)}</b>${esc(b)}</li>`).join('')}</ul>`:''}<p class="muted note">${G.length} von ${G.length+fe.length} Noten eingetragen. Grundlage: APO-S I NRW. Den Beschluss fasst die Konferenz.</p>${r.cls?'<div class="row2" style="margin-top:10px"><button type="button" class="ghost" id="vcopy">Text kopieren</button><span id="vmsg" class="toast" role="status"></span></div>':''}`;
+ $('vres').innerHTML=`<h2>Ergebnis</h2><div class="vhead ${r.cls}">${esc(r.head)}${r.sub?`<small>${esc(r.sub)}</small>`:''}</div>${r.L.length||mk?`<ul class="vli">${mk?'<li><b>G- oder E-Kurs?</b>Bitte bei Englisch und Mathematik antippen. Davon hängt das Ergebnis ab.</li>':''}${r.L.map(([a,b,o])=>!o?`<li><b>${esc(a)}</b>${esc(b)}</li>`:`<li class="vwl"><b>${esc(o.t||a)}</b>${vWegH(o,G)}${o.e?`<p class="vwe">${esc(o.e)}</p>`:''}</li>`).join('')}</ul>`:''}<p class="muted note">${G.length} von ${G.length+fe.length} Noten eingetragen. Grundlage: APO-S I NRW. Den Beschluss fasst die Konferenz.</p>${r.cls?'<div class="row2" style="margin-top:10px"><button type="button" class="ghost" id="vcopy">Text kopieren</button><span id="vmsg" class="toast" role="status"></span></div>':''}`;
  bar.className='vbar '+r.cls+(r.cls?' on':'');bar.textContent=r.head+' ↓'}
 function vtab(v){$('v-zeugnisnote').classList.toggle('vck',v);for(const x of $('ztabs').querySelectorAll('button'))x.setAttribute('aria-pressed',(x.dataset.zt==='v')===v);
  $('zhow').innerHTML=v?'<li><b>Klasse</b> antippen, in der das Kind jetzt ist.</li><li><b>Fächer</b> auswählen, die das Kind hat, dann „Zu den Noten“.</li><li>Zu jedem Fach die <b>Note</b> antippen. In Klasse 9 bei Englisch und Mathematik auch G- oder E-Kurs.</li><li>Sind alle Noten da, erscheint das <b>Ergebnis</b>: versetzt, Nachprüfung oder nicht versetzt – und welche Noten fehlen.</li>':window._zhow}
@@ -4964,7 +4980,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20261224152010', later=0, last=0;
+  var APPV='20261224152648', later=0, last=0;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
