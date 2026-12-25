@@ -265,7 +265,7 @@ label small{font-weight:400;color:var(--soft)}
 .lk{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
 .lkc{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 24px #03406a1f;overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s}
 a.lkc:hover{transform:translateY(-3px);box-shadow:0 12px 30px #03406a33}
-.lkl{height:130px;display:grid;place-items:center;padding:18px 26px;background:#fff;border-bottom:1px solid var(--line)}.lkl img{max-width:82%;max-height:84px;object-fit:contain}
+.lkc .lkl{height:130px;display:grid;place-items:center;padding:18px 26px;background:#fff;border-bottom:1px solid var(--line)}.lkc .lkl img{max-width:82%;max-height:84px;object-fit:contain}
 .lkb{padding:14px 18px 16px;display:grid;gap:4px;align-content:start}.lkb b{font:700 19px 'Fira Sans Condensed',sans-serif}.lkd{font-size:14px;color:var(--soft)}
 .lkgo{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:14px;font-weight:600;color:var(--blue)}.lkgo svg,.lk2 svg{width:16px;height:16px;flex:none}
 .lk2{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.lk2 a{flex:1 1 auto;padding:0 12px;display:flex;align-items:center;justify-content:center;gap:6px;min-height:38px;border-radius:10px;border:1px solid var(--blue);color:var(--blue);text-decoration:none;font-weight:600;font-size:14.5px}
@@ -276,7 +276,7 @@ a.lkc:hover{transform:translateY(-3px);box-shadow:0 12px 30px #03406a33}
 #exm{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);margin:0;padding:11px 18px;border-radius:12px;background:#1c2b39;color:#fff;font-size:15px;box-shadow:0 6px 24px #0005;z-index:60}
 .exhit{background:color-mix(in srgb,var(--blue) 16%,transparent)!important}
 .lkn{margin-top:18px;font-size:14px;color:var(--soft)}
-@media(max-width:640px){.lk{grid-template-columns:1fr;gap:12px}.lkc{flex-direction:row;align-items:center}.lkl{height:84px;width:120px;flex:none;padding:10px;border-bottom:none;border-right:1px solid var(--line)}.lkl img{max-height:56px}.lkb{padding:10px 14px;flex:1;grid-template-columns:1fr auto;align-items:center}.lkb b{font-size:17px}.lkd{display:none}.lkgo{margin:0}.lkgo span{display:none}.lkgo svg{width:20px;height:20px}.lk2{grid-column:1/-1}}
+@media(max-width:640px){.lk{grid-template-columns:1fr;gap:12px}.lkc{flex-direction:row;align-items:center}.lkc .lkl{height:84px;width:120px;flex:none;padding:10px;border-bottom:none;border-right:1px solid var(--line)}.lkc .lkl img{max-height:56px}.lkb{padding:10px 14px;flex:1;grid-template-columns:1fr auto;align-items:center}.lkb b{font-size:17px}.lkd{display:none}.lkgo{margin:0}.lkgo span{display:none}.lkgo svg{width:20px;height:20px}.lk2{grid-column:1/-1}}
 .paper.ns0 .side,.paper.ns0 .dusw{display:none}.paper.ns0 .body,.paper.ns0 .slip{width:174mm}
 .paper .ft{position:absolute;left:18mm;right:18mm;top:283mm;border-top:.25mm solid #c9d6e2;padding-top:2.4mm;font-size:6.6pt;color:#555}
 .paper .fw{font-weight:800;color:#0b2a4a;letter-spacing:.1em}.paper .fs{color:#9aa4ae;margin:0 1.6mm}
@@ -872,6 +872,16 @@ html body header:not(.hero) .top>div:has(>.mode:not([hidden]):not([style*="none"
 #v-foerdertext .flh{margin:12px 0 6px;font-weight:600}#v-foerdertext .flh small{font-weight:400;color:var(--soft)}
 @media(max-width:640px){#v-foerdertext .ftl{grid-template-columns:minmax(0,1fr);gap:3px}#v-foerdertext .ftl>span{padding-top:0}#v-foerdertext .two.kid{grid-template-columns:1fr 1fr;gap:10px}#v-foerdertext .seg>span{flex-basis:52px}#v-foerdertext .seg button{padding:4px 3px;font-size:13px}#v-foerdertext .gs{gap:6px}#v-foerdertext .gs .seg,#v-foerdertext .gs .st{flex:1 1 auto}#v-foerdertext .gs button{font-size:12.5px;padding:4px 2px}}
 @media(max-width:375px){#v-foerdertext .gs button{font-size:12px;letter-spacing:-.2px;padding:4px 1px}}
+/* 25.12.: Zurück zur Auswahl */
+.zur{display:flex;align-items:center;justify-content:space-between;gap:6px 14px;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid var(--line);font-size:15px;line-height:1.25}
+.zur>b{text-align:right;min-width:0}
+.zurb{flex:none;display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:4px 14px 4px 9px;border-radius:9px;border:1px solid color-mix(in srgb,var(--blue) 35%,transparent);background:color-mix(in srgb,var(--blue) 9%,var(--card));color:var(--blue);font-size:15px;font-weight:600;line-height:1.2}
+.zurb:hover{background:color-mix(in srgb,var(--blue) 17%,var(--card))}
+.paper .sigs.lkl{align-items:flex-end}
+.zur+.esec{border-top:0;padding-top:0;margin-top:0}
+html body header:not(.hero) .top>div>.back[data-sel]:not(#_){width:40px}
+html body header:not(.hero) .top>div>.back[data-sel] svg{display:none}
+html body header:not(.hero) .top>div>.back[data-sel]::before{width:12px;height:12px;border-width:0 0 3px 3px;margin-left:5px}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1020,7 +1030,8 @@ addEventListener('hashchange',zu);})();
 <label><span>Fachlehrkraft</span><input data-ns="lk" id="nslk" placeholder="z. B. M. Mustermann" autocomplete="off"></label><label><span>Datum der Arbeit</span><input data-ns="datum" id="nsdatum" type="date"></label>
 <div class="w" id="nskomp"></div>
 <label class="w"><span>Noten aller Arbeiten <small>(eine Note pro Zeile, auch 2+ oder 3−)</small></span><textarea data-ns="noten" id="nsnoten" rows="8" placeholder="z. B.&#10;2&#10;3+&#10;4&#10;1−" autocomplete="off"></textarea><small class="muted" style="font-weight:400;font-size:14px">Note eintippen, Eingabetaste drücken, nächste Note. Bitte keine Kommas – „2,5“ wäre sonst keine gültige Note.</small></label>
-<div class="w" id="nsx"></div></div>
+<div class="w" id="nsx"></div>
+<label class="w"><span>Bemerkung <small>(optional)</small></span><textarea data-ns="bem" id="nsbem" rows="2" placeholder="z. B. Zwei Kinder schreiben nach." autocomplete="off"></textarea></label></div>
 <div id="nsout"></div>
 <div class="row2" style="margin-top:12px"><button type="button" id="nspdf" style="background:var(--btn);color:#fff">Als PDF speichern</button><button type="button" class="ghost" id="nsprint">Drucken</button><span id="nsmsg" class="toast" role="status"></span></div><h3 style="margin:20px 0 8px">Vorschau</h3><div id="nspaper" class="pw"></div><p class="muted note">Gelb markiert = fehlt noch.</p></div>
 </section>
@@ -1820,7 +1831,7 @@ function render(){
 for(const k of['fach','max','sys','step','look']){$(k).value=st[k];$(k).addEventListener('input',e=>{st[k]=e.target.value;store('nsr2',st);render()})}
 const nph=()=>{const m=[24,30,32,36,40,42,45,48,50,60][Math.floor(Math.random()*10)];$('max').placeholder='z. B. '+m;$('look').placeholder='z. B. '+Math.round(m*(.4+Math.random()*.55))};nph();
 for(const b of $('ntabs').querySelectorAll('button'))b.addEventListener('click',()=>{const sp=b.dataset.nt==='s';$('v-notenschluessel').classList.toggle('nspt',sp);requestAnimationFrame(fitPaper);for(const x of $('ntabs').querySelectorAll('button'))x.setAttribute('aria-pressed',x===b)});
-$('nwipe').addEventListener('click',e=>arm(e.currentTarget,()=>{Object.assign(st,{fach:Object.keys(FACH)[0],max:'',sys:'n',step:'1',look:''});for(const k of['fach','max','sys','step','look'])$(k).value=st[k];store('nsr2',st);nph();render();Object.assign(NS,{nr:'1',kl:'',thema:'',lk:'',datum:todayISO(),noten:'',komp:[],kompX:'',daz:0,dazN:'',fs:0,fsN:'',ab:0,abW:''});typeof nsX==='function'&&nsX();for(const k of['nskl','nsthema','nslk','nsnoten'])$(k).value='';$('nsnr').value='1';$('nsdatum').value=NS.datum;nsKomp();nsRender();$('max').focus()}));
+$('nwipe').addEventListener('click',e=>arm(e.currentTarget,()=>{Object.assign(st,{fach:Object.keys(FACH)[0],max:'',sys:'n',step:'1',look:''});for(const k of['fach','max','sys','step','look'])$(k).value=st[k];store('nsr2',st);nph();render();Object.assign(NS,{nr:'1',kl:'',thema:'',lk:'',datum:todayISO(),noten:'',komp:[],kompX:'',daz:0,dazN:'',fs:0,fsN:'',ab:0,abW:'',bem:''});typeof nsX==='function'&&nsX();for(const k of['nskl','nsthema','nslk','nsnoten','nsbem'])$(k).value='';$('nsnr').value='1';$('nsdatum').value=NS.datum;nsKomp();nsRender();$('max').focus()}));
 
 /* ---------- Zeugnisnote ---------- */
 const zs=load('zn1',{fach:'Englisch',ka:['','','','','',''],mu:['','','','','','']});
@@ -2676,8 +2687,9 @@ ${anlBtns()}`,
 const eActions=()=>`<div class="row2"><button type="button" id="epdf" style="background:var(--btn);color:#fff">Als PDF speichern</button><button type="button" class="ghost" id="eprint">Drucken</button><button type="button" class="ghost" id="ecopy">Text kopieren</button><span id="emsg" class="toast" role="status"></span><p id="eser" class="serinfo"></p></div>
 <div class="row2">${EA()&&EA().kind?'<button type="button" class="ghost" id="enext">Nächstes Kind</button>':''}<button type="button" class="ghost" id="enew">Neuer Brief</button></div>
 <p class="muted note">${PNOTE()}${EA()&&EA().kind?'„Nächstes Kind“ legt den Brief in die Mappe – nichts wird gespeichert.':'Es wird nichts gespeichert.'}</p>`;
+const ZURW='3';
 const EPRO=()=>`<h2>Profi-Ansicht</h2>
-<div class="esec"><h3>Anliegen</h3>${anlBtns()}</div>
+${zurBar('Anderer Elternbrief',EA().l)}
 <div class="esec"><h3>Klasse und Empfänger</h3><div class="eg">${fld('klasse','Klasse','text','z. B. 7b',true)}${fld('datum','Datum des Schreibens','date','',true)}${fKind()}${fAdr()}${fAnrede()}</div></div>
 <div class="esec"><h3>Details</h3><div class="eg">${fDet()}</div></div>
 <div class="esec"><h3>Absender</h3><div class="eg">${fAbs()}</div></div>`;
@@ -2742,12 +2754,20 @@ function eWarns(){const d=eb.d,a=eb.anl,W={};
   return W}
 function eWarnUpd(){const W=eWarns();for(const el of document.querySelectorAll('#estep [data-k]'))setW(el,W[el.dataset.k]||'')}
 function eprev(){eWarnUpd();typeof eSerInfo==='function'&&eSerInfo();const eh=typeof eSam!=='undefined'&&eSam.length&&eMitKind()?`<div class="papers">${ePapers(true)}</div>`:paper();const p=$('epaper');if(p)p.innerHTML=eh;const q=$('epaper2');if(q)q.innerHTML=eh;fitPaper()}
+/* 25.12.: Zurück führt erst zur Auswahl (Elternbriefe, Formulare, Protokolle), von dort zum Menü */
+const zurBar=(t,n)=>`<div class="zur"><button type="button" class="zurb" data-zur="1"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>${t}</button><b>${esc(n)}</b></div>`;
+const zurIn=v=>v==='e'?!!eb.anl&&(eb.mode==='p'?!eb.pick:eb.step>0):!!fo.id&&(foEB||!fo.pick);
+function zurHead(){for(const[v,id]of[['e','v-elternbrief'],['f','v-formulare']]){const a=$(id).querySelector('.back'),on=ZURW!=='2'&&zurIn(v);a.toggleAttribute('data-sel',on);a.setAttribute('aria-label',on?'Zurück zur Auswahl':'Zurück zum Menü');a.title=on?'Zurück zur Auswahl':'Zum Hauptmenü'}}
+function zurGo(){const inE=!$('v-elternbrief').hidden;if(inE||foEB){eb.step=0;eb.pick=true;erender();if(!inE)location.hash='elternbrief'}else{fo.pick=true;forender()}window.scrollTo({top:0})}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-zur],.back[data-sel]');if(!b)return;e.preventDefault();zurGo()});
 function erender(focus){
   const pro=eb.mode==='p',i=eb.step,V=$('v-elternbrief');
   V.classList.toggle('pro',pro);V.classList.toggle('last',!pro&&i===4);
   for(const b of $('emode').querySelectorAll('button'))b.setAttribute('aria-pressed',(b.dataset.mode==='p')===pro);
   $('esub').textContent=pro?'Alle Angaben auf einer Seite.':'In fünf Schritten zum fertigen Brief.';
   const S=$('esteps');S.classList.toggle('steps',!pro);S.parentNode.hidden=pro;
+  zurHead();
+  if(pro&&(!eb.anl||eb.pick)){S.innerHTML='';$('estep').innerHTML=`<h2>Worum geht es?</h2><p class="lead">Tippe das Anliegen an, dann geht es direkt weiter.</p>${anlBtns()}`;$('eprev').innerHTML=`<h2>Vorschau</h2><div id="epaper" class="pw">${paper()}</div>`;requestAnimationFrame(fitPaper);return}
   if(pro){
     S.innerHTML='';
     $('estep').innerHTML=EPRO();
@@ -2756,7 +2776,7 @@ function erender(focus){
     eSerInfo();eWarnUpd();return;
   }
   $('eprev').innerHTML=`<h2>Vorschau</h2><div id="epaper" class="pw">${paper()}</div><p class="muted note">Gelb markiert = fehlt noch.</p>`;
-  $('estep').innerHTML=EVIEW[i]()+`<p class="err" id="eerr" role="alert"></p><div class="nav">${i?'<button type="button" class="ghost" id="eback">‹ Zurück</button>':'<span></span>'}${i<4?'<button type="button" class="fw" id="efw">Weiter ›</button>':''}</div>`;
+  $('estep').innerHTML=(i&&eb.anl?zurBar('Anderer Elternbrief',EA().l):'')+EVIEW[i]()+`<p class="err" id="eerr" role="alert"></p><div class="nav">${i?'<button type="button" class="ghost" id="eback">‹ Zurück</button>':'<span></span>'}${i<4?'<button type="button" class="fw" id="efw">Weiter ›</button>':''}</div>`;
   esteps();requestAnimationFrame(fitPaper);eSerInfo();eWarnUpd();
   if(focus){const f=$('estep').querySelector('input,textarea,select,.anl button');f&&f.focus({preventScroll:true});$('estep').scrollIntoView({block:'start',behavior:'smooth'})}
 }
@@ -2786,8 +2806,8 @@ async function eClick(e){
   if(b.dataset.qk){const el=$('e_'+b.dataset.qk.replace(/\./g,'_'));if(el){el.value=b.dataset.qv;el.dispatchEvent(new Event('input',{bubbles:true}))}return}
   if(b.dataset.s!=null&&eb.mode!=='p'){if(!b.disabled)ego(+b.dataset.s);return}
   if(b.dataset.fanl){fo.id=b.dataset.fanl;fo.step=0;fo.mode=eb.mode;window._foEB=true;location.hash='formulare';return}
-  if(b.dataset.anl){if(eb.anl!==b.dataset.anl){const D=eb.dd||(eb.dd={});if(eb.anl)D[eb.anl]=eb.d;eb.anl=b.dataset.anl;eb.d=D[eb.anl]||{}}for(const x of b.parentNode.querySelectorAll('button'))x.setAttribute('aria-pressed',x===b);
-    if(eb.mode==='p')erender();else if(eb.step===0){$('eerr').textContent='';ego(1)}else{$('eerr').textContent='';eprev();esteps()}return}
+  if(b.dataset.anl){eb.pick=false;if(eb.anl!==b.dataset.anl){const D=eb.dd||(eb.dd={});if(eb.anl)D[eb.anl]=eb.d;eb.anl=b.dataset.anl;eb.d=D[eb.anl]||{}}for(const x of b.parentNode.querySelectorAll('button'))x.setAttribute('aria-pressed',x===b);
+    if(eb.mode==='p'){erender();window.scrollTo({top:0})}else if(eb.step===0){$('eerr').textContent='';ego(1)}else{$('eerr').textContent='';eprev();esteps()}return}
   if(b.dataset.vtr){eb.d.vtr=b.dataset.vtr;for(const x of b.parentNode.querySelectorAll('button'))x.setAttribute('aria-pressed',x===b);eprev();return}
   if(b.id==='efw')return ego(eb.step+1);
   if(b.id==='eback')return ego(eb.step-1);
@@ -2803,7 +2823,7 @@ async function eClick(e){
   if(b.id==='enew'){eSam=[];const m=eb.mode,k=eb.klasse,l=eb.lk,l2=eb.lk2,tm=eb.team,ro=eb.rolle;eb=ebNew();Object.assign(eb,{mode:m,klasse:k,lk:l,lk2:l2,team:tm,rolle:ro});erender(true);return}
 }
 for(const r of['estep','eprev','esteps'])$(r).addEventListener('click',eClick);
-for(const b of $('emode').querySelectorAll('button'))b.addEventListener('click',()=>{eb.mode=b.dataset.mode;erender()});
+for(const b of $('emode').querySelectorAll('button'))b.addEventListener('click',()=>{const m=b.dataset.mode;if(m!==eb.mode){if(m==='p')eb.pick=eb.step===0;else eb.step=eb.anl&&!eb.pick?Math.max(1,eb.step):0}eb.mode=m;erender()});
 $('ewipe').addEventListener('click',e=>arm(e.currentTarget,()=>{eSam=[];eb=Object.assign(ebNew(),{mode:eb.mode});erender(true)}));
 addEventListener('afterprint',()=>{$('printroot').innerHTML=''});
 
@@ -4378,7 +4398,7 @@ const FEB=['kpf','nv','ebt','mb','sab','esbtt','sfpb'];let foEB=false;
 const FOHOW={fo:'<li>Das <b>Formular antippen</b>.</li><li>Schritt für Schritt ausfüllen und auf <b>„Weiter“</b> tippen – oder oben <b>„Profi-Ansicht“</b>: alles auf einer Seite.</li><li>In der Vorschau prüfen: <span class="hl">Gelb</span> = fehlt noch.</li><li><b>„Als PDF speichern“</b> oder <b>„Drucken“</b>. Bei mehreren Kindern sammelt <b>„Nächstes Kind“</b> alles in einer Mappe.</li>',
  pr:'<li>Das <b>Protokoll antippen</b> – am Gerät ausfüllen oder als <b>Blanko-Vorlage</b> zum Mitschreiben.</li><li>Schritt für Schritt ausfüllen. Tagesordnungspunkte und Beschlüsse einfach <b>antippen</b>.</li><li>In der Vorschau prüfen: <span class="hl">Gelb</span> = fehlt noch.</li><li><b>„Als PDF speichern“</b> oder <b>„Drucken“</b>.</li>',
  eb:'<li>Schritt für Schritt ausfüllen und auf <b>„Weiter“</b> tippen – oder oben <b>„Profi-Ansicht“</b>: alles auf einer Seite.</li><li>In der Vorschau prüfen: <span class="hl">Gelb</span> = fehlt noch.</li><li><b>„Als PDF speichern“</b> oder <b>„Drucken“</b>.</li>'};
-function foSetEB(on){fo.pick=false;foPR=on==='pr';foEB=on===true;if(foPR?!FPR.includes(fo.id):!foEB&&FOFF.includes(fo.id)){fo.id='';fo.step=0}const V=$('v-formulare'),a=V.querySelector('.back'),h=V.querySelector('h1');a.href=foEB?'#elternbrief':'#menu';a.innerHTML=foEB?'<span aria-hidden="true" style="font-size:20px;line-height:1;margin-top:-2px">‹</span>Elternbriefe':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>Menü';a.setAttribute('aria-label',foEB?'Zurück zu den Elternbriefen':'Zurück zum Menü');h.textContent=foEB?'Elternbriefe':foPR?'Protokolle':'Formulare';{const o=$('fohow');if(o)o.innerHTML=foEB?FOHOW.eb:foPR?FOHOW.pr:FOHOW.fo}const sp=h.nextElementSibling;if(sp&&sp.tagName==='P')sp.textContent=foEB?'Schritt für Schritt zum fertigen Brief.':foPR?'Beschlüsse antippen statt abtippen.':'Formulare der Schule am Gerät ausfüllen.';forender()}
+function foSetEB(on){if(on===true)fo.pick=false;foPR=on==='pr';foEB=on===true;if(foPR?!FPR.includes(fo.id):!foEB&&FOFF.includes(fo.id)){fo.id='';fo.step=0}const V=$('v-formulare'),a=V.querySelector('.back'),h=V.querySelector('h1');h.textContent=foEB?'Elternbriefe':foPR?'Protokolle':'Formulare';{const o=$('fohow');if(o)o.innerHTML=foEB?FOHOW.eb:foPR?FOHOW.pr:FOHOW.fo}const sp=h.nextElementSibling;if(sp&&sp.tagName==='P')sp.textContent=foEB?'Schritt für Schritt zum fertigen Brief.':foPR?'Beschlüsse antippen statt abtippen.':'Formulare der Schule am Gerät ausfüllen.';forender()}
 const FKEY={nv:'kind',sfpb:'kind',esbt:'name',mb:'kind',sab:'kind'},FNAME={get pzk(){return'Protokoll Zeugniskonferenz'+(FDa().blank==='1'?' blanko':'')},get pkt(){return'Protokoll Krisenteam'+(FDa().blank==='1'?' blanko':'')},get pkp(){return'Protokoll Klassenpflegschaft'+(FDa().blank==='1'?' blanko':'')},get pnp(){return'Protokoll Nachpruefung'+(FDa().blank==='1'?' blanko':'')},get plk(){return'Protokoll Lehrerkonferenz'+(FDa().blank==='1'?' blanko':FDa().datum?' '+dNum(FDa().datum):'')},get pfk(){return'Protokoll Fachkonferenz'+(FDa().blank==='1'?' blanko':'')},get psk(){return'Protokoll Schulkonferenz'+(FDa().blank==='1'?' blanko':FDa().datum?' '+dNum(FDa().datum):'')},get peg(){return'Protokoll Elterngespraech'+(FDa().blank==='1'?' blanko':'')},get pan(){return'Aktennotiz'+(FDa().blank==='1'?' blanko':'')},sfpb:'Sprachfeststellungspruefung',esbtt:'ESBT Terminzettel',get sab(){return({ges:'Einladung Gespraech Fehlzeiten',auf:'Aufforderung Schulbesuch',anh:'Anhoerung Bussgeld',zuf:'Letzte Aufforderung Zufuehrung',pro:FDa().pblank==='1'?'Protokoll Schulabsentismus blanko':'Protokoll Schulabsentismus'})[FDa().doc]||'Schulabsentismus'},ebt:'Einladung Beratungstag',mb:'Missbilligung',su:'Antrag Sonderurlaub',zkw:'Anlage Kurswechsel',kpf:'Klassenpflegschaft',nv:'Nichtversetzung',esbt:'Beratungstag',ausflug:'Ausflug-Projekt',ub:'Unterrichtsbesuch',fm:'Antrag Foerdermittel',get om(){return({pro:'Niederschrift',bes:'Bescheid'}[FDa().doc]||'Einladung')+' Ordnungsmassnahme'}};
 /* 24.12.: Sprachfeststellungsprüfung (§ 5 Abs. 4 APO-S I, BASS 13-61 Nr. 1) */
 FORMS.sfpb={l:'Sprachfeststellungsprüfung',d:'Prüfung in der Amtssprache des Herkunftslandes statt der Englischnote, mit Rückmeldung',next:['klasse','lk','lk2','sl','slname','bis','datum'],
@@ -4563,21 +4583,19 @@ function forender(){
   for(const b of $('fomode').querySelectorAll('button'))b.setAttribute('aria-pressed',(b.dataset.mode==='p')===pro);
   V.classList.toggle('pro',pro);V.classList.toggle('last',!!last);
   let choose=`<div class="esec"><h3>${foPR?'Welches Protokoll?':'Welches Formular?'}</h3><div class="anl fochoose">${Object.entries(FORMS).filter(([k])=>foPR?FPR.includes(k):!FOFF.includes(k)).sort((a,b)=>a[1].l.localeCompare(b[1].l,'de')).map(([k,x])=>`<button type="button" data-form="${k}"${x.sl===true?' class="slk"':''} aria-pressed="${fo.id===k}"><span>${esc(x.l)}</span><small>${esc(x.d)}</small>${x.sl?`<small class="slt">${x.sl===true?'Nur für die Schulleitung':x.sl}</small>`:''}</button>`).join('')}</div></div>`;
-  const chooseEB=F?`<div class="esec"><p class="muted" style="margin:0;font-size:15px">Elternbrief: <b>${esc(F.l)}</b> · <a class="lnk" href="#elternbrief">anderes Anliegen wählen</a></p></div>`:'';
-  const isw=foPR?'Protokoll':'Formular',cur=F?`<div class="fopick"><span><i>${isw}: </i><b>${esc(F.l)}</b></span><button type="button" class="lnk" id="foswitch">anderes wählen</button></div>`:'';
-  if(F&&!fo.pick)choose=cur;
-  if(foEB)choose=chooseEB;
+  const cur=F?zurBar(foEB?'Anderer Elternbrief':foPR?'Anderes Protokoll':'Anderes Formular',F.l):'';
+  if(F&&(foEB||!fo.pick))choose=cur;
   let h='';
   V.classList.toggle('nosel',!foEB&&(!F||!!fo.pick));
   if(!F||(fo.pick&&!foEB))h=choose;
   else if(pro)h=choose+F.steps.map((s,i)=>`<div class="esec${s.sl||F.sl===true?' slz':''}"><h3>${i+1}. ${esc(s.t)}${s.sl?SLT:''}</h3><div class="eg">${fStepH(s,d,i)}</div></div>`).join('');
   else if(last)h=`<p class="sn">Schritt ${fo.step+1} von ${fo.step+1}</p><h2>Fertig!</h2><p class="lead">${foPR?'Protokoll':'Formular'} prüfen, dann <b>„Als PDF speichern“</b> oder <b>„Drucken“</b> antippen.${F.next?' Für weitere Kinder: <b>„Nächstes Kind“</b>.':''}</p>${missBox('f',foMiss(),phMiss(fPapers()))}`;
   else{const s=F.steps[fo.step];h=(fo.step===0?choose:'')+`<div class="esec${s.sl||F.sl===true?' slz':''}"><p class="sn">Schritt ${fo.step+1} von ${F.steps.length+1}</p><h2>${esc(s.t)}</h2>${s.sl?SLT:''}<div class="eg">${fStepH(s,d,fo.step)}</div></div>`}
-  if(F&&!pro&&fo.step&&!foEB&&!fo.pick)h=cur+h;
+  if(F&&!pro&&fo.step&&(foEB||!fo.pick))h=cur+h;
   if(F&&!pro&&!(fo.pick&&!foEB))h+=`<p class="err" id="foerr" role="alert"></p><div class="nav">${fo.step?'<button type="button" class="ghost" id="foback">‹ Zurück</button>':'<span></span>'}${!last?'<button type="button" class="fw" id="fofw">Weiter ›</button>':F.next?'<button type="button" class="fw" id="fonext2">Nächstes Kind ›</button>':'<span></span>'}</div>`;
   $('fostep').innerHTML=h;
   $('foprev').innerHTML=`<h2>Vorschau</h2>${F?`<div class="row2" style="margin:0 0 14px"><button type="button" id="fopdf" style="background:var(--btn);color:#fff">Als PDF speichern</button><button type="button" class="ghost" id="foprint">Drucken</button><span id="fomsg" class="toast" role="status"></span></div>`:''}${F?'<div id="fopaper" class="pw"></div>':'<p class="muted">Bitte zuerst ein Formular auswählen.</p>'}${F?`<p class="muted note">Gelb markiert = fehlt noch.${PNOTE(1)}</p>${F.next?'<div class="row2"><button type="button" class="ghost" id="fonext">Nächstes Kind</button></div><p class="muted note">„Nächstes Kind“ legt das fertige Formular in die <b>Sammelmappe</b> und leert nur die Angaben zum Kind. Am Ende kannst du die ganze Klasse auf einmal als PDF speichern oder drucken.</p><div id="fosam"></div>':''}`:''}`;
-  $('fostepsband').hidden=pro||!F||(!!fo.pick&&!foEB);
+  zurHead();$('fostepsband').hidden=pro||!F||(!!fo.pick&&!foEB);
   $('fomode').hidden=!F;{const I=F&&F.info||'',X=$('foinfo');X.hidden=!I;if(!I)X.open=false;$('foinfos').textContent=F&&F.infoT||'Hinweis';$('foinfob').innerHTML=I.replace(/(§§?|Abs\.|Nr\.) (?=\d)/g,'$1&nbsp;')}
   foprev();
 }
@@ -4606,7 +4624,7 @@ $('fostep').addEventListener('input',e=>{const t=e.target,d=fo.id&&FDa();if(!d)r
 $('fostep').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.form){if(fo.id!==b.dataset.form){fo.id=b.dataset.form;fo.step=0}fo.pick=false;forender();window.scrollTo({top:0});return}
   const d=fo.id&&FDa();
-  if(b.id==='foswitch'){fo.pick=true;forender();window.scrollTo({top:0});return}if(b.id==='fofw')return fogo(fo.step+1);if(b.id==='foback')return fogo(fo.step-1);if(b.id==='fonext2')return foNext();
+  if(b.id==='fofw')return fogo(fo.step+1);if(b.id==='foback')return fogo(fo.step-1);if(b.id==='fonext2')return foNext();
   if(!d)return;
   if(b.dataset.rmv){const R=d[b.dataset.rk],i=+b.dataset.ri,j=i+ +b.dataset.rmv;if(R[j]){[R[i],R[j]]=[R[j],R[i]];prRe(b.dataset.rk,d)}return}
   if(b.dataset.rm){const r=d[b.dataset.rk][+b.dataset.ri],a=r[b.dataset.rc]||(r[b.dataset.rc]=[]),i=a.indexOf(b.dataset.rm);if(i<0)a.push(b.dataset.rm);else a.splice(i,1);prRe(b.dataset.rk,d);return}
@@ -4736,7 +4754,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
 
 /* 6. Notenschlüssel: Notenspiegel + PDF/Drucken */
 /* 17.12.: Notenspiegel für die Schulleitung – Noten statt Punkte, Thema, Kompetenzen je Fach, Unterschriften */
-const NS={nr:'1',kl:'',thema:'',lk:'',datum:todayISO(),noten:'',komp:[],kompX:'',daz:0,dazN:'',fs:0,fsN:'',ab:0,abW:''};
+const NS={nr:'1',kl:'',thema:'',lk:'',datum:todayISO(),noten:'',komp:[],kompX:'',daz:0,dazN:'',fs:0,fsN:'',ab:0,abW:'',bem:''};
 /* 17.12. nachm.: DaZ- und Förderschüler ohne Note, Abweichung vom Bewertungsschema – kompakt per Antippen */
 function nsX(){const el=$('nsx');if(!el)return;
   const yn=(k,q,nk)=>`<div class="nsq"><span>${q}</span><div class="chips"><button type="button" data-nsy="${k}" data-v="0" aria-pressed="${!NS[k]}">Nein</button><button type="button" data-nsy="${k}" data-v="1" aria-pressed="${!!NS[k]}">Ja</button>${nk&&NS[k]?`<label class="nsn">Wie viele?<input data-ns="${nk}" type="number" min="1" max="40" inputmode="numeric" value="${esc(NS[nk])}" placeholder="z. B. 2"></label>`:''}</div></div>`;
@@ -4777,6 +4795,7 @@ function nsSheet(){
   const anz=(on,n)=>on?(String(n).trim()?esc(String(n).trim()):'<span class="ph">(Anzahl)</span>'):'keine';
   B.push(blk(`<div class="box"><b>DaZ-Schüler/-innen ohne Note:</b><span>${anz(NS.daz,NS.dazN)}</span><b>Förderschüler/-innen ohne Note:</b><span>${anz(NS.fs,NS.fsN)}</span><b>Bewertungsschema:</b><span>${NS.ab?'abgewichen':'eingehalten'}</span></div>`));
   if(NS.ab)B.push(blk(`<h3 class="lh3">Begründung der Abweichung vom Bewertungsschema</h3><p style="margin:0">${NS.abW.trim()?esc(NS.abW.trim()).replace(/\n/g,'<br>'):'<span class="ph">(Begründung)</span>'}</p>`));
+  if(NS.bem.trim())B.push(blk(`<h3 class="lh3">Bemerkung</h3><p style="margin:0">${esc(NS.bem.trim()).replace(/\n/g,'<br>')}</p>`));
   const sg=(w,d)=>`<div class="sigs lkl" style="margin-top:12mm"><div style="flex:0 0 32mm">${d?`<i>${heute}</i><span>Datum</span>`:''}</div><div style="flex:0 0 75mm;max-width:none"><i></i><span>Unterschrift ${w}</span></div></div>`;
   B.push(blk(sg('Fachlehrkraft',1)+sg('Schulleitung',0)));/* 17.12.: Datum nur bei der Fachlehrkraft */
   return sheet({blocks:B,sl:'',adr:[],ftt:'Klassenarbeit Nr. '+NS.nr,datum:todayISO(),mark:false,side:false});/* 17.12.: intern – ohne Infoleiste */
@@ -4864,7 +4883,7 @@ function srFindG(W){
  return srIndex().map(r=>{let s=0;for(const w of W){const kw=r.k.split(' ');const ht=r.h.split(' ');if(ht.some(x=>x.startsWith(w)))s+=4;else if(w.length>3&&ht.some(x=>x.includes(w)))s+=3;else if(kw.some(x=>x.startsWith(w)))s+=1;else if(w.length>3&&r.k.includes(w))s+=.5;else return null}return{r,s}}).filter(Boolean).sort((a,b)=>b.s-a.s||a.r.t.localeCompare(b.r.t,'de')).slice(0,8).map(x=>x.r)}
 function srGo(r){const box=$('srr');box.hidden=true;$('srq').value='';
  if(r.go.url){const a=document.createElement('a');a.href=r.go.url;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();return}
- location.hash=r.go.hash;if(r.go.sel)setTimeout(()=>{if(/^#(formulare|protokolle)$/.test(r.go.hash)&&fo.id){fo.pick=true;forender()}const b=[...document.querySelectorAll(r.go.sel)].find(x=>x.offsetParent);if(b){if(b.matches('.exr')){b.classList.add('exhit');setTimeout(()=>b.classList.remove('exhit'),2500)}else b.click();b.scrollIntoView({block:'center',behavior:'smooth'})}},250)}
+ location.hash=r.go.hash;if(r.go.sel)setTimeout(()=>{if(r.go.hash==='#elternbrief'&&eb.anl){eb.step=0;eb.pick=true;erender()}if(/^#(formulare|protokolle)$/.test(r.go.hash)&&fo.id){fo.pick=true;forender()}const b=[...document.querySelectorAll(r.go.sel)].find(x=>x.offsetParent);if(b){if(b.matches('.exr')){b.classList.add('exhit');setTimeout(()=>b.classList.remove('exhit'),2500)}else b.click();b.scrollIntoView({block:'center',behavior:'smooth'})}},250)}
 (function(){const q=$('srq'),box=$('srr');if(!q)return;let L=[];const fimg='data:image/webp;base64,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';
  const draw=()=>{const v=q.value.trim();if(!v){box.hidden=true;return}L=srFind(v);
   box.innerHTML=`<div class="srh">${fimg?`<span class="srf"><img src="${fimg}" alt=""></span>`:''}<p>${L.length?`Ferdi hat ${L.length===1?'einen Treffer':L.length+' Treffer'} für „${esc(v)}“ gefunden:`:`Ferdi hat zu „${esc(v)}“ leider nichts gefunden. Versuch es mit einem anderen Wort, z. B. „Brief“, „Antrag“ oder „Konferenz“.`}</p></div>`+(L.length?`<ul>${L.map((r,i)=>`<li><button type="button" data-sr="${i}"><b>${esc(r.t)}</b><small>${esc(r.p)}</small></button></li>`).join('')}</ul>`:'');
@@ -5048,7 +5067,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20261224155935', later=0, last=0;
+  var APPV='20261225150659', later=0, last=0;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
