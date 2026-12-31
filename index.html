@@ -887,6 +887,8 @@ html body header:not(.hero) .top>div>.back[data-sel]::before{width:12px;height:1
 .paper .uebx,.paper .uebx h1,.paper .uebx b,.paper .uebx p{font-family:Arial,"Helvetica Neue","Noto Sans","Noto Sans Arabic","DejaVu Sans",sans-serif}.paper .uebx[lang=ar] *{letter-spacing:0!important}
 .paper .ueb .ueh{font-size:9pt;line-height:1.35;color:#0b2a4a;border-bottom:.3mm solid #007fcb;padding-bottom:1.5mm;margin-bottom:4mm}.paper .ueb .ueh b{margin-inline-end:2mm}.paper .ueb .ues{margin-top:1mm}.paper .ueli p{margin:0 4mm 1mm 0}.paper .ueb[dir=rtl] .box{border-left:0;border-right:.8mm solid #007fcb}
 .sug{display:flex!important;flex-wrap:wrap;gap:6px;margin-top:8px}.sug button{white-space:normal;text-align:start}
+/* 31.12.: nur iPhone/iPad: Datums-/Uhrzeitfelder rechnen dort Innenabstand und Rand oben drauf -> natives Aussehen aus */
+@supports (-webkit-touch-callout:none){input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;max-width:100%}input::-webkit-date-and-time-value{text-align:left;margin:0}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5252,7 +5254,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20261231101320', later=0, last=0;
+  var APPV='20261231101801', later=0, last=0;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
