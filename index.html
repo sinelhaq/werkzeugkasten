@@ -1099,6 +1099,20 @@ body [id^=v-]:not(#_):not(#_):not(#_) input[type=checkbox]:checked{border-color:
 @media screen and (hover:hover){body [id^=v-]:not(#_):not(#_):not(#_):is(.last,.pro,#v-notenschluessel) :is(#bpdf,#lpdf,#epdf,#fopdf,#nspdf):hover,body [id^=v-]:not(#_):not(#_):not(#_) :is(.fw,#fcopy,.fsamcopy):hover{background:var(--tint2)!important}body [id^=v-]:not(#_):not(#_):not(#_) :is(#bprint,#lprint,#eprint,#foprint,#nsprint,.mailbtn,.pwz):hover,body [id^=v-]:not(#_):not(#_):not(#_):not(.last):not(.pro):not(#v-notenschluessel) :is(#bpdf,#lpdf,#epdf,#fopdf,#nspdf):hover,body [id^=v-]:not(#_):not(#_):not(#_) .nav>button.ghost:hover{background:light-dark(#eef3f7,#1b2b38)!important}}
 @media screen and (pointer:coarse){body [id^=v-]:not(#_):not(#_):not(#_) .nav>button,body [id^=v-]:not(#_):not(#_):not(#_) :is(#bpdf,#lpdf,#epdf,#fopdf,#nspdf,#bprint,#lprint,#eprint,#foprint,#nsprint,.mailbtn){min-height:42px}}
 @media (forced-colors:active){body [id^=v-]:not(#_):not(#_):not(#_) input[type=checkbox]{appearance:auto;-webkit-appearance:auto}body [id^=v-]:not(#_):not(#_):not(#_) .fw,body [id^=v-]:not(#_):not(#_):not(#_) :is(#bpdf,#lpdf,#epdf,#fopdf,#nspdf,#bprint,#lprint,#eprint,#foprint,#nsprint,.mailbtn){border:1px solid ButtonText!important}}
+/* 1.1.2027: ausgewaehlte Antworten hell statt kraeftig */
+@media screen{
+body [id^=v-]:not(#_):not(#_) :is(.chips,.anl,.vk,.seg) button[aria-pressed=true]{--st:var(--tint);--sx:var(--tx);background:var(--st)!important;border-color:var(--sx)!important;color:var(--sx)!important;font-weight:600}
+body [id^=v-]:not(#_):not(#_) :is(.chips.h,.seg.h:not(.st)) button[aria-pressed=true]{--st:light-dark(#e1f3e4,#153820);--sx:light-dark(#0a6b1b,#7fd68f)}
+body [id^=v-]:not(#_):not(#_) .seg.st button[aria-pressed=true]{--st:light-dark(#fbe9dc,#43260f);--sx:light-dark(#8f3f00,#ffb27a)}
+body [id^=v-]:not(#_):not(#_) .seg button[aria-pressed=true]+button[aria-pressed=true]{border-left-color:var(--sx)!important}
+body [id^=v-]:not(#_):not(#_) .seg button[aria-pressed=true]{font-weight:500}
+body [id^=v-]:not(#_):not(#_) .vnx{background:var(--tint)!important;color:var(--tx)!important;font:600 15px/1.2 'Fira Sans',system-ui,sans-serif;min-height:36px;padding:6px 16px;border-radius:8px}
+#zpad:not(#_) .zn{background:var(--tint);color:var(--tx)}
+body [id^=v-]:not(#_):not(#_) .fochoose button[aria-pressed=true] small:not(.slt){color:inherit}
+body [id^=v-]:not(#_):not(#_) .fochoose button[aria-pressed=true] small.slt{color:var(--slk)}
+}
+@media screen and (min-width:641px){#v-foerdertext .gs .seg.st:not(#_){flex:0 0 auto}#v-foerdertext .gs .seg.st:not(#_) button{flex:0 0 auto}}
+@media (forced-colors:active){body [id^=v-]:not(#_):not(#_) button[aria-pressed=true]{outline:2px solid Highlight}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5538,7 +5552,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20270101075140', later=0, last=0;
+  var APPV='20270101075635', later=0, last=0;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
