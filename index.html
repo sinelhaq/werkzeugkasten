@@ -217,14 +217,6 @@ label small{font-weight:400;color:var(--soft)}
 .paper .rule.rn{top:15mm}
 .pw .pg+.pg{border-top:6mm solid #cfd8e1}
 @media print{.paper .pg{break-after:page}.paper .pg:last-child{break-after:auto}.paper+.paper{break-before:page}}
-#blscan{position:fixed;inset:0;z-index:900;background:var(--bg,#eef3f9);display:grid;grid-template-rows:100%;place-items:center;padding:16px;overflow:auto}
-#blscan .blc{width:min(440px,100%);height:min(760px,100%);display:flex;flex-direction:column;text-align:center}
-#blscan .blk1{margin:0;font-weight:600;color:var(--soft)}#blscan h2{margin:2px 0 12px}
-#blscan .blp{position:relative;flex:1 1 0;min-height:200px;text-align:left;overflow:hidden;margin:0 0 14px;pointer-events:none}
-#blscan .blp .pg~.pg,#blscan .blp .paper~.paper{display:none}
-#blscan #bldr{background:var(--btn);color:#fff;width:100%;min-height:52px;font-size:18px;justify-content:center}#blscan .blh{margin:8px 0 12px;min-height:1.4em;color:var(--soft);font-size:15px}
-#blscan .bls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-@media print{#blscan{display:none!important}}
 .paper .lh{position:absolute;left:18mm;top:9mm;right:16mm;height:24mm}
 .paper .dus{position:absolute;left:0;top:2.6mm;width:12.3mm;height:12.3mm}
 .paper .sn_{position:absolute;left:14.8mm;top:2.6mm;font:400 14.2pt/1.22 'Minion Pro','Minion',Georgia,'Times New Roman',serif;color:#141414;white-space:nowrap}
@@ -1721,27 +1713,7 @@ const opts=o=>ABC(Object.keys(o)).map(k=>`<option value="${esc(k)}">${esc(k)}</o
 
 /* ---------- Ansichten ---------- */
 const VIEWS=['links','externe','impressum','baustelle','menu','notenschluessel','zeugnisnote','foerdertext','elternbrief','foerderempfehlung','blauerbrief','formulare'];
-/* 1.1.27: QR-Liste: #b-pan usw. zeigt die Blanko-Vorlage mit Druckknopf */
-function blGo(){const X=document.getElementById('blscan'),q=/^#b-([a-z]+)$/.exec(location.hash);if(X)X.remove();if(!q)return;const k=q[1];
-  const ok=Object.hasOwn(FORMS,k)&&'blank' in FORMS[k].init(),pr=ok&&FPR.includes(k);
-  try{history.replaceState(null,'',ok?(pr?'#protokolle':'#formulare'):'#menu')}catch(e){}if(!ok)return;
-  fo.id=k;fo.step=0;fo.pick=false;fo.D[k]=Object.assign(FORMS[k].init(),{blank:'1'});
-  const o=document.createElement('div');o.id='blscan';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Blanko-Vorlage drucken');
-  const tp=NOPRINT();
-  o.innerHTML=`<div class="blc"><p class="blk1">Blanko-Vorlage</p><h2>${esc((pr?'Protokoll ':'')+FORMS[k].l)}</h2><div class="blp"></div><button type="button" id="bldr" class="fw">Drucken</button><p class="blh" id="blm" role="status">${tp?'Danach im Menü noch einmal „Drucken“ antippen.':''}</p><div class="bls"><button type="button" class="ghost" id="blsp">Als PDF speichern</button><button type="button" class="ghost" id="blaus">Am Gerät ausfüllen</button></div></div>`;
-  document.body.appendChild(o);const html=()=>`<div class="papers">${fPapers(false)}</div>`,P=o.querySelector('.blp');P.innerHTML=html();
-  const fit=()=>{const g=P.firstElementChild,W=g.querySelector('.paper').offsetWidth,H=g.querySelector('.pg').offsetHeight,z=Math.min(P.clientWidth/W,P.clientHeight/H);g.style.cssText=`position:absolute;left:50%;top:0;margin:0;width:${W}px;transform-origin:0 0;transform:scale(${z}) translateX(-50%)`};fit();
-  const m=o.querySelector('#blm'),nm=FN(FNAME[k],'',false),T0=m.textContent;let F=null;
-  const mk=()=>F||(F=ebPdfBlob(html()).then(b=>new File([b],/\.pdf$/i.test(nm)?nm:nm+'.pdf',{type:'application/pdf'})).catch(e=>{F=null;throw e}));if(tp)mk().catch(()=>{});
-  const print=async()=>{if(!tp){$('printroot').innerHTML=fPapers(false);window.print();return}
-    m.textContent='Einen Moment …';try{const f=await mk();if(navigator.canShare&&navigator.canShare({files:[f]}))try{await navigator.share({files:[f]})}catch(e){if(!e||e.name!=='AbortError')ebDownload(f,f.name)}else ebDownload(f,f.name);m.textContent=T0}catch(e){m.textContent='Das hat nicht geklappt. Bitte noch einmal antippen.'}};
-  o.onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='bldr')return print();
-    if(b.id==='blsp'){m.textContent='Einen Moment …';try{const f=await mk();ebDownload(f,f.name);m.textContent='PDF gespeichert.'}catch(x){m.textContent='Das hat nicht geklappt. Bitte noch einmal antippen.'}return}
-    o.remove();FDa().blank='0';forender();window.scrollTo(0,0)};
-  o.tabIndex=-1;o.style.outline='none';o.focus({preventScroll:true});
-  if(!tp)document.fonts.ready.then(()=>setTimeout(()=>{if(o.isConnected)try{print()}catch(e){}},500))}
 function show(){
-  blGo();
   const h=location.hash.slice(1),v=VIEWS.includes(h)?h:h==='protokolle'?'formulare':'menu';
   for(const x of VIEWS)$('v-'+x).hidden=x!==v;
   if(v==='formulare'&&typeof foSetEB==='function'){const e=!!window._foEB;window._foEB=false;try{foSetEB(h==='protokolle'?'pr':e)}catch(err){}}
@@ -5313,7 +5285,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20270101030226', later=0, last=0;
+  var APPV='20270101030311', later=0, last=0;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
