@@ -233,6 +233,10 @@ label small{font-weight:400;color:var(--soft)}
 .paper .dusw{position:absolute;left:170mm;top:141.5mm;width:33mm}
 .prow{border:1px solid var(--line);border-radius:12px;padding:8px 12px 12px;margin:0 0 10px;background:var(--card)}
 .prowh{display:flex;align-items:center;justify-content:space-between;margin:0 0 6px}.prowh b{font-size:15px;color:var(--blue);font-weight:600}.prowh .brm{min-height:30px;padding:2px 10px}
+/* TOPs farblich unterscheiden */
+.tp0{--tf:light-dark(#e6f1fa,#14293c);--tt:light-dark(#0a5f9e,#7cbcf0);--tr:light-dark(#a9cdea,#2c5378)}.tp1{--tf:light-dark(#e9f4ea,#182b20);--tt:light-dark(#2c6b3a,#8fd0a0);--tr:light-dark(#b2d6b8,#33603f)}.tp2{--tf:light-dark(#fbf1de,#33291a);--tt:light-dark(#7f5510,#e6bd78);--tr:light-dark(#e5cb98,#6a532c)}.tp3{--tf:light-dark(#f0ebf8,#272040);--tt:light-dark(#5f4596,#bfa8ee);--tr:light-dark(#ccbde6,#534482)}.tp4{--tf:light-dark(#e3f3f3,#12302f);--tt:light-dark(#17656a,#7fcfd0);--tr:light-dark(#a5d3d4,#2b5f60)}.tp5{--tf:light-dark(#f9eaef,#351f2a);--tt:light-dark(#8c3b5c,#eaa3bd);--tr:light-dark(#e4b9c8,#70435a)}
+.prow.tp{--tint:var(--tf);--tx:var(--tt)}.prow.tp .prowh b{color:var(--tt)}.prow.tp .chips button[aria-pressed=true]{background:var(--tf);color:var(--tt);border-color:var(--tt)}.prow.tp input:focus,.prow.tp textarea:focus{border-color:var(--tt)}
+.prow.tp{background:var(--tf);border-color:var(--tr)}.prow.tp input,.prow.tp textarea,.prow.tp select,.prow.tp .chips button{border-color:var(--tr)}.prow.tp .chips button:not([aria-pressed=true]),.prow.tp input,.prow.tp textarea{background:var(--card)}.prow.tp .chips button[aria-pressed=true]{background:var(--tr);border-color:var(--tt)}
 .prow .eg{gap:10px 14px}.prq{margin:0 0 12px}
 .prab{align-items:center}.prab .prst{display:inline-flex;align-items:center;gap:6px;margin:0}.prab .prst span{font-size:14px}.prab .prst input{width:64px;min-height:34px;padding:4px 8px}
 .paper .zpc{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.92em;color:#2c3e50;margin:0 0 1mm}
@@ -4392,7 +4396,7 @@ function prCell(k,i,c,r,d){const a=`data-rk="${k}" data-ri="${i}" data-rc="${c.k
   return`<label class="${c.w?'w':''}"><span>${esc(c.l)}${c.opt?' <small>(optional)</small>':''}</span><input ${a} type="${c.t==='date'?'date':'text'}" value="${esc(r[c.k]||'')}" placeholder="${esc(c.ex||'')}" autocomplete="off"></label>`}
 function prRows(k,d){const o=prF(k),R=d[k];
   const q=o.quick?`<div class="chips lquick prq"><span>${esc(o.ql||'Schnell hinzufügen:')}</span>${ABC(o.quick).map(x=>`<button type="button" data-rq="${k}" data-v="${esc(x)}" aria-pressed="${R.some(r=>r[o.qk||'t']===x)}">${esc(x)}</button>`).join('')}</div>`:'';
-  return q+R.map((r,i)=>`<div class="prow"><div class="prowh"><b>${esc(o.nr?o.nr(i,r,d):(i+1)+'.')}</b>${o.mv&&R.length>1?`<span class="rmv"><button type="button" class="ghost" data-rmv="-1" data-rk="${k}" data-ri="${i}" aria-label="Nach oben" title="Nach oben"${i?'':' disabled'}>↑</button><button type="button" class="ghost" data-rmv="1" data-rk="${k}" data-ri="${i}" aria-label="Nach unten" title="Nach unten"${i<R.length-1?'':' disabled'}>↓</button></span>`:''}<button type="button" class="ghost brm" data-rrm="${k}" data-ri="${i}" aria-label="Eintrag entfernen" title="Eintrag entfernen">✕</button></div><div class="eg">${o.cols.filter(c=>!c.show||c.show(r,d)).map(c=>prCell(k,i,c,r,d)).join('')}</div></div>`).join('')+`<button type="button" class="ghost" data-radd="${k}" style="min-height:36px;padding:4px 12px">${esc(o.add)}</button>`}
+  return q+R.map((r,i)=>`<div class="prow${k==='T'?' tp tp'+i%6:''}"><div class="prowh"><b>${esc(o.nr?o.nr(i,r,d):(i+1)+'.')}</b>${o.mv&&R.length>1?`<span class="rmv"><button type="button" class="ghost" data-rmv="-1" data-rk="${k}" data-ri="${i}" aria-label="Nach oben" title="Nach oben"${i?'':' disabled'}>↑</button><button type="button" class="ghost" data-rmv="1" data-rk="${k}" data-ri="${i}" aria-label="Nach unten" title="Nach unten"${i<R.length-1?'':' disabled'}>↓</button></span>`:''}<button type="button" class="ghost brm" data-rrm="${k}" data-ri="${i}" aria-label="Eintrag entfernen" title="Eintrag entfernen">✕</button></div><div class="eg">${o.cols.filter(c=>!c.show||c.show(r,d)).map(c=>prCell(k,i,c,r,d)).join('')}</div></div>`).join('')+`<button type="button" class="ghost" data-radd="${k}" style="min-height:36px;padding:4px 12px">${esc(o.add)}</button>`}
 const prNew=(k,d)=>Object.assign({ab:'e'},prF(k).init?prF(k).init(d):{});
 function prRe(k,d,focus){const el=$('prw_'+k);if(el)el.innerHTML=prRows(k,d);foprev();if(focus&&el){const x=el.querySelectorAll('.prow');const l=x[x.length-1];const y=l&&l.querySelector('input,textarea');y&&y.focus()}}
 /* Beschlusslisten */
@@ -5549,7 +5553,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20270101080452', later=0, last=0;
+  var APPV='20270101192138', later=0, last=0;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
