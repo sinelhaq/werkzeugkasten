@@ -1044,6 +1044,18 @@ html body header:not(.hero):not(#_):not(#_) .mode:has([data-mode]) [data-mode=p]
 @media screen and (min-width:641px) and (max-width:1199px){:is(#v-blauerbrief,#v-elternbrief,#v-foerderempfehlung) header:not(.hero):not(#_):has([data-mode=p][aria-pressed=true]){padding-bottom:20px}}
 @media screen and (min-width:1200px){#v-formulare:has(#fomode:not([hidden])) header:not(.hero):not(#_){padding-bottom:0}}
 @media screen and (max-width:640px){#v-formulare:has(#fomode:not([hidden])) header:not(.hero):not(#_){padding-bottom:12px}}
+/* Kopf der Werkzeuge, 1.1.2027 (p99zs) */
+html body:not(:has(#v-menu:not([hidden]))):not(#_):not(#_):not(#_):not(#_) #thm{display:none}
+@media screen and (min-width:641px){html body header:not(.hero):not(#_):not(#_):not(#_) .top>div>button.wipe.hd:not(.x){right:70px}}
+@media screen and (min-width:1200px){html body header:not(.hero):not(#_):not(#_):not(#_) .top>div>button.wipe.hd:not(.x){right:0}}
+@media screen and (min-width:641px) and (max-width:1199px){html body header:not(.hero):not(#_):not(#_):not(#_) .top>div{padding-right:112px;align-items:center}html body header:not(.hero):not(#_):not(#_):not(#_) .top>div>h1{font-size:32px}}
+@media screen and (min-width:641px) and (max-width:900px){html body header:not(.hero):not(#_):not(#_):not(#_) .top>div>h1{font-size:22px!important;margin-left:8px}}
+@media screen and (max-width:640px){html body header:not(.hero):not(#_):not(#_):not(#_) .top>div{row-gap:3px}html body header:not(.hero):not(#_):not(#_):not(#_) .top>div:has(>.mode:not([hidden]):not([style*="none"])){margin-bottom:-6px}
+html body header:not(.hero):not(#_):not(#_):not(#_) .top>div:has(>.mode:not([hidden]):not([style*="none"]))>h1{padding-right:52px!important}
+html body header:not(.hero):not(#_):not(#_):not(#_) .top>div:has(>.howto):not(:has(>.mode:not([hidden]):not([style*="none"]))){padding-right:92px;flex-wrap:nowrap}html body header:not(.hero):not(#_):not(#_):not(#_) .top>div:has(>.howto):not(:has(>.mode:not([hidden]):not([style*="none"])))>p{display:none}html body :is(#v-formulare,#v-protokolle) header:not(.hero):not(#_):not(#_):not(#_) .top>div:not(:has(>.mode:not([hidden]):not([style*="none"])))>.howto[open]{flex:0 0 calc(100% + 92px)!important;margin-right:-92px!important}html body header:not(.hero):not(#_):not(#_):not(#_) .top>div:not(:has(>.howto))>h1{padding-right:52px!important}
+html body header:not(.hero):not(#_):not(#_):not(#_) .top>div:not(:has(>.mode:not([hidden]):not([style*="none"]))):has(>.howto[open]){flex-wrap:wrap}
+html body header:not(.hero):not(#_):not(#_):not(#_) .top>div:has(>.mode:not([hidden]):not([style*="none"]))>button.wipe.hd:not(.arm){top:auto;bottom:2px;right:5px}
+html body header:not(.hero):not(#_):not(#_):not(#_) .top>div:not(:has(>.mode:not([hidden]):not([style*="none"])))>button.wipe.hd:not(.arm){top:1px;right:52px}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5487,7 +5499,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20270101072153', later=0, last=0;
+  var APPV='20270101072348', later=0, last=0;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
