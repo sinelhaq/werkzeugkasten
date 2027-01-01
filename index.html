@@ -142,6 +142,9 @@ textarea::placeholder,input::placeholder{font:400 15px/1.6 'Fira Sans',system-ui
 .li.miss{border-color:var(--red)}
 .prev{font-size:14px;color:var(--soft);border-left:3px solid var(--blue);padding-left:10px}
 .nsq{margin:10px 0 0}.nsq>span{display:block;font-size:15px;font-weight:600;margin-bottom:5px}.nsn{display:inline-flex!important;align-items:center;gap:6px;font-size:14px;margin-left:6px}.nsn input{width:5.5em;min-height:40px}
+/* 1.1.27: „ca.“ im Uhrzeit-Feld, steht vor der Uhrzeit, Antippen schaltet um */
+.tmw.tmca .tmx{padding-left:50px;padding-right:38px}.tmw.tmca .tmi{width:38px}.tmw .cab{position:absolute;left:7px;top:50%;transform:translateY(-50%);min-height:32px;height:32px;min-width:0;width:36px;padding:0;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--soft);font:600 15px/1 'Fira Sans',sans-serif;cursor:pointer}
+.tmw .cab[aria-pressed=true]{background:var(--tint);color:var(--tx);border-color:var(--tx)}
 /* 17.12. abends: EIN Uhrzeit-Feld – tippen oder rechts auf die Uhr tippen (Rad) */
 .tmw{position:relative;display:block}.tmw .tmx{width:100%;padding-right:48px}.tmw .tmi{position:absolute;right:0;top:0;bottom:0;width:46px;display:flex;align-items:center;justify-content:center;color:var(--blue);pointer-events:none}.tmw input[type=time]{position:absolute;right:0;top:0;bottom:0;width:46px;height:100%;min-height:0;padding:0;margin:0;opacity:0;cursor:pointer;border:0;-webkit-appearance:none;appearance:none}.tmx.bad{border-color:#d93025!important}
 .sugs .chips{gap:5px}.sugs .chips button{min-height:30px;padding:3px 10px;font-size:13px;border-width:1px;border-radius:15px}
@@ -824,7 +827,7 @@ html body header:not(.hero) .top>div:has(>.mode:not([hidden]):not([style*="none"
 .esec.slz{position:relative}.esec.slz::before{content:'';position:absolute;left:-14px;top:22px;bottom:0;width:3px;border-radius:2px;background:var(--slk)}.esec.slz:first-of-type::before{top:4px}.esec.slz h3 .slt{display:block;margin-top:3px}.esec.slz h2+.slt{margin:-10px 0 14px}
 .rmv{display:inline-flex;gap:6px;margin-left:auto;margin-right:8px}.rmv button{min-height:36px;min-width:40px;padding:2px 10px}.rmv button:disabled{opacity:.35}
 .paper .gkh{background:#fbe6e4;border-radius:3mm;padding:6mm 7mm 6mm;text-align:center;color:#1a1a1a}.paper .gkh p{margin:0;font-size:13pt;color:#7c2824}.paper .gkh h1{margin:.5mm 0 1mm;font:700 30pt/1.1 'Fira Sans Condensed','Fira Sans',sans-serif;color:#7c2824}
-.paper .gkt{display:grid;grid-template-columns:1.35fr 1.15fr 1fr;gap:3mm;margin-top:5mm}.paper .gkt div{background:#fff;border-radius:2mm;padding:2.5mm 2mm}.paper .gkt i{display:block;font-style:normal;font-size:10pt;color:#7c2824}.paper .gkt b{display:block;font-size:14.5pt;line-height:1.2}
+.paper .gkca{white-space:nowrap;letter-spacing:-.02em}.paper .gkt:has(.gkca){grid-template-columns:1.25fr 1.5fr .95fr}.paper .gkt.gkt4:has(.gkca) b{font-size:11.5pt}.paper .gkt.gkt4:has(.gkca){grid-template-columns:1.25fr 1.5fr .85fr 1fr}.paper .gkt{display:grid;grid-template-columns:1.35fr 1.15fr 1fr;gap:3mm;margin-top:5mm}.paper .gkt div{background:#fff;border-radius:2mm;padding:2.5mm 2mm}.paper .gkt i{display:block;font-style:normal;font-size:10pt;color:#7c2824}.paper .gkt b{display:block;font-size:14.5pt;line-height:1.2}
 .paper .lkp{margin:0;font-size:11.5pt}.paper .gkr{display:grid;gap:0 3mm;padding:2.6mm 1mm;border-bottom:.3mm solid #dcc9c8;font-size:11pt;line-height:1.32;align-items:start}.paper .gkr>span>b{font-size:13pt;line-height:1.25}.paper .gkr ul{margin:.8mm 0 0;padding-left:5mm}.paper .gkr li{margin:0 0 .4mm}
 .paper .gkr.gkhd{padding:0 1mm 1.2mm;border-bottom:.6mm solid #b5423b;font-size:10pt;font-weight:600;color:#7c2824}
 .paper .gknx{width:8mm;height:8mm;border-radius:50%;background:#b5423b;color:#fff;font-weight:700;font-size:12pt;line-height:8mm;text-align:center}.paper .gkas{display:flex;flex-wrap:wrap;gap:1mm}.paper .gka{border:.3mm solid #b5423b;border-radius:1mm;padding:.2mm 1.4mm;font-size:9.5pt;font-weight:600;color:#7c2824;line-height:1.35}
@@ -2526,7 +2529,7 @@ const mal=n=>{n=parseInt(n,10);return n>0?(MAL[n]||n+'-mal'):''};
 const dObj=v=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(v||'');return m?new Date(+m[1],m[2]-1,+m[3]):null};
 const dLang=v=>{const d=dObj(v);return d?d.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):''};
 const dKurz=v=>{const d=dObj(v);return d?d.toLocaleDateString('de-DE',{day:'numeric',month:'long',year:'numeric'}):''};
-const uhr=v=>{const m=/^(\d\d?):(\d\d)/.exec(v||'');return m?`${+m[1]}:${m[2]} Uhr`:''};
+const uhr=v=>{const m=/^(\d\d?):(\d\d)(~?)/.exec(v||'');return m?`${m[3]?'ca.\u00a0':''}${+m[1]}:${m[2]} Uhr`:''};
 const euro=v=>{v=String(v||'').trim();return /^\d+([.,]\d{1,2})?$/.test(v)?v.replace('.',',')+' €':v};
 const KIND={t:{n:'Ihre Tochter',d:'Ihrer Tochter',g:'Ihrer Tochter',l:'Tochter'},s:{n:'Ihr Sohn',d:'Ihrem Sohn',g:'Ihres Sohnes',l:'Sohn'},k:{n:'Ihr Kind',d:'Ihrem Kind',g:'Ihres Kindes',l:'Kind'}};
 const lns=v=>String(v||'').split('\n').map(x=>x.trim().replace(/^[-–•*]\s*/,'')).filter(Boolean);
@@ -4119,7 +4122,7 @@ const FORMS={
  ausflug:{l:'Ausflug / Projekt anmelden',d:'Interne Anmeldung, eine Woche vorher',
   init:()=>({art:'Ausflug',klasse:'',tag:'',von:'',bis:'',leit:'',leit2:'',begl:'',fin:'',thema:'',ort:'in',ortx:'',u15:'',o15:'',datum:todayISO()}),
   steps:[
-   {t:'Was & wann',f:[['art','Art','chips',{ch:[['Ausflug','Ausflug'],['Projekt','Projekt']]}],['klasse','Klasse','text',{req:1,ex:'z. B. 7b'}],['tag','Datum','date',{req:1,warn:d=>d.tag&&d.tag<isoAdd(todayISO(),7)?'Achtung: Bitte mindestens eine Woche vorher anmelden!':''}],['von','Beginn','time',{}],['bis','Ende','time',{}]]},
+   {t:'Was & wann',f:[['art','Art','chips',{ch:[['Ausflug','Ausflug'],['Projekt','Projekt']]}],['klasse','Klasse','text',{req:1,ex:'z. B. 7b'}],['tag','Datum','date',{req:1,warn:d=>d.tag&&d.tag<isoAdd(todayISO(),7)?'Achtung: Bitte mindestens eine Woche vorher anmelden!':''}],['von','Beginn','time',{}],['bis','Ende','time',{ca:1}]]},
    {t:'Personen & Geld',f:[['leit','Verantwortliche Leitung','text',{req:1,ex:'z. B. M. Mustermann'}],['leit2','2. verantwortliche Lehrkraft','text',{ex:'z. B. A. Beispiel'}],['begl','Begleitungen','area',{ex:'z. B. A. Beispiel, Schulbegleitung'}],['fin','Finanziert durch','text',{ex:'z. B. Klassenkasse, Förderverein'}]]},
    {t:'Thema & Ort',f:[['thema','Thema','area',{req:1,ex:'z. B. Besuch im Neanderthal Museum: Leben in der Steinzeit'}],['ort','Ort','chips',{ch:[['in','in der Schule'],['aus','außerhalb der Schule']]}],['ortx','Wo genau?','text',{show:d=>d.ort==='aus',ex:'z. B. Neanderthal Museum, Mettmann'}],['u15','Tickets: SuS unter 15 Jahren','num',{show:d=>d.ort==='aus'}],['o15','Tickets: SuS über 15 Jahren','num',{show:d=>d.ort==='aus'}]]}],
   out(d,m){
@@ -4853,7 +4856,7 @@ function fFld([k,l,t,o={}],d){
   if(t==='tzn')return`<div class="w"><span class="flab">${esc(l)}</span><p class="muted" style="margin:2px 0 8px;font-size:14px">Name eintragen, die Uhrzeit kommt von selbst. Soll ein Termin frei bleiben, einfach beim nächsten Kind eine spätere Uhrzeit eintragen.</p><div id="fotzn">${tznHTML(d)}</div></div>`;
   if(t==='tz')return`<div class="w"><span class="flab">${esc(l)}</span><div id="fotz">${tzRows(d)}</div></div>`;
   if(t==='subj')return`<div class="w"><span class="flab">${esc(l)}</span><div class="chips lquick" id="fosq"><span>Fach hinzufügen:</span>${LSUBJ.map(s=>`<button type="button" data-fsa="${esc(s)}" aria-pressed="${d.S.some(x=>x.f===s)}">${esc(eL(s))}</button>`).join('')}</div><div id="fosr" style="margin-top:12px">${fSubjRows(d)}</div></div>`;
-  return`<label><span>${esc(l)}${r}</span><input data-fk="${k}" id="${id}" type="${t==='num'?'number':t}"${t==='num'?' min="0" inputmode="numeric"':''} value="${esc(val||'')}" placeholder="${esc(o.ex||'')}" autocomplete="off">${sugH(k,t)}${t==='date'&&o.qd?qdRel('fo',k,o.qd===true?'':o.qd):''}${o.nsd?`<span class="qd"><button type="button" data-nsd="${k}">${nsdL(d)}</button></span>`:''}${hint}${warn}</label>`;
+  return`<label><span>${esc(l)}${r}</span><input data-fk="${k}" id="${id}"${o.ca?' data-ca="1"':''} type="${t==='num'?'number':t}"${t==='num'?' min="0" inputmode="numeric"':''} value="${esc(val||'')}" placeholder="${esc(o.ex||'')}" autocomplete="off">${sugH(k,t)}${t==='date'&&o.qd?qdRel('fo',k,o.qd===true?'':o.qd):''}${o.nsd?`<span class="qd"><button type="button" data-nsd="${k}">${nsdL(d)}</button></span>`:''}${hint}${warn}</label>`;
 }
 function fSubjRows(d){return d.S.map((s,i)=>`<div class="fsrow"><button type="button" class="ghost brm" data-fsr="${i}" aria-label="${esc(s.f)} entfernen" title="Fach entfernen">✕</button><b>${esc(eL(s.f))}</b>${s.f==='WPU'?`<label class="wpu fsw"><span>WPU – welches Fach genau?</span><input data-fsw="${i}" value="${esc(s.d||'')}" placeholder="z. B. Theater, Medien, Technik" autocomplete="off"></label>`:''}<input class="fsn" data-fsn="${i}" value="${esc(s.n)}" placeholder="Note" aria-label="Note ${esc(s.f)}" autocomplete="off"><input class="fsb" data-fsb="${i}" value="${esc(s.b)}" placeholder="Bemerkung" aria-label="Bemerkung ${esc(s.f)}" autocomplete="off"><label class="chk" style="margin:0;min-height:0"><input type="checkbox" data-fsx="${i}"${s.bb?' checked':''}> <span>Blauer Brief</span></label>${/^(Deutsch|Englisch|Mathematik)/.test(s.f)?'':`<label class="chk" style="margin:0;min-height:0" title="Fach wird nur im 1. Halbjahr unterrichtet"><input type="checkbox" data-fsy="${i}"${s.wf?' checked':''}> <span>Wechselfach</span></label>`}</div>`).join('')||'<p class="muted" style="margin:0">Noch kein Fach. Bitte oben antippen.</p>'}
 /* 31.12.: Lücken in Listen (Tagesordnung, Beschlüsse …) schon bei „Weiter“ melden. Pflichtfelder sperren, Listen weisen nur hin. */
@@ -5000,7 +5003,7 @@ const lkPause=r=>/^pause\b/i.test(String(r.t||'').trim()),lkMin=d=>d.T.reduce((a
 FORMS.lke={l:'Lehrerkonferenz: Einladung',d:'Tagesordnung, auch zum Aushängen',sl:true,
  infoT:'Hinweis: Fristen für die Einladung',info:`<ul><li><b>Frist (§ 63 Abs. 1):</b> Die Einladung geht mindestens sieben Tage vorher schriftlich raus, zusammen mit der Tagesordnung und den Beratungsunterlagen.</li><li><b>Vorsitz (§ 68 Abs. 1):</b> Die Schulleitung leitet die Lehrerkonferenz.</li></ul><p class="src">Quelle: Schulgesetz NRW, §§ 63 und 68, Fassung ab 15.12.2026 (recht.nrw.de).</p>`,
  init:()=>({nr:'',sj:'',tag:'',beg:'',end:'',ort:'',prot:'',hin:'',T:[],leg:true,datE:todayISO(),slname:FSL}),
- steps:[{t:'Konferenz',f:[['tag','Datum der Konferenz','date',{req:1}],['nr','Die wievielte im Schuljahr?','num',{ex:'z. B. 1'}],['beg','Beginn','time',{req:1}],['end','Ende','time',{warn:d=>{const a=lkT(d.beg),b=lkT(d.end),n=lkMin(d);return a==null||b==null?'':b<=a?'Das Ende liegt vor dem Beginn.':n>b-a?`Die Tagesordnung braucht ${n} Minuten, geplant sind nur ${b-a}.`:''}}],['ort','Ort','text',{req:1,ex:'z. B. Mensa'}],['prot','Protokollführung','text',{ex:'z. B. A. Beispiel'}]]},
+ steps:[{t:'Konferenz',f:[['tag','Datum der Konferenz','date',{req:1}],['nr','Die wievielte im Schuljahr?','num',{ex:'z. B. 1'}],['beg','Beginn','time',{req:1}],['end','Ende','time',{ca:1,warn:d=>{const a=lkT(d.beg),b=lkT(d.end),n=lkMin(d);return a==null||b==null?'':b<=a?'Das Ende liegt vor dem Beginn.':n>b-a?`Die Tagesordnung braucht ${n} Minuten, geplant sind nur ${b-a}.`:''}}],['ort','Ort','text',{req:1,ex:'z. B. Mensa'}],['prot','Protokollführung','text',{ex:'z. B. A. Beispiel'}]]},
   {t:'Tagesordnung',f:[['T','Tagesordnungspunkte','rows',{mv:true,add:'+ eigenen Punkt hinzufügen',ql:'Punkt antippen:',quick:['Aktuelle Informationen','Bericht des Lehrerrats','Eröffnung','Genehmigung des letzten Protokolls','Jährliche Unterweisung','Pause','Termine','Verschiedenes','Wahlen'],
     qd:{'Aktuelle Informationen':{a:['I'],x:'Schulaufsicht\nSchulleitung'},'Bericht des Lehrerrats':{a:['I','LR']},'Eröffnung':{a:['I']},'Genehmigung des letzten Protokolls':{a:['B'],b:''},'Jährliche Unterweisung':{a:['I']},'Pause':{z:'30'},'Termine':{a:['I']},'Verschiedenes':{a:['V']},'Wahlen':{a:['B']}},
     nr:(i,r,d)=>lkPause(r)?'Pause':'TOP '+(1+d.T.slice(0,i).filter(x=>!lkPause(x)).length),init:()=>({t:'',x:'',a:[],z:'',w:''}),
@@ -5009,7 +5012,7 @@ FORMS.lke={l:'Lehrerkonferenz: Einladung',d:'Tagesordnung, auch zum Aushängen',
  outs(d,m){const X=x=>String(x||'').trim(),R=d.T.filter(r=>X(r.t)||X(r.x)),B=[],hz=R.some(r=>X(r.z)),hw=R.some(r=>!lkPause(r)&&X(r.w)),ha=R.some(r=>!lkPause(r)&&(r.a||[]).length),C=`11mm 1fr${ha?' 20mm':''}${hz?' 15mm':''}${hw?' 30mm':''}`,nr=parseInt(d.nr)||0,o=X(d.ort),ort=/^\d/.test(o)?'Raum '+o:o;
   const zt=d.beg&&d.end?`${uhr(d.beg).replace(' Uhr','')} – ${uhr(d.end)}`:uhr(d.beg),tl=(l,x,c='')=>`<div class="${c}"><i>${l}</i><b>${x}</b></div>`,D=dLang(d.tag),dw=D?D.split(', '):null,n=R.reduce((a,r)=>a+1+lns(r.x).length,0),big=n<=15?' gkb':n>17?' gkcp':'';
   const art=a=>LKA.filter(([k])=>(a||[]).includes(k)).map(([k])=>`<span class="gka">${k}</span>`).join('');
-  B.push(`<div class="gkh${big}"><p>Einladung zur</p><h1>${nr?nr+'. ':''}Lehrerkonferenz</h1><p>Schuljahr ${esc(sjahr(d.tag||todayISO()))}</p><div class="gkt${X(d.prot)?' gkt4':''}">${tl(dw?dw[0]:'Datum',H(v(dw?dw[1]:'','Datum'),m),'w')}${tl(d.beg&&d.end?'Uhrzeit':'Beginn',H(v(zt,'Beginn'),m))}${tl('Ort',H(v(ort,'Ort'),m))}${X(d.prot)?tl('Protokoll',esc(X(d.prot))):''}</div></div>`);
+  B.push(`<div class="gkh${big}"><p>Einladung zur</p><h1>${nr?nr+'. ':''}Lehrerkonferenz</h1><p>Schuljahr ${esc(sjahr(d.tag||todayISO()))}</p><div class="gkt${X(d.prot)?' gkt4':''}">${tl(dw?dw[0]:'Datum',H(v(dw?dw[1]:'','Datum'),m),'w')}${tl(d.beg&&d.end?'Uhrzeit':'Beginn',/~$/.test(d.end||'')&&d.beg?`<span class="gkca">${H(v(zt,'Beginn'),m)}</span>`:H(v(zt,'Beginn'),m))}${tl('Ort',H(v(ort,'Ort'),m))}${X(d.prot)?tl('Protokoll',esc(X(d.prot))):''}</div></div>`);
   B.push(`<div class="gkr gkhd${big}" style="grid-template-columns:${C}"><span>TOP</span><span>Thema</span>${ha?'<span>Art</span>':''}${hz?'<span>Dauer</span>':''}${hw?'<span>Zuständig</span>':''}</div>`);
   if(!R.length)B.push(`<p>${H(v('','Tagesordnungspunkte'),m)}</p>`);
   let i=0;const mi=r=>X(r.z)?esc(/^\d+$/.test(X(r.z))?X(r.z)+' Min.':X(r.z)):'';
@@ -5348,16 +5351,24 @@ mailEnh();new MutationObserver(()=>mailEnh()).observe(document.body,{childList:t
 const tmParse=v=>{v=String(v).trim().replace(/\s*uhr\s*$/i,'');const m=/^(\d{1,2})(?:\s*[:.,h]\s*|)(\d{2})?$/.exec(v);if(!m)return null;const h=+m[1],mi=m[2]?+m[2]:0;if(h>23||mi>59)return null;return String(h).padStart(2,'0')+':'+String(mi).padStart(2,'0')};
 function tmEnh(root){if(!root||!root.querySelectorAll)return;for(const tm of root.querySelectorAll('input[type=time]:not([data-tx])')){tm.dataset.tx='1';
   const w=document.createElement('span');w.className='tmw';tm.parentNode.insertBefore(w,tm);
-  const t=document.createElement('input');t.type='text';t.className='tmx';t.inputMode='decimal';t.autocomplete='off';t.placeholder='z. B. '+(tm.dataset.tex||'18:30');t.setAttribute('aria-label','Uhrzeit eintippen');t.value=tm.value;
+  const CA=tm.dataset.ca==='1';let ca=CA&&/~$/.test(tm.getAttribute('value')||''),cb=null;
+  if(CA){const P=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value'),rw=(tm.getAttribute('value')||'').replace(/~$/,'');
+    /* für das Rad nur die Uhrzeit, für das Formular mit „~“ = ca. */
+    Object.defineProperty(tm,'value',{configurable:true,get(){const x=P.get.call(tm);return x&&ca?x+'~':x},set(x){P.set.call(tm,String(x).replace(/~$/,''))}});tm.value=rw}
+  const show=()=>tm.value.replace(/~$/,'');
+  const setCa=x=>{if(!CA||ca===x)return false;ca=x;cb.setAttribute('aria-pressed',x);return true};
+  const t=document.createElement('input');t.type='text';t.className='tmx';t.inputMode='decimal';t.autocomplete='off';t.placeholder='z. B. '+(tm.dataset.tex||'18:30');t.setAttribute('aria-label','Uhrzeit eintippen');t.value=show();
   const fire=()=>{tm.dispatchEvent(new Event('input',{bubbles:true}));tm.dispatchEvent(new Event('change',{bubbles:true}))};
-  t.addEventListener('input',e=>{e.stopPropagation();const v=t.value.trim();if(!v){t.classList.remove('bad');if(tm.value){tm.value='';fire()}return}const p=tmParse(v);t.classList.toggle('bad',!p&&v.length>=4);if(p&&p!==tm.value){tm.value=p;fire()}});
+  t.addEventListener('input',e=>{e.stopPropagation();let v=t.value.trim(),ch=false;if(CA){const q=/^(?:ca\.?|circa|etwa|gegen)(?=[\s\d]|$)\s*/i.exec(v);if(q)v=v.slice(q[0].length);if(v)ch=setCa(!!q);else{setCa(!!q);if(q){/* nur „ca.“ getippt: Uhrzeit folgt, auch am Rad */t.classList.remove('bad');if(tm.value){tm.value='';fire()}return}}}if(!v){t.classList.remove('bad');if(tm.value){tm.value='';fire()}return}const p=tmParse(v);t.classList.toggle('bad',!p&&v.length>=4);if(p&&(ch||p!==tm.value.replace(/~$/,''))){tm.value=p;fire()}});
   t.addEventListener('change',e=>e.stopPropagation());
-  t.addEventListener('blur',()=>{const p=tmParse(t.value);if(p){t.value=p;t.classList.remove('bad')}else if(t.value.trim())t.classList.add('bad')});
-  tm.addEventListener('input',()=>{if(document.activeElement!==t){t.value=tm.value;t.classList.remove('bad')}});
-  tm.addEventListener('change',()=>{if(document.activeElement!==t){t.value=tm.value;t.classList.remove('bad')}});
+  t.addEventListener('blur',()=>{const p=tmParse(CA?t.value.replace(/^\s*(?:ca\.?|circa|etwa|gegen)\s*/i,''):t.value);if(p){t.value=p;t.classList.remove('bad')}else if(t.value.trim()&&!(CA&&/^\s*(ca\.?|circa|etwa|gegen)\s*$/i.test(t.value)))t.classList.add('bad')});
+  tm.addEventListener('input',()=>{if(document.activeElement!==t){t.value=show();t.classList.remove('bad')}});
+  tm.addEventListener('change',()=>{if(document.activeElement!==t){t.value=show();t.classList.remove('bad')}});
   const ic=document.createElement('span');ic.className='tmi';ic.setAttribute('aria-hidden','true');ic.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
   tm.setAttribute('aria-label','Uhrzeit am Rad auswählen');tm.tabIndex=-1;tm.addEventListener('click',()=>{try{tm.showPicker&&tm.showPicker()}catch(err){}});
-  w.appendChild(t);w.appendChild(ic);w.appendChild(tm)}}
+  w.appendChild(t);w.appendChild(ic);w.appendChild(tm);
+  if(CA){w.classList.add('tmca');cb=document.createElement('button');cb.type='button';cb.className='cab';cb.textContent='ca.';cb.title='ungefähre Uhrzeit';cb.setAttribute('aria-label','ungefähre Uhrzeit (ca.)');cb.setAttribute('aria-pressed',ca);
+    cb.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();setCa(!ca);if(tm.value){t.value=show();fire()}});w.appendChild(cb)}}}
 tmEnh(document.body);new MutationObserver(R=>{for(const r of R)for(const n of r.addedNodes)if(n.nodeType===1)tmEnh(n)}).observe(document.body,{childList:true,subtree:true});
 /* 18.12.: Suche auf der Startseite – Ferdi findet Werkzeuge, Briefe, Formulare und Protokolle */
 const SRKW={sfpb:'feststellungsprüfung sprachprüfung herkunftssprache muttersprache erstsprache amtssprache englisch abschluss seiteneinsteiger zuwanderung daz bezirksregierung',esbtt:'termin termine terminvergabe terminzettel terminliste uhrzeit uhrzeiten esbt beratungstag elternsprechtag sprechtag',ebt:'esbt beratungstag einladung elternsprechtag sprechtag termin',esbt:'esbt beratungstag dokumentation dokubogen bogen elternsprechtag sprechtag ao-sf aosf förderbedarf',
@@ -5636,7 +5647,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20270101193341', later=0, last=0;
+  var APPV='20270101193912', later=0, last=0;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
