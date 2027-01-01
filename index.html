@@ -1076,6 +1076,29 @@ body [id^=v-]:not(#_):not(#_) .pw{box-shadow:0 1px 4px rgba(0,0,0,.2)!important}
 }
 /* 6 Schritt steht schon in der Leiste darueber */
 @media screen and (min-width:641px){[id^=v-]:not(.pro):not(#_):has(.steps) .sn{display:none}}
+/* 1.1.2027: Knoepfe "Hellblau", feine Haekchen */
+:root{--tx:light-dark(#00629e,#6bbcf0);--tint:light-dark(#e1eff9,#16344a);--tint2:light-dark(#cfe5f5,#1d4360)}
+@media screen{
+body [id^=v-]:not(#_):not(#_):not(#_) :is(#bpdf,#lpdf,#epdf,#fopdf,#nspdf,#bprint,#lprint,#eprint,#foprint,#nsprint)::before{content:'';width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+body [id^=v-]:not(#_):not(#_):not(#_) :is(#bpdf,#lpdf,#epdf,#fopdf,#nspdf){--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19h14'/%3E%3C/svg%3E")}
+body [id^=v-]:not(#_):not(#_):not(#_) :is(#bprint,#lprint,#eprint,#foprint,#nsprint){--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 9V4h10v5M7 17H4v-7h16v7h-3M7 14h10v6H7z'/%3E%3C/svg%3E")}
+body [id^=v-]:not(#_):not(#_):not(#_) :is(#bpdf,#lpdf,#epdf,#fopdf,#nspdf,#bprint,#lprint,#eprint,#foprint,#nsprint,.mailbtn){display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;min-height:34px;padding-inline:10px;background:none!important;border:0!important;color:var(--ink)!important}
+body [id^=v-]:not(#_):not(#_):not(#_) :is(#bpdf,#lpdf,#epdf,#fopdf,#nspdf,#bprint,#lprint,#eprint,#foprint,#nsprint,.mailbtn)[hidden]{display:none}
+body [id^=v-]:not(#_):not(#_):not(#_) .row2:has(>:is(#bpdf,#lpdf,#epdf,#fopdf,#nspdf)){gap:4px}
+body [id^=v-]:not(#_):not(#_):not(#_):is(#v-blauerbrief,#v-foerderempfehlung,#v-elternbrief,#v-formulare,#v-protokolle):not(.pro):not(.last) :is(#bpdf,#lpdf,#epdf,#fopdf,#nspdf){margin-left:-10px}
+body [id^=v-]:not(#_):not(#_):not(#_):is(.last,.pro,#v-notenschluessel) :is(#bpdf,#lpdf,#epdf,#fopdf,#nspdf),body [id^=v-]:not(#_):not(#_):not(#_) :is(.fw,#fcopy,.fsamcopy){background:var(--tint)!important;border:0!important;color:var(--tx)!important;font-weight:600}
+body [id^=v-]:not(#_):not(#_):not(#_) .row2>.ghost:not(#bpdf,#lpdf,#epdf,#fopdf,#nspdf,#bprint,#lprint,#eprint,#foprint,#nsprint,.mailbtn){border:0!important;background:none!important;color:var(--tx)!important;font-weight:500;padding-inline:10px}
+body [id^=v-]:not(#_):not(#_):not(#_) :is(.qd button,.miss .mgo){border-radius:8px!important}
+body [id^=v-]:not(#_):not(#_):not(#_) .nav>button{min-height:36px;padding:6px 16px;font-size:15px;font-weight:600;box-shadow:none}
+body [id^=v-]:not(#_):not(#_):not(#_) .nav>button.ghost{border:0!important;background:none!important;color:var(--soft)!important;padding-inline:6px;margin-left:-6px;font-weight:500}
+body [id^=v-]:not(#_):not(#_):not(#_) .pwz{border:0!important;background:none!important;margin-right:-10px;padding-inline:10px}
+body [id^=v-]:not(#_):not(#_):not(#_) input[type=checkbox]{appearance:none;-webkit-appearance:none;width:17px;height:17px;flex:0 0 17px;min-height:0;margin:0;padding:0;border:1.5px solid light-dark(#7a8896,#8b9bab);border-radius:4px!important;background:transparent center/13px no-repeat;cursor:pointer}
+body [id^=v-]:not(#_):not(#_):not(#_) .chk:has(>span>small) input[type=checkbox]{margin-top:3px}
+body [id^=v-]:not(#_):not(#_):not(#_) input[type=checkbox]:checked{border-color:var(--btn);background-color:var(--btn);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.5 8.5 3 3 6-7'/%3E%3C/svg%3E")}
+}
+@media screen and (hover:hover){body [id^=v-]:not(#_):not(#_):not(#_):is(.last,.pro,#v-notenschluessel) :is(#bpdf,#lpdf,#epdf,#fopdf,#nspdf):hover,body [id^=v-]:not(#_):not(#_):not(#_) :is(.fw,#fcopy,.fsamcopy):hover{background:var(--tint2)!important}body [id^=v-]:not(#_):not(#_):not(#_) :is(#bprint,#lprint,#eprint,#foprint,#nsprint,.mailbtn,.pwz):hover,body [id^=v-]:not(#_):not(#_):not(#_):not(.last):not(.pro):not(#v-notenschluessel) :is(#bpdf,#lpdf,#epdf,#fopdf,#nspdf):hover,body [id^=v-]:not(#_):not(#_):not(#_) .nav>button.ghost:hover{background:light-dark(#eef3f7,#1b2b38)!important}}
+@media screen and (pointer:coarse){body [id^=v-]:not(#_):not(#_):not(#_) .nav>button,body [id^=v-]:not(#_):not(#_):not(#_) :is(#bpdf,#lpdf,#epdf,#fopdf,#nspdf,#bprint,#lprint,#eprint,#foprint,#nsprint,.mailbtn){min-height:42px}}
+@media (forced-colors:active){body [id^=v-]:not(#_):not(#_):not(#_) input[type=checkbox]{appearance:auto;-webkit-appearance:auto}body [id^=v-]:not(#_):not(#_):not(#_) .fw,body [id^=v-]:not(#_):not(#_):not(#_) :is(#bpdf,#lpdf,#epdf,#fopdf,#nspdf,#bprint,#lprint,#eprint,#foprint,#nsprint,.mailbtn){border:1px solid ButtonText!important}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -5515,7 +5538,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20270101074603', later=0, last=0;
+  var APPV='20270101075140', later=0, last=0;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
