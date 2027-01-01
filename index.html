@@ -941,27 +941,22 @@ small{font-size:13px}.paper small{font-size:smaller}
  .rdaz button:hover{background:color-mix(in srgb,var(--blue) 9%,transparent);color:var(--blue)}
 }
 @media(min-width:1100px) and (max-width:1299px){.rdaz ul{columns:3}#v-menu .tiles .tile:not(#_){padding-inline:14px}#v-menu .tiles .tile h2:not(#_){gap:10px;font-size:16px}}
-/* Handy: Logo, Titel und Ferdi in einer Zeile, dafür höhere Zeilen in der Liste */
+/* Handy: Logo und Ferdi nebeneinander, Titel darunter (Wunsch Sin, 1.1. 7:56), alles ohne Scrollen */
 @media(max-width:640px){
- #v-menu .hero:not(#_){padding-block:12px 16px;text-align:left}
- #v-menu .hero>.wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:10px}
- #v-menu .hlogos:not(#_){display:contents}
- #v-menu .hlogos .logo:not(#_){grid-area:1/1;width:72px;margin:0;padding:4px;border-radius:10px}
- #v-menu .hero h1:not(#_){grid-area:1/2;font-size:24px;margin:0}
- #v-menu .ferdi:not(#_){grid-area:1/3;height:66px;width:66px;margin-right:38px;border-radius:10px}
- #v-menu .hero .srch{grid-column:1/-1;width:100%;max-width:none;margin:12px 0 0}
- #v-menu .hero .srb input{min-height:44px}
+ #v-menu .hero:not(#_){padding-block:10px 14px}
+ #v-menu .hlogos:not(#_){--lw:80px;--lp:4px;--lr:10px;gap:10px;margin-bottom:4px}
+ #v-menu .hero h1:not(#_){font-size:28px;line-height:1;margin:0}
+ #v-menu .hero .srch{margin-top:8px}
+ #v-menu .hero .srb input{min-height:42px}
  #v-menu main{padding-block:12px 10px}
  #v-menu .tiles:not(#_){margin-top:0!important;gap:6px!important}
  #v-menu .tiles .tile:not(#_){padding:7px 14px!important;min-height:48px;box-shadow:none}
  #v-menu .tiles .tile.ext[href="#links"]:not(#_){margin-top:6px!important}
 }
-@media(max-width:374px){#v-menu .hero h1:not(#_){font-size:22px}#v-menu .hlogos .logo:not(#_){width:60px}#v-menu .ferdi:not(#_){width:54px;height:54px}#v-menu .hero>.wrap{column-gap:8px}}
-@media(max-width:640px) and (max-height:760px){#v-menu .tiles:not(#_){gap:5px!important}#v-menu .tiles .tile:not(#_){min-height:42px;padding-block:4px!important}#v-menu .hero:not(#_){padding-block:8px 10px}#v-menu .hero .srch{margin-top:8px}#v-menu main{padding-top:8px}}
+@media(max-width:640px) and (max-height:760px){#v-menu .tiles:not(#_){gap:4px!important}#v-menu .tiles .tile:not(#_){min-height:40px;padding-block:4px!important}#v-menu .hero:not(#_){padding-block:8px}#v-menu .hlogos:not(#_){--lw:74px}#v-menu .hero h1:not(#_){font-size:26px}#v-menu .hero .srch{margin-top:6px}#v-menu .hero .srb input{min-height:40px}#v-menu main{padding-top:8px}#v-menu .tiles .tile.ext[href="#links"]:not(#_){margin-top:2px!important}}
 /* Pinnwand-Zettel (newsbox) im neuen Kopf */
 @media(min-width:901px){#v-menu .hero .pit:not(#_){left:auto;right:max(300px,calc(50% - 352px));top:26px}#v-menu .hero:has(.pit) .srch:not(#_){max-width:min(600px,calc(100% - 320px))}}
 @media(min-width:901px) and (max-width:1299px){#v-menu .hero .pit:not(#_){right:64px}#v-menu .hero:has(.pit) .ferdi:not(#_){display:none}#v-menu .hero:has(.pit) .srch:not(#_){max-width:calc(100% - 290px)}}
-@media(max-width:640px){#v-menu .hero>.wrap{position:relative}#v-menu .pitb:not(#_){right:0;top:44px;width:28px;height:28px;margin:0}#v-menu .pitw:not(#_){right:-8px;top:36px;margin:0;width:44px;height:44px}}
 /* B Seitenleiste am Computer */
 .rdnav{display:none}
 @media screen and (min-width:1200px){
@@ -5453,7 +5448,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20270101065300', later=0, last=0;
+  var APPV='20270101065725', later=0, last=0;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
