@@ -904,6 +904,119 @@ small{font-size:13px}.paper small{font-size:smaller}
 #v-notenschluessel .leer .note{font-size:15px}
 #v-notenschluessel .leer table,#v-notenschluessel .leer .strip{display:none}
 #v-notenschluessel .res:has(#resw:empty){display:none}
+
+/* ===== Redesign 1.1.2027 (p99zp) ===== */
+/* A Startseite */
+.rdaz{display:none}
+@media(min-width:821px){
+ #v-menu .hero:not(#_){padding-block:0;text-align:left}
+ #v-menu .hero>.wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:1fr auto auto auto 1fr;column-gap:32px;min-height:232px;position:relative}
+ #v-menu .hlogos:not(#_){display:contents}
+ #v-menu .hlogos .logo:not(#_){grid-area:1/1/-1/2;align-self:center;width:158px;margin:0;padding:10px;border-radius:14px}
+ #v-menu .hero h1{grid-area:2/2;margin:0}
+ #v-menu .hero>.wrap>p{grid-area:3/2;margin:4px 0 0;font-size:18px}
+ #v-menu .hero .srch{grid-area:4/2;margin:14px 0 0;max-width:600px;width:100%}
+ #v-menu .ferdi:not(#_):not(.xmas){--lw:0px;grid-area:1/3/-1/4;align-self:end;height:214px;width:214px;aspect-ratio:auto;background:none;border-radius:0;margin-right:56px}
+ #v-menu .ferdi:not(.xmas) img{left:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;clip-path:none}
+ #v-menu .ferdi:not(#_) .sb{left:auto;right:calc(100% + 4px);top:34px}
+ #v-menu .ferdi:not(#_) .sb::before{left:auto;right:-9px;top:16px;bottom:auto;border:9px solid transparent;border-right:0;border-left-color:#fff}
+ #v-menu main{padding-block:28px 24px}
+ #v-menu .tiles:not(#_){margin-top:0;gap:12px}
+ #v-menu .tiles .tile:not(#_){display:flex;align-items:center;justify-items:start;text-align:left;min-height:84px;padding:14px 18px;border-radius:12px;box-shadow:none;transition:border-color .15s,background-color .15s}
+ #v-menu .tiles .tile:not(#_):hover{background:color-mix(in srgb,var(--c) 6%,var(--card))}
+ #v-menu .tiles .tile h2:not(#_){flex-direction:row;gap:14px;font-size:18px;line-height:1.2}
+ #v-menu .tiles .tile .ti:not(#_){width:44px;height:44px}#v-menu .tiles .tile .ti:not(#_) svg{width:24px;height:24px}
+ #v-menu .tiles .tile.ext:not(#_){margin-top:0;min-height:64px;padding-block:8px}
+ #v-menu .tiles .tile.ext .ti:not(#_){width:36px;height:36px}#v-menu .tiles .tile.ext .ti:not(#_) svg{width:20px;height:20px}
+}
+@media(min-width:821px) and (max-width:1099px){#v-menu .tiles .tile.ext[href="#links"]:not(#_){grid-column:1}}
+@media(min-width:1100px){
+ #v-menu .tiles .tile.ext:not(#_){grid-column:span 2}
+ .rdaz{display:block;margin-top:32px}
+ .rdaz h2{font-size:18px;margin:0 0 10px}
+ .rdaz ul{list-style:none;margin:0;padding:0;columns:4;column-gap:12px}
+ .rdaz li{break-inside:avoid}
+ .rdaz button{display:flex;align-items:baseline;justify-content:space-between;gap:10px;width:100%;min-height:36px;padding:6px 10px;border-radius:8px;background:none;color:var(--ink);font-size:15px;font-weight:500;line-height:1.3;text-align:left}
+ .rdaz button small{flex:none;font-size:13px;font-weight:400;color:var(--soft)}
+ .rdaz button:hover{background:color-mix(in srgb,var(--blue) 9%,transparent);color:var(--blue)}
+}
+@media(min-width:1100px) and (max-width:1299px){.rdaz ul{columns:3}#v-menu .tiles .tile:not(#_){padding-inline:14px}#v-menu .tiles .tile h2:not(#_){gap:10px;font-size:16px}}
+/* Handy: Logo, Titel und Ferdi in einer Zeile, dafür höhere Zeilen in der Liste */
+@media(max-width:640px){
+ #v-menu .hero:not(#_){padding-block:12px 16px;text-align:left}
+ #v-menu .hero>.wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:10px}
+ #v-menu .hlogos:not(#_){display:contents}
+ #v-menu .hlogos .logo:not(#_){grid-area:1/1;width:72px;margin:0;padding:4px;border-radius:10px}
+ #v-menu .hero h1:not(#_){grid-area:1/2;font-size:24px;margin:0}
+ #v-menu .ferdi:not(#_){grid-area:1/3;height:66px;width:66px;margin-right:38px;border-radius:10px}
+ #v-menu .hero .srch{grid-column:1/-1;width:100%;max-width:none;margin:12px 0 0}
+ #v-menu .hero .srb input{min-height:44px}
+ #v-menu main{padding-block:12px 10px}
+ #v-menu .tiles:not(#_){margin-top:0!important;gap:6px!important}
+ #v-menu .tiles .tile:not(#_){padding:7px 14px!important;min-height:48px;box-shadow:none}
+ #v-menu .tiles .tile.ext[href="#links"]:not(#_){margin-top:6px!important}
+}
+@media(max-width:374px){#v-menu .hero h1:not(#_){font-size:22px}#v-menu .hlogos .logo:not(#_){width:60px}#v-menu .ferdi:not(#_){width:54px;height:54px}#v-menu .hero>.wrap{column-gap:8px}}
+@media(max-width:640px) and (max-height:760px){#v-menu .tiles:not(#_){gap:5px!important}#v-menu .tiles .tile:not(#_){min-height:42px;padding-block:4px!important}#v-menu .hero:not(#_){padding-block:8px 10px}#v-menu .hero .srch{margin-top:8px}#v-menu main{padding-top:8px}}
+/* Pinnwand-Zettel (newsbox) im neuen Kopf */
+@media(min-width:901px){#v-menu .hero .pit:not(#_){left:auto;right:max(300px,calc(50% - 352px));top:26px}#v-menu .hero:has(.pit) .srch:not(#_){max-width:min(600px,calc(100% - 320px))}}
+@media(min-width:901px) and (max-width:1299px){#v-menu .hero .pit:not(#_){right:64px}#v-menu .hero:has(.pit) .ferdi:not(#_){display:none}#v-menu .hero:has(.pit) .srch:not(#_){max-width:calc(100% - 290px)}}
+@media(max-width:640px){#v-menu .hero>.wrap{position:relative}#v-menu .pitb:not(#_){right:0;top:44px;width:28px;height:28px;margin:0}#v-menu .pitw:not(#_){right:-8px;top:36px;margin:0;width:44px;height:44px}}
+/* B Seitenleiste am Computer */
+.rdnav{display:none}
+@media screen and (min-width:1200px){
+ body:has(#v-menu[hidden]){padding-left:248px}
+ body:has(#v-menu[hidden]) .rdnav{display:flex;flex-direction:column;position:fixed;inset:0 auto 0 0;width:248px;z-index:35;overflow:auto;background:var(--head);color:#fff;padding:8px 12px 16px;border-top:8px solid;border-image:linear-gradient(90deg,#f5001a 0 33.3%,#ffa800 33.3% 66.6%,#00aa1e 66.6%) 1}
+ .rdnav a{display:flex;align-items:center;gap:12px;min-height:44px;padding:6px 12px;border-radius:10px;color:#fff;text-decoration:none;font-size:15px;font-weight:500;line-height:1.25}
+ .rdnav a svg{width:21px;height:21px;flex:none}
+ .rdnav a:hover{background:#00000026}
+ .rdnav a:focus-visible{outline:3px solid #ffa800;outline-offset:-2px}
+ .rdnav a[aria-current]{background:#fff;color:#0a5a96;font-weight:600}
+ .rdnav .rdh{gap:12px;min-height:60px;margin-bottom:10px;padding-left:8px;font:700 22px/1.1 var(--cond)}
+ .rdnav .rdh img{width:56px;height:auto;background:#fff;border-radius:8px;padding:3px}
+ .rdnav .rds{margin-top:10px;padding-top:10px;border-top:1px solid #ffffff4d}
+ /* Kopf: ruhig auf hellem Grund, Farbe trägt die Seitenleiste */
+ html body header:not(.hero):not(#_){background:none;color:var(--ink);border:0;padding-block:20px 0}
+ html body header:not(.hero):not(#_) .top>.logo{display:none}
+ html body header:not(.hero):not(#_) .top>#thm{right:0;color:var(--ink);background:var(--card);border-color:var(--line)}
+ html body header:not(.hero):not(#_) .top>#thm:hover{background:var(--bg);border-color:var(--blue)}
+ html body header:not(.hero):not(#_) .top>div{padding-right:50px;min-height:42px}
+ html body header:not(.hero):not(#_) .top>div>h1:not(#_){font-size:32px!important}
+ html body header:not(.hero):not(#_) .top>div>.back{box-shadow:none;border:1px solid var(--line);background:var(--card);color:var(--blue)}
+ html body header:not(.hero):not(#_) .mode{background:light-dark(#dfe7ee,#1d2f41);border:0}
+ html body header:not(.hero):not(#_) .mode button{color:var(--ink)}
+ html body header:not(.hero):not(#_) .mode button[aria-pressed=true]{background:var(--card);color:var(--blue)}
+ html body header:not(.hero):not(#_) .howto[open]{background:var(--card);color:var(--ink);border-color:var(--line)}
+ html body header:not(.hero):not(#_) details[open]>summary::after{background-color:var(--btn)!important}
+ html body header:not(.hero):not(#_) .ftinfo:not([open]) summary::before{background:var(--btn);color:#fff}
+ html body header:not(.hero):not(#_) button.wipe.hd:not(.arm){background:var(--card);border:1px solid var(--line)}
+ html body header:not(.hero):not(#_)+.band .ctl{margin-top:18px;box-shadow:none;border:1px solid var(--line)}
+ main{padding-block:20px 40px}
+}
+/* C Schrittleiste: eine Linie statt Kästen, kommende Schritte gut lesbar */
+html body .ctl.steps:not(#_){gap:0;padding:10px 14px}
+.steps:not(#_) button{position:relative;background:none;color:var(--soft);font-weight:500;padding:6px 8px;justify-content:flex-start;flex:1 1 auto}
+.steps:not(#_) button:disabled{opacity:1}
+.steps:not(#_) button b{flex:0 0 28px;width:28px;height:28px;background:var(--card);border:1.5px solid var(--fld);color:var(--soft)}
+.steps:not(#_) button:not(:last-child)::after{content:'';flex:1 1 12px;min-width:12px;height:2px;border-radius:1px;background:var(--line)}
+.steps:not(#_) button.done{color:var(--ink)}
+.steps:not(#_) button.done::after{background:#00aa1e!important}
+.steps:not(#_) button.done b{font-size:0;background:#008a1a;border-color:#008a1a}
+.steps:not(#_) button.done b::before{content:'';width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translateY(-1.5px) rotate(45deg)}
+.steps:not(#_) button.on{background:none;color:var(--ink);font-weight:600}
+.steps:not(#_) button.on b{background:var(--btn);border-color:var(--btn);color:#fff}
+.steps:not(#_) button:last-child{flex:0 0 auto}
+@media(max-width:700px){html body .ctl.steps:not(#_){padding:6px 10px}.steps:not(#_) button{padding:6px 2px;gap:4px;flex:1 1 0}.steps:not(#_) button.on span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.steps:not(#_) button:not(:last-child)::after{min-width:4px}}
+/* D Anliegen-Auswahl: volle Breite, leere Vorschau und gesperrtes „Weiter“ entfallen */
+#v-elternbrief:has(#estep .anl):not(:has(#estep .anl button[aria-pressed=true])) #estep .nav{display:none}
+@media(min-width:821px){
+ #v-elternbrief:has(#esteps.steps):has(#estep .anl) #eprev{display:none}
+ #v-elternbrief:has(#esteps.steps):has(#estep .anl) .wrap.cols:not(#_){grid-template-columns:minmax(0,1fr)}
+ #v-elternbrief:has(#esteps.steps) #estep .anl{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+/* E Hauptknopf klar vor den Nebenknöpfen; am Handy gut zu treffen */
+@media(pointer:coarse){.row2:not(#_)>button{min-height:42px;padding-inline:14px}.pwz:not(#_){min-height:40px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1010,9 +1123,11 @@ addEventListener('hashchange',zu);})();
 <span class="go">Zu den Formularen</span>
 </a>
 </div></main>
+<section class="band rdaz" aria-labelledby="rdazh"><div class="wrap"><h2 id="rdazh">Alle Vorlagen von A bis Z</h2><ul id="rdaz"></ul></div></section>
 <p class="copy" style="text-align:center;font-size:13px;opacity:.8;margin:4px 0 calc(18px + env(safe-area-inset-bottom));padding:0 16px">© 2026–2027 sinelhaq · Wilhelm-Ferdinand-Schüßler-Tagesschule<br><a href="#impressum" style="color:inherit">Impressum &amp; Datenschutz</a></p>
 </div>
 
+<nav class="rdnav" id="rdnav" aria-label="Werkzeuge"></nav>
 <!-- Notenschlüssel -->
 <div id="v-notenschluessel" hidden>
 <header class="band"><div class="wrap top">
@@ -5153,6 +5268,15 @@ function srGo(r){const box=$('srr');box.hidden=true;$('srq').value='';
  q.addEventListener('keydown',e=>{if(e.key==='Enter'&&L.length){e.preventDefault();srGo(L[0])}if(e.key==='Escape'){q.value='';box.hidden=true;q.blur()}});
  box.addEventListener('click',e=>{const b=e.target.closest('[data-sr]');if(b)srGo(L[+b.dataset.sr])});
  document.addEventListener('click',e=>{if(!e.target.closest('.srch'))box.hidden=true});})();
+
+/* Redesign 1.1.2027: Seitenleiste aus den Kacheln der Startseite, Vorlagenliste aus dem Verzeichnis der Suche */
+{const N=$('rdnav'),T=[...document.querySelectorAll('#v-menu a.tile[href^="#"]')].filter(a=>!a.hidden);
+ N.innerHTML='<a class="rdh" href="#menu" title="Zur Startseite"><img src="'+document.querySelector('.hlogos .logo').getAttribute('src')+'" alt="Schullogo"><span>Werkzeug&shy;kasten</span></a>'+T.map((a,i)=>`<a href="${a.getAttribute('href')}"${a.matches('.ext')&&!T[i-1].matches('.ext')?' class="rdx"':''}>${a.querySelector('.ti').innerHTML}<span>${a.querySelector('h2>span:last-child').innerHTML.replace(/<em.*<\/em>/,'').trim()}</span></a>`).join('');
+ const x=N.querySelector('.rdx');if(x)x.insertAdjacentHTML('beforebegin','<div class="rds"></div>');
+ const akt=()=>{for(const a of N.querySelectorAll('a:not(.rdh)'))a.getAttribute('href')===location.hash?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')};addEventListener('hashchange',akt);akt();
+ const U=$('rdaz');if(U){const L=srIndex().filter(r=>/^[efpvn]:/.test(r.id||'')).map(r=>({r,t:r.t.replace(/^Protokoll(?: der| des)? /,'')})).sort((a,b)=>a.t.localeCompare(b.t,'de')),W={Elternbriefe:'Brief',Formulare:'Formular',Protokolle:'Protokoll','Notenschlüssel':'Noten','Zeugnisnoten/Versetzung':'Noten'};
+  U.innerHTML=L.map((x,i)=>`<li><button type="button" data-i="${i}"><span>${esc(x.t)}</span>${W[x.r.p]?`<small>${W[x.r.p]}</small>`:''}</button></li>`).join('');
+  U.addEventListener('click',e=>{const b=e.target.closest('button');if(b)srGo(L[+b.dataset.i].r)})}}
 {const fe=document.querySelector('.hlogos .ferdi');let ft;if(fe)fe.addEventListener('click',()=>{fe.classList.add('say');clearTimeout(ft);ft=setTimeout(()=>fe.classList.remove('say'),3000)})}
 
 /* 22.12.: Versetzungs-Check Hauptschule NRW (APO-S I, Fassung ab 1.8.2026: §§ 22, 23, 25, 26, 40-44) */
@@ -5329,7 +5453,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20270101063632', later=0, last=0;
+  var APPV='20270101065300', later=0, last=0;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
