@@ -17,7 +17,7 @@
 
 :root{color-scheme:light dark;
 --bg:light-dark(#f3f7fb,#0b1622);--card:light-dark(#ffffff,#13212f);--ink:light-dark(#141414,#eef2f6);
---soft:light-dark(#5b6670,#9fb0bf);--line:light-dark(#e1e8ef,#223445);--head:light-dark(#0380c9,#035f96);--red:#f5001a;--blue:light-dark(#0380c9,#4fb0ec);--btn:light-dark(#0380c9,#0f73b3);
+--soft:light-dark(#5b6670,#9fb0bf);--line:light-dark(#e1e8ef,#223445);--head:light-dark(#0078c0,#035f96);--red:#f5001a;--blue:light-dark(#0078c0,#4fb0ec);--btn:light-dark(#0078c0,#0f73b3);
 --cond:'Fira Sans Condensed','Fira Sans',system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -53,7 +53,7 @@ main{padding-block:24px 48px}
 .cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
 @media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
 @media(min-width:1180px){[id^="v-"]:has(.pw) .wrap{max-width:1480px}.wrap.cols:has(.pw){max-width:1480px;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}}
-.pw{position:relative;cursor:zoom-in}.pwz{position:absolute;right:8px;top:8px;z-index:2;min-height:36px;padding:4px 12px;font-size:14px;border-radius:999px;background:var(--btn);color:#fff;border:0;box-shadow:0 2px 8px #0003}
+.pw{position:relative;cursor:zoom-in}.pwz{display:block;margin:0 0 8px auto;min-height:36px;padding:4px 12px;font-size:14px;border-radius:999px;background:transparent;color:var(--blue);border:1px solid var(--line)}.pwz:hover{border-color:var(--blue)}
 #zoom{position:fixed;inset:0;z-index:999;background:#0b2a4ae6;overflow:auto;padding:56px 12px 24px}#zoom[hidden]{display:none}
 #zoom .zin{margin:0 auto;background:#fff;box-shadow:0 4px 30px #0006;overflow:hidden}#zoom .zin>*{transform-origin:0 0}
 #zoom .zx{position:fixed;top:10px;right:14px;z-index:2;min-height:40px;padding:6px 16px;border-radius:999px;border:0;background:#fff;color:#14283a;font-weight:700;font-size:16px}
@@ -889,6 +889,10 @@ html body header:not(.hero) .top>div>.back[data-sel]::before{width:12px;height:1
 .sug{display:flex!important;flex-wrap:wrap;gap:6px;margin-top:8px}.sug button{white-space:normal;text-align:start}
 /* 31.12.: nur iPhone/iPad: Datums-/Uhrzeitfelder rechnen dort Innenabstand und Rand oben drauf -> natives Aussehen aus */
 @supports (-webkit-touch-callout:none){input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;max-width:100%}input::-webkit-date-and-time-value{text-align:left;margin:0}}
+/* 1.1.27 */
+#v-blauerbrief:not(.pro) .esec,#v-foerderempfehlung:not(.pro) .esec{border-top:0;padding-top:0;margin-top:0}#v-blauerbrief:not(.pro) .esec>h3,#v-foerderempfehlung:not(.pro) .esec>h3{font:600 22px/1.2 var(--cond);margin:0 0 16px}
+#v-foerdertext .ftl.solo{grid-template-columns:minmax(0,1fr)}
+.weit{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.weit b{font-weight:600}.weit button{min-height:38px;padding:5px 14px;color:var(--blue)}.weit small{flex-basis:100%;font-size:14px}.weit small.bad{color:light-dark(#a33a00,#ffb37a);font-weight:600}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2180,7 +2184,7 @@ const opRow=l=>{const c=cfg(l);return`<div class="ops">${opSel(l,'op')}${opSel(l
 /* Zeilen nach Themen gruppiert */
 const byT=fn=>{let n=0;return tGrp().filter(g=>g.L.length).map(g=>(g.t?`<h3 class="fth">${esc(g.t)}</h3>`:'')+g.L.map(l=>fn(l,n++)).join('')).join('')};
 /* Eingabefelder „Was wurde gelernt?“ je Thema */
-const tlUI=()=>{const E=exI();return tGrp().map(g=>`<label class="ftl"><span>${g.t?esc(g.t):'Was wurde gelernt?'}</span><textarea data-tl="${g.i}" rows="2" spellcheck="true" lang="de" aria-label="Was wurde gelernt${g.t?' bei '+esc(g.t):''}? Eine Sache pro Zeile" placeholder="${g.i?'z. B. '+esc(E[g.i%E.length]):ph(E.slice(0,2))}">${esc(C().tl[g.i]||'')}</textarea></label>`).join('')};
+const tlUI=()=>{const E=exI();return tGrp().map(g=>`<label class="ftl${g.t?'':' solo'}">${g.t?`<span>${esc(g.t)}</span>`:''}<textarea data-tl="${g.i}" rows="2" spellcheck="true" lang="de" aria-label="Was wurde gelernt${g.t?' bei '+esc(g.t):''}? Eine Sache pro Zeile" placeholder="${g.i?'z. B. '+esc(E[g.i%E.length]):ph(E.slice(0,2))}">${esc(C().tl[g.i]||'')}</textarea></label>`).join('')};
 const VIEW=[
 ()=>`<p class="sn">Schritt 1 von 6</p><h2>Welches Fach?</h2><p class="lead">Wähle das Fach, für das du Fördertexte schreiben möchtest. Jedes Fach merkt sich seine eigenen Themen und Inhalte.</p>
 <select id="ffach" class="big-in" aria-label="Fach">${opts(OPS)}</select>${fWpuUI()}`,
@@ -2691,12 +2695,12 @@ function sheet({blocks,sl='',adr=[],ftt='',datum='',mark=true,fit=true,side=true
   return`<div class="paper ${kc}${z<1?' kz':''}${side?'':' ns0'}"${z<1?` style="--z:${z}"`:''}>${pages.map((pg,i)=>`<div class="pg${i?' cont':''}">${i?headN:head+af}<div class="body"${!i&&adr.length?` style="top:${ADRTOP}mm"`:''}>${pg.join('')}</div>${i===n-1&&sl?sl:''}${ft(i)}</div>`).join('')}</div>`;
 }
 /* Vorschau: A4-Blatt auf die verfügbare Breite verkleinern */
-function fitPaper(){for(const w of document.querySelectorAll('.pw')){const p=w.firstElementChild;if(!p||p.classList.contains('pwz'))continue;if(!w.querySelector(':scope>.pwz'))w.insertAdjacentHTML('beforeend','<button type="button" class="pwz" title="Vorschau groß anzeigen">🔍 Vergrößern</button>');const s=Math.min(1,w.clientWidth/p.offsetWidth);p.style.transform=`scale(${s})`;p.style.setProperty('--s',s);w.style.height=p.offsetHeight*s+'px'}}
+function fitPaper(){for(const w of document.querySelectorAll('.pw')){const p=w.firstElementChild;if(!p||p.classList.contains('pwz'))continue;if(!(w.previousElementSibling&&w.previousElementSibling.classList.contains('pwz')))w.insertAdjacentHTML('beforebegin','<button type="button" class="pwz" title="Vorschau groß anzeigen">🔍 Vergrößern</button>');const s=Math.min(1,w.clientWidth/p.offsetWidth);p.style.transform=`scale(${s})`;p.style.setProperty('--s',s);w.style.height=p.offsetHeight*s+'px'}}
 addEventListener('resize',()=>{fitPaper();zfit()});
 function zfit(){const Z=$('zoom');if(Z.hidden)return;const zi=$('zin'),p=zi.firstElementChild;if(!p)return;const s=Math.min(1.35,(Z.clientWidth-24)/p.offsetWidth);p.style.transform=`scale(${s})`;p.style.setProperty('--s',s);zi.style.width=p.offsetWidth*s+'px';zi.style.height=p.offsetHeight*s+'px'}
 function zopen(w){const p=w.firstElementChild;if(!p||p.classList.contains('pwz'))return;const c=p.cloneNode(true);c.style.transform='';$('zin').replaceChildren(c);$('zoom').hidden=false;document.body.style.overflow='hidden';$('zoom').scrollTop=0;zfit();$('zx').focus()}
 function zclose(){$('zoom').hidden=true;$('zin').replaceChildren();document.body.style.overflow=''}
-document.addEventListener('click',e=>{if(e.target.closest('#zoom')){if(e.target.id==='zx'||e.target.id==='zoom')zclose();return}const w=e.target.closest('.pw');if(!w)return;if(e.target.closest('input,textarea,select,a,label')||(e.target.closest('button')&&!e.target.closest('.pwz')))return;zopen(w)});
+document.addEventListener('click',e=>{if(e.target.closest('#zoom')){if(e.target.id==='zx'||e.target.id==='zoom')zclose();return}const z=e.target.closest('.pwz');if(z)return zopen(z.nextElementSibling);const w=e.target.closest('.pw');if(!w)return;if(e.target.closest('input,textarea,select,a,label,button'))return;zopen(w)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('zoom').hidden)zclose()});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(typeof eprev==='function')eprev()});
 function ptext(){
@@ -2776,7 +2780,7 @@ ${anlBtns()}`,
 ];
 const eActions=()=>`${ueSel(eb.uspr,'data-k="uspr"')}<div id="ueh">${ueHint()}${ueOwn()}</div></div><div class="row2"><button type="button" id="epdf" style="background:var(--btn);color:#fff">Als PDF speichern</button><button type="button" class="ghost" id="eprint">Drucken</button><button type="button" class="ghost" id="ecopy">Text kopieren</button><span id="emsg" class="toast" role="status"></span><p id="eser" class="serinfo"></p></div>
 <div class="row2">${EA()&&EA().kind?'<button type="button" class="ghost" id="enext">Nächstes Kind</button>':''}<button type="button" class="ghost" id="enew">Neuer Brief</button></div>
-<p class="muted note">${PNOTE()}${EA()&&EA().kind?'„Nächstes Kind“ legt den Brief in die Mappe – nichts wird gespeichert.':'Es wird nichts gespeichert.'}</p>`;
+<p class="muted note">${PNOTE()}${EA()&&EA().kind?'„Nächstes Kind“ legt den Brief in die Mappe – nichts wird gespeichert.':'Es wird nichts gespeichert.'}</p>${weitB('e:'+eb.anl)}`;
 const ZURW='3';
 const EPRO=()=>`<h2>Profi-Ansicht</h2>
 ${zurBar('Anderer Elternbrief',EA().l)}
@@ -3062,10 +3066,15 @@ const SAFMAC=()=>/Safari\//.test(navigator.userAgent)&&!/Chrome|Chromium|CriOS|E
     f=document.createElement('iframe');f.id='pdfprf';f.title='Druck';f.style.cssText='position:fixed;left:0;top:0;width:210mm;height:297mm;border:0;opacity:0;pointer-events:none;z-index:-1';
     f.onload=()=>setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print();window.__pdfprinted=1}catch(e){nat()}},400);f.src=url;document.body.appendChild(f)}catch(e){nat()}})()}}
 
+/* 1.1.27: nach dem Speichern an das Löschen erinnern, nur bei Dokumenten mit Angaben zu Kindern */
+const SDAT=['avu','bbf','esbt','esbtt','mb','nv','om','pan','peg','pkp','pkt','pnp','pzk','sab','sfpb','spk','tbs','zkw'];
+const sdNote=()=>{const h=location.hash.slice(1);if(h==='elternbrief')return!!(EA()&&EA().kind);if(h==='blauerbrief'||h==='foerderempfehlung')return true;
+  if((h==='formulare'||h==='protokolle')&&SDAT.includes(fo.id)){const d=FDa();return d.blank!=='1'&&!(fo.id==='sab'&&d.doc==='pro'&&d.pblank==='1')}return false};
+const SDT='Enthält Schülerdaten, nach dem Drucken bitte löschen.';
 async function ebPdf(btn,o={}){
   const m=o.msg||$('emsg'),say=t=>{m.classList.remove('bad');m.textContent=t};
   {const mo=new MutationObserver(()=>{if(!m.textContent.trim()||!m.offsetParent)return;const r=m.getBoundingClientRect();if(r.bottom>innerHeight-10||r.top<70)m.scrollIntoView({block:'center',behavior:'smooth'})});mo.observe(m,{childList:true,characterData:true,subtree:true});setTimeout(()=>mo.disconnect(),30000)}
-  const mail=Date.now()-(window._mail||0)<2000;window._mail=0;
+  const mail=Date.now()-(window._mail||0)<2000;window._mail=0;const sd=!o.done&&sdNote(),fin=(t,ms)=>{const T=t+(sd?(/[.)]$/.test(t)?' ':'. ')+SDT:'');say(T);setTimeout(()=>{if(m.textContent===T)say('')},sd?15000:ms)};
   if(btn.disabled)return;btn.disabled=true;say('PDF wird erstellt …');
   try{
     const name=o.name||ebPdfName(),mk=()=>ebPdfBlob(o.html&&o.html());
@@ -3083,7 +3092,7 @@ async function ebPdf(btn,o={}){
       const a=document.createElement('a');a.href='mailto:?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);a.textContent='Mail öffnen';a.className='lnk';a.style.cssText='font-weight:600;margin-left:6px';
       const hint=document.createElement('span');hint.textContent=' Dieser Browser kann das PDF nicht direkt anhängen. Das PDF wurde gespeichert (Ordner „Downloads“). Tippe auf „Mail öffnen“ und hänge die Datei „'+name+'“ an.';
       m.append(hint,a);return}
-    if(typeof ebSaveArt==='function'&&window.claude){const blob=await mk();say('Bitte das Speichern bestätigen …');await ebSaveArt(name,blob);say(o.done||'PDF gespeichert');setTimeout(()=>say(''),o.done?15000:3000);return}
+    if(typeof ebSaveArt==='function'&&window.claude){const blob=await mk();say('Bitte das Speichern bestätigen …');await ebSaveArt(name,blob);if(o.done){say(o.done);setTimeout(()=>say(''),15000)}else fin('PDF gespeichert',3000);return}
     /* Offline-Datei: Speicherort wählen lassen.
        Computer mit Chrome/Edge: Speichern-Dialog sofort beim Klick öffnen, danach das PDF hineinschreiben.
        iPhone/iPad/Tablet: nach dem Erstellen „Teilen“-Menü (dort „In Dateien sichern“) über einen zweiten Knopf, weil das Menü einen frischen Fingertipp braucht.
@@ -3107,16 +3116,16 @@ async function ebPdf(btn,o={}){
     if(window.showSaveFilePicker&&!touch){
       let h;try{h=await showSaveFilePicker({suggestedName:name,types:[{description:'PDF-Dokument',accept:{'application/pdf':['.pdf']}}]})}
       catch(e){if(e&&e.name==='AbortError'){say('Speichern abgebrochen.');setTimeout(()=>say(''),3000);return}h=null}
-      if(h){say('PDF wird erstellt …');const blob=await mk(),w=await h.createWritable();await w.write(blob);await w.close();say('PDF gespeichert');setTimeout(()=>say(''),3000);return}
+      if(h){say('PDF wird erstellt …');const blob=await mk(),w=await h.createWritable();await w.write(blob);await w.close();fin('PDF gespeichert',3000);return}
     }
     const blob=await mk(),file=new File([blob],name,{type:'application/pdf'});
     if(touch&&navigator.canShare&&navigator.canShare({files:[file]})){
       m.innerHTML='';const sb=document.createElement('button');sb.type='button';sb.textContent=o.done?'Drucken …':'PDF sichern …';sb.style.cssText='background:var(--btn);color:#fff;margin-left:6px';
       const hint=document.createElement('span');hint.textContent=o.done?' Fertig – tippe auf „Drucken …“ und im Menü auf „Drucken“. So kommt jedes Blatt genau auf eine Seite.':' Fertig – tippe auf „PDF sichern …“ und wähle „In Dateien sichern“.';
-      sb.onclick=async()=>{try{await navigator.share({files:[file]})}catch(e){if(!(e&&e.name==='AbortError'))ebDownload(blob,name)}m.textContent=''};
+      sb.onclick=async()=>{let ab=false;try{await navigator.share({files:[file]})}catch(e){if(e&&e.name==='AbortError')ab=true;else ebDownload(blob,name)}if(ab||!sd)m.textContent='';else fin('Fertig',3000)};
       m.append(hint,sb);return;
     }
-    ebDownload(blob,name);say('PDF gespeichert (Ordner „Downloads“)');setTimeout(()=>say(''),4000);
+    ebDownload(blob,name);fin('PDF gespeichert (Ordner „Downloads“).',4000);
   }catch(err){
     const c=err&&err.code;
     say(c==='declined'?'Speichern abgebrochen.':c==='nodl'?'PDF-Download ist hier nicht verfügbar – bitte „Text kopieren“ nutzen oder die HTML-Datei im Browser öffnen.':c==='host_unavailable'?'Diese App kann keine Dateien speichern – bitte im Browser oder am Computer öffnen.':c==='rate_limited'?'Bitte kurz warten und erneut versuchen.':'PDF konnte nicht erstellt werden – bitte „Text kopieren“ nutzen.');
@@ -3744,7 +3753,7 @@ const FORMS={
    return{t,B,sl,datum:d.datum}}},
 
  esbt:{l:'Beratungstag (ESBT)',d:'Dokumentation der Beratung',next:['datum','klasse','hj','sj','prog','lk','lk2'],
-  init:()=>({datum:todayISO(),name:'',klasse:'',hj:'1',sj:sjahr(todayISO()),fsp:['Nein'],fehl:'',unent:'',asv:'',S:['Deutsch','Mathematik','Englisch'].map(f=>({f,n:'',b:'',bb:false})),prog:false,lk:'',lk2:''}),
+  init:()=>({datum:todayISO(),name:'',klasse:'',hj:hjNow(),sj:sjahr(todayISO()),fsp:['Nein'],fehl:'',unent:'',asv:'',S:['Deutsch','Mathematik','Englisch'].map(f=>({f,n:'',b:'',bb:false})),prog:false,lk:'',lk2:''}),
   steps:[
    {t:'Kind',f:[['name','Name des Kindes','text',{req:1,ex:'z. B. M. Mustermann'}],['klasse','Klasse','text',{req:1,ex:'z. B. 7b'}],['hj','Halbjahr','chips',{ch:[['1','1. Halbjahr'],['2','2. Halbjahr']]}],['sj','Schuljahr','text',{ex:'z. B. 2026/27'}],['datum','Datum der Beratung','date',{req:1}]]},
    {t:'Förderung & Fehlzeiten',f:[['fsp','Förderschwerpunkt','multi',{ch:FSPS.map(x=>[x,x]),hint:'LE Lernen · ES Emotionale und soziale Entwicklung · SQ Sprache · HK Hören und Kommunikation · SE Sehen · GG Geistige Entwicklung · KM Körperliche und motorische Entwicklung'}],['fehl','Fehlstunden','num',{ex:'z. B. 12'}],['unent','davon unentschuldigt','num',{ex:'z. B. 2'}]]},
@@ -3875,7 +3884,7 @@ const FORMS={
    return{t,B,sl:'',datum:d.datum}}},
 
  zkw:{l:'Wechsel E-/G-Kurs',d:'Anlage zur Zeugniskonferenz',
-  init:()=>({sj:sjahr(todayISO()),hj:'1',klasse:'',lk:'',R:[{n:'',v:'',w:'mge'}],leer:true,datum:todayISO()}),
+  init:()=>({sj:sjahr(todayISO()),hj:hjNow(),klasse:'',lk:'',R:[{n:'',v:'',w:'mge'}],leer:true,datum:todayISO()}),
   steps:[
    {t:'Klasse',f:[['klasse','Klasse','text',{req:1,ex:'z. B. 8c'}],['sj','Schuljahr','text',{req:1,ex:'z. B. 2026/27'}],['hj','Schulhalbjahr','chips',{ch:[['1','1. Halbjahr'],['2','2. Halbjahr']]}],['lk','Klassenleitung','text',{req:1,ex:'z. B. M. Mustermann'}],['lk2','2. Klassenleitung','text',{ex:'z. B. A. Beispiel'}],['datum','Datum','date',{req:1}]]},
    {t:'Wechsel',f:[['R','Kinder, die den Kurs wechseln','zw'],['leer','Leere Zeilen zum Nachtragen von Hand','chk']]}],
@@ -4151,7 +4160,7 @@ function zkFolge(r,d){const j=prJ(d.klasse),nk=opt0(r.z);
    case'sf':return`Wechsel ${opt0(r.z)?'nach/zu '+opt0(r.z):'der Schulform'}`;case'fa':return`Nach dem Abgang: ${esc(opt0(r.na))||'noch offen'}`;case'vg':case'ag':return opt0(r.f)?`Fächer: ${opt0(r.f)}`:'';default:return''}}
 Object.assign(FORMS,{
  pzk:{l:'Zeugniskonferenz',d:'Versetzung, Abschlüsse, Kurswechsel',
-  init:()=>({blank:'0',art:'ende',klasse:'',lk:'',lk2:'',sj:sjahr(todayISO()),datum:'',beg:'',end:'',raum:'',vors:'',prot:'',anw:'',sus:'',abst:'0',einl:true,bfg:true,tln:true,tnl:'',rest:true,noten:true,V:[],K:[],D:[],F:[],S:[],W:[],bem:''}),
+  init:()=>({blank:'0',art:hjNow()==='1'?'hj':'ende',klasse:'',lk:'',lk2:'',sj:sjahr(todayISO()),datum:'',beg:'',end:'',raum:'',vors:'',prot:'',anw:'',sus:'',abst:'0',einl:false,bfg:false,tln:true,tnl:'',rest:true,noten:true,V:[],K:[],D:[],F:[],S:[],W:[],bem:''}),
   get steps(){return prSteps('pzk',{t:'Konferenz',f:[PF.blank,['art','Welche Zeugniskonferenz?','chips',{blankToo:1,ch:[['hj','1. Halbjahr'],['ende','2. Halbjahr (Ende des Schuljahres)']]}],PF.klasse,['lk','Klassenleitung','text',{ex:'z. B. M. Mustermann'}],['lk2','2. Klassenleitung','text',{ex:'z. B. A. Beispiel'}],PF.sj,PF.datum,PF.beg,PF.end,PF.raum,PF.vors,PF.prot,
     ['anw','Stimmberechtigte Lehrkräfte anwesend','num',{ex:'z. B. 12'}],['sus','Kinder in der Klasse','num',{ex:'z. B. 24',hint:'Für den Kasten „Auf einen Blick“ (wie viele sind versetzt).'}],['abst','Wird über die Beschlüsse abgestimmt?','chips',{ch:[['0','Nein'],['1','Ja – Abstimmung eintragen']],hint:'Bei „Nein“ erscheint im Protokoll keine Abstimmung. Am Ende des Schuljahres gilt: beschlussfähig ab zwei Dritteln der Mitglieder; bei Versetzung und Abschluss ist keine Enthaltung zulässig (VV 21.1 zur APO-S I).'}],PF.einl,PF.bfg,PF.tln,PF.tnl,['noten','Die Zeugnisnoten wurden wie in der Notenliste vorgelegt beschlossen','chk']]},
    [{t:'Einzelne Kinder',f:[['V','Beschlüsse zu einzelnen Kindern','rows',{add:'+ Kind hinzufügen',hint:'Nur Kinder eintragen, für die etwas beschlossen wird. Alle anderen gelten als versetzt (Klasse 5: gehen in Klasse 6 über).',
@@ -4173,7 +4182,7 @@ Object.assign(FORMS,{
     fxRow('1fr 1fr 1.2fr .8fr',[['Klassenleitung',prO(d,esc([d.lk,d.lk2].map(opt0).filter(Boolean).join(', ')))],['Vorsitz',prV(d,opt0(d.vors),'Vorsitz',m)],['Protokoll',prV(d,opt0(d.prot),'Protokoll',m)],['Stimmberechtigt anwesend',bl?'&nbsp;':prAnw(d,'Lehrkräfte')]])]));
    B.push(prChk(d,[[d.einl,'ordnungsgemäß eingeladen'],[d.bfg,'beschlussfähig'],[d.tln,'Teilnehmerliste liegt bei'],...(bl||d.noten?[[d.noten,'Zeugnisnoten wie vorgelegt beschlossen']]:[])]));
    const V=d.V.filter(r=>r.n||r.b),K=d.K.filter(r=>r.n||r.fa),W=d.W.filter(r=>opt0(r.t)),DZ=(d.D||[]).filter(r=>opt0(r.n)||r.s),FS=(d.F||[]).filter(r=>opt0(r.n)||r.s),SO=(d.S||[]).filter(r=>opt0(r.n)||opt0(r.t));
-   const rest=!hj&&!bl&&d.rest?`<div class="prb prv"><b>✓ Alle anderen Schülerinnen und Schüler ${prJ(d.klasse)===5?'gehen in Klasse 6 über':'sind versetzt'}.</b></div>`:'';
+   const rest=!hj&&!bl&&d.rest?`<div class="prb prv"><b>✓ Alle ${V.length?'anderen ':''}Schülerinnen und Schüler ${prJ(d.klasse)===5?'gehen in Klasse 6 über':'sind versetzt'}.</b></div>`:'';
    if(bl){const C='1.3fr 1.6fr 1.5fr .8fr';
     B.push(prSec(1,'Beschlüsse zu einzelnen Schülerinnen und Schülern')+`<p class="zpn">Beschluss: ${(hj?ZKB.hj:ZKB.ende).map(x=>x[1]).join(' · ')}</p>`+prHdr(C,['Name','Beschluss','Fach / Folge','Abstimmung']));
     for(let i=0;i<4;i++)B.push(prRow(C,['','','',''],'pre'));
@@ -4206,7 +4215,7 @@ Object.assign(FORMS,{
    B.push(fSigs([['','Datum, Unterschrift Protokollführung',1]]));
    return[{t,B,datum:d.datum||todayISO(),side:false,zoom:false,fit:true},...(d.tln?[prTL(d,`Zeugniskonferenz ${zkHJ(d)} · Klasse ${bl?'______':kl} · ${bl?'Datum ______________':prV(d,dNum(d.datum),'Datum',m)}`,m)]:[])]}},
  pkp:{l:'Klassenpflegschaft',d:'Wahlen, Beschlüsse, Teilnehmerliste',
-  init:()=>({blank:'0',nr:'1',klasse:'',sj:sjahr(todayISO()),datum:'',beg:'',end:'',raum:'',vors:'',prot:'',eltern:'',lk:'',einl:true,tl:true,kinder:'',wahl:true,wv:'',ws:'',wab:'e',T:[]}),
+  init:()=>({blank:'0',nr:'1',klasse:'',sj:sjahr(todayISO()),datum:'',beg:'',end:'',raum:'',vors:'',prot:'',eltern:'',lk:'',einl:false,tl:true,kinder:'',wahl:true,wv:'',ws:'',wab:'e',T:[]}),
   get steps(){return prSteps('pkp',{t:'Sitzung',f:[PF.blank,['nr','Sitzung','chips',{blankToo:1,ch:[['1','1. Sitzung'],['2','2. Sitzung'],['3','3. Sitzung'],['4','4. Sitzung']]}],PF.klasse,PF.sj,PF.datum,PF.beg,PF.end,PF.raum,
     ['vors','Vorsitz / Sitzungsleitung','text',{req:1,ex:'z. B. Frau Beispiel (Klassenpflegschaftsvorsitz)'}],PF.prot,['lk','Klassenleitung','text',{ex:'z. B. M. Mustermann'}],['lk2','2. Klassenleitung','text',{ex:'z. B. A. Beispiel'}],['eltern','Anzahl anwesender Eltern','num',{ex:'z. B. 14'}],PF.einl,['tl','Teilnehmerliste (Kind | Elternteil | Unterschrift) als 2. Blatt','chk',{blankToo:1}],['kinder','Namen der Kinder für die Teilnehmerliste (eins pro Zeile)','area',{rows:6,show:d=>d.tl,ex:'z. B.\nM. Mustermann\nA. Beispiel',hint:'Dann sind die Namen schon eingetragen und die Eltern unterschreiben nur noch. Leer lassen = leere Liste.'}]]},
    [{t:'Tagesordnung',f:[['T','Tagesordnungspunkte','rows',{add:'+ eigenen Punkt hinzufügen',quick:KPFTOP,ql:'Punkt antippen:',nr:i=>'TOP '+(i+1),init:()=>({t:'',x:'',b:''}),
@@ -4235,7 +4244,7 @@ Object.assign(FORMS,{
     ['teil','Prüfungsteile','chips',{ch:[['sm','schriftlich und mündlich'],['m','nur mündlich']],hint:'Schriftlich nur in Fächern mit Klassenarbeiten (§ 23 APO-S I).'}],['prk','Mit praktischem Prüfungsteil','chk']]},
    [{t:'Schriftlich',f:[['sT','Aufgabe / Thema der schriftlichen Arbeit','area',{rows:2,ex:'z. B. Lineare Funktionen (3 Aufgaben)'}],['sBeg','Beginn','time',{}],['sEnd','Ende','time',{}],['sErg','Ergebnis schriftlich','chips',{ch:PRNOTE}]].map(f=>[f[0],f[1],f[2],{...f[3],show:d=>d.teil==='sm'}])},
     {t:'Mündlich',f:[['mT','Themen und Fragen der mündlichen Prüfung','area',{rows:4,ex:'z. B.\n1. Steigung aus dem Graphen bestimmen\n2. Textaufgabe zu Handytarifen'}],['mBeg','Beginn','time',{}],['mEnd','Ende','time',{}],['mErg','Ergebnis mündlich','chips',{ch:PRNOTE}],['pT','Aufgabe der praktischen Prüfung','area',{rows:2,show:d=>d.prk,ex:'z. B. Werkstück nach Zeichnung anfertigen'}],['pErg','Ergebnis praktisch','chips',{show:d=>d.prk,ch:PRNOTE}],['mAb','Abstimmung im Ausschuss','chips',{ch:[['e','einstimmig'],['m','mit Mehrheit']]}]]},
-    {t:'Ergebnis',f:[['ges','Gesamtergebnis','chips',{req:1,ch:PRNOTE}],['best','Die Nachprüfung wurde','chips',{ch:[['ja','bestanden'],['nein','nicht bestanden']],warn:d=>d.best==='nein'?'Die Eltern bekommen dieses Ergebnis schriftlich und mit Rechtsbehelfsbelehrung (VV 23.5.2 zur APO-S I).':''}],['abs','Erworbener Abschluss / Berechtigung','text',{show:d=>d.best==='ja'&&prJ(d.klasse)===10,ex:'z. B. Erweiterter Erster Schulabschluss'}],['nkl','Besucht ab sofort Klasse','text',{show:d=>d.best==='ja'&&prJ(d.klasse)!==10,ex:'z. B. 9a',hint:'Leer = nächsthöhere Klasse.'}]]}].filter(x=>x.t!=='Schriftlich'||!dd||dd.teil==='sm'))},
+    {t:'Ergebnis',f:[['ges','Gesamtergebnis','chips',{req:1,ch:PRNOTE}],['best','Die Nachprüfung wurde','chips',{ch:[['ja','bestanden'],['nein','nicht bestanden']],warn:d=>npW(d)?npW(d):d.best==='nein'?'Die Eltern bekommen dieses Ergebnis schriftlich und mit Rechtsbehelfsbelehrung (VV 23.5.2 zur APO-S I).':''}],['abs','Erworbener Abschluss / Berechtigung','text',{show:d=>d.best==='ja'&&prJ(d.klasse)===10,ex:'z. B. Erweiterter Erster Schulabschluss'}],['nkl','Besucht ab sofort Klasse','text',{show:d=>d.best==='ja'&&prJ(d.klasse)!==10,ex:'z. B. 9a',hint:'Leer = nächsthöhere Klasse.'}]]}].filter(x=>x.t!=='Schriftlich'||!dd||dd.teil==='sm'))},
   out(d,m){const B=[],bl=d.blank==='1',t='Protokoll der Nachprüfung',j=prJ(d.klasse);
    B.push(`<h1 class="bt">${t}</h1>${prFs(`Nachprüfung nach der APO-S I NRW${bl?'':` · Fach ${H(v(opt0(d.fach),'Fach'),m)}`}`)}`);
    B.push(fxT([fxRow('1.6fr .8fr 1.2fr 1fr',[['Schüler/in',prV(d,opt0(d.name),'Name',m)],['Klasse',prV(d,opt0(d.klasse),'Klasse',m)],['Fach',prV(d,opt0(d.fach),'Fach',m)],['Datum',prV(d,dNum(d.datum),'Datum',m)]]),
@@ -4305,11 +4314,13 @@ Object.assign(FORMS,{
    A2.push(`<p>Mit freundlichen Grüßen</p>${fSigs([['',`${H(v(opt0(d.absn),'Name'),m)}${opt0(d.rolle)?' · '+opt0(d.rolle):''}`]])}`,`<p class="zpn"><b>Anlage:</b> Protokoll des Gesprächs vom ${gd}</p>`);
    return[{t:'Protokoll unseres Gesprächs',B:A2,adr:[d.adrn,d.adrs,d.adro].map(opt0).filter(Boolean),datum:d.datB||todayISO(),fit:true},P]}}
 });
+/* 1.1.27: Nachprüfung bestanden = mindestens ausreichend */
+const npW=d=>!d.ges||!d.best?'':+d.ges>4&&d.best==='ja'?'Mit „mangelhaft“ oder „ungenügend“ ist die Nachprüfung nicht bestanden – bitte prüfen.':+d.ges<5&&d.best==='nein'?'Mit mindestens „ausreichend“ ist die Nachprüfung bestanden – bitte prüfen.':'';
 const PEGA=['Arbeits- und Sozialverhalten','Fehlzeiten und Verspätungen','Fehlende Lernzeitaufgaben und Arbeitsmaterialien','Häufiges Stören des Unterrichts','Mitarbeit im Unterricht','Schulische Leistungen','Umgang mit Mitschülerinnen und Mitschülern','Versetzung / Schullaufbahn'];
 /* Lehrer- und Fachkonferenz: TOPs mit Beschlüssen B1, B2 … */
 const KQ={plk:['Mitteilungen der Schulleitung','Genehmigung des letzten Protokolls','Termine','Fortbildung','Verschiedenes','Schulprogramm','Vertretungskonzept'],pfk:['Wahl des Vorsitzes und der Stellvertretung','Genehmigung des letzten Protokolls','Leistungsbewertung','Schulinterner Lehrplan','Lehrmittel und Anschaffungen','Klassenarbeiten und Termine','Zentrale Prüfungen (ZP10)','Fortbildung','Verschiedenes']};
 const prKonf=(id,l,d0)=>({l,d:d0,
-  init:()=>({blank:'0',fach:'',sj:sjahr(todayISO()),datum:'',beg:'',end:'',raum:'',vors:'',prot:'',anw:'',gast:'',einl:true,bfg:true,tln:true,tnl:'',T:[]}),
+  init:()=>({blank:'0',fach:'',sj:sjahr(todayISO()),datum:'',beg:'',end:'',raum:'',vors:'',prot:'',anw:'',gast:'',einl:false,bfg:false,tln:true,tnl:'',T:[]}),
   get steps(){return prSteps(id,{t:'Sitzung',f:[PF.blank,...(id==='pfk'?[['fach','Fach','text',{req:1,ex:'z. B. Englisch',blankToo:1}]]:[]),PF.sj,PF.datum,PF.beg,PF.end,PF.raum,PF.vors,PF.prot,['anw','Anwesende stimmberechtigte Mitglieder','num',{ex:'z. B. 18'}],
     ['gast','Gäste / beratende Mitglieder','text',{ex:id==='pfk'?'z. B. Elternvertretung, Schülervertretung':'z. B. Schulsozialarbeit, Lehramtsanwärter/innen'}],PF.einl,PF.bfg,PF.tln,PF.tnl]},
    [{t:'Tagesordnung & Beschlüsse',f:[['T','Tagesordnungspunkte','rows',{add:'+ eigenen Punkt hinzufügen',quick:KQ[id],ql:'Punkt antippen:',nr:i=>'TOP '+(i+1),init:()=>({t:'',x:'',b:''}),
@@ -4336,7 +4347,7 @@ const pskAb=r=>r.ab==='m'?`<span class="zpa">${+r.ja||0} dafür, ${+r.ne||0} dag
 const pskErg=r=>{if(r.ab==='k')return'';const p=pskPat(r);if(r.ab==='m'&&((!+r.ja&&!+r.ne)||(p&&!r.sl)))return'';const j=r.ab!=='m'||(p?r.sl==='j':+r.ja>(+r.ne||0));return j?prTag('g','angenommen'):prTag('r','abgelehnt')};
 FORMS.psk={l:'Schulkonferenz',d:'Tagesordnung und Beschlüsse',
   infoT:'Hinweis: Das gilt für die Schulkonferenz',info:`<ul><li><b>Einladung (§ 63 Abs. 1):</b> Sie geht mindestens sieben Tage vorher schriftlich raus, mit Tagesordnung und Unterlagen.</li><li><b>Beschlussfähig (§ 63 Abs. 5):</b> Mehr als die Hälfte der stimmberechtigten Mitglieder ist da.</li><li><b>Abstimmung (§ 63 Abs. 4):</b> Es zählt die Mehrheit der abgegebenen Stimmen. Enthaltungen zählen nicht mit.</li><li><b>Schulleitung (§ 66 Abs. 6):</b> Sie leitet die Sitzung, stimmt aber nicht mit ab. Nur bei Gleichstand entscheidet ihre Stimme.</li><li><b>Protokoll (§ 63 Abs. 4):</b> Der genaue Wortlaut der Beschlüsse und das Stimmenergebnis müssen drinstehen.</li></ul><p class="src">Quelle: Schulgesetz NRW, §§ 63 bis 66, Fassung ab 15.12.2026 (recht.nrw.de).</p>`,
-  init:()=>({blank:'0',sj:sjahr(todayISO()),datum:'',beg:'',end:'',raum:'',vors:'',prot:'',al:'',ae:'',as:'',gast:'',einl:true,bfg:true,tln:true,tnl:'',T:[]}),
+  init:()=>({blank:'0',sj:sjahr(todayISO()),datum:'',beg:'',end:'',raum:'',vors:'',prot:'',al:'',ae:'',as:'',gast:'',einl:false,bfg:false,tln:true,tnl:'',T:[]}),
   get steps(){return prSteps('psk',{t:'Sitzung',f:[PF.blank,PF.sj,PF.datum,PF.beg,['end','Ende der Sitzung','time',{}],PF.raum,['vors','Vorsitz (Schulleitung)','text',{req:1,ex:'z. B. M. Mustermann'}],PF.prot,
     ['al','Anwesende Lehrkräfte (stimmberechtigt)','num',{ex:'z. B. 4'}],['ae','Anwesende Eltern (stimmberechtigt)','num',{ex:'z. B. 4'}],['as','Anwesende Schüler/innen (stimmberechtigt)','num',{ex:'z. B. 4'}],
     ['gast','Gäste / beratende Mitglieder','text',{ex:'z. B. stellvertretende Schulleitung, Schulträger'}],PF.einl,PF.bfg,PF.tln,PF.tnl]},
@@ -4510,11 +4521,13 @@ function fSoft(i){const d=FDa(),st=FORMS[fo.id].steps[i];if(!st||d.blank==='1')r
     if(f[2]==='rows'){const R=(d[k]||[]).filter(r=>Object.entries(r).some(([a,b])=>a!=='ab'&&(Array.isArray(b)?b.length:String(b||'').trim())));
       if(k==='T'&&!R.length)M.push('Es sind noch keine Tagesordnungspunkte eingetragen.');
       R.forEach((r,j)=>{const N=f[3].nr?String(f[3].nr(j,r,d)):'Eintrag '+(j+1);const L=f[3].cols.filter(c=>!c.opt&&c.t!=='abst'&&(!c.show||c.show(r,d))&&!(Array.isArray(r[c.k])?r[c.k].length:String(r[c.k]||'').trim())).map(c=>c.l.replace(/[?:]+$/,''));if(L.length)M.push(`${N.replace(/[.:]$/,'')}: „${L.join('“, „')}“ fehlt noch.`)})}
-    else if(FSOFT[fo.id]&&FSOFT[fo.id].includes(k)&&(k!=='grund'||(d.art!=='kr'&&!d.gr.length))&&!(Array.isArray(d[k])?d[k].length:String(d[k]||'').trim()))M.push(`„${f[1].replace(/[?:]$/,'')}“ ist noch leer.`);
+    else if(FSOFT[fo.id]&&FSOFT[fo.id].includes(k)&&(k!=='grund'||(d.art!=='kr'&&!d.gr.length))&&(k!=='anl'||!String(d.anlx||'').trim())&&!(Array.isArray(d[k])?d[k].length:String(d[k]||'').trim()))M.push(`„${f[1].replace(/\s*\([^)]*\)$/,'').replace(/[?:]$/,'')}“ ist noch leer.`);
+    else if((k==='einl'||k==='bfg')&&!d[k])M.push(`„${f[1]}“ ist nicht angehakt.`);
     else if(f[2]==='zw'&&!d.leer&&!(d[k]||[]).some(r=>String(r.n||'').trim()))M.push('Es ist noch kein Kind eingetragen.')}
   if(fo.id==='pzk'&&d.art==='ende'&&st.f.some(f=>f[0]==='V')&&!d.rest&&!d.V.length)M.push('Es ist noch kein Kind eingetragen und „Alle anderen sind versetzt“ ist nicht angehakt.');
-  return M.slice(0,3).join(' ')+(M.length>3?` Dazu ${M.length-3} weitere Lücken.`:'')}
-const FSOFT={ub:['std','kopie'],pkp:['wv','ws'],pnp:['sErg','mT','mErg','best'],avu:['grund']};
+  if(fo.id==='pnp'&&st.f.some(f=>f[0]==='best')&&npW(d))M.push(npW(d));
+  return M.slice(0,3).join(' ')+(M.length>3?` Dazu ${M.length-3} weitere${M.length===4?'r Punkt':' Punkte'}.`:'')}
+const FSOFT={ub:['std','kopie'],pkp:['beg','end','wv','ws'],pnp:['sErg','mT','mErg','best'],avu:['grund'],peg:['beg','anl','inh'],pzk:['beg','end'],plk:['beg','end'],pfk:['beg','end'],psk:['beg','end'],pkt:['beg','akut'],su:['art']};
 let foSam={};
 const FOFF=['kpf','nv','ebt','mb','sab','esbtt','sfpb',...FPR];/* om: vorerst ausgeblendet (Neubau); kpf, nv: jetzt unter Elternbriefe (FEB) */
 const FEB=['kpf','nv','ebt','mb','sab','esbtt','sfpb'];let foEB=false;
@@ -4713,6 +4726,25 @@ function fPapersO1(id,d,m){d=dupFix(d);if(FBL.includes(id)&&d.blank==='1'&&!wind
     return h}
   return sheet({blocks:o.B.map(x=>`<div class="blk">${x.replace(/(§|Abs\.|Nr\.|Satz) (?=\d)/g,'$1&nbsp;')}</div>`),sl:o.sl,adr:o.adr||[],ftt:o.t,datum:o.datum||(window.FBLANK?'':todayISO()),mark:m,side:o.side!==false,zoom:o.zoom!==false})+p2}
 function foprev(){foWarnUpd();for(const b of document.querySelectorAll('#fostep [data-nsd]'))b.textContent=nsdL(FDa());{const tp=$('fotzp');if(tp&&fo.id==='esbtt'){tp.innerHTML=tzPlanHTML(FDa());const e=$('fo_ende');if(e)e.closest('label').hidden=tzPlan(FDa()).some(r=>r.n)}}foSamR();const p=$('fopaper');if(p){p.innerHTML=fo.id?`<div class="papers">${(foSam[fo.id]||[]).length?foMappeHtml(true):fPapers()}</div>`:'<p class="muted" style="padding:20px">Bitte links ein Formular auswählen.</p>';fitPaper()}if(fo.mode!=='p'&&$('fosteps'))fosteps()}
+/* 1.1.27: Angaben ins passende zweite Dokument übernehmen. Nur im Arbeitsspeicher, nichts wird gespeichert. key = woran man dasselbe Vorhaben erkennt */
+const WT=(...L)=>L.flat().map(t=>({t,x:'',b:'',ab:'e'}));
+const WEIT={
+ 'e:ausflug':{z:'ausflug',h:'formulare',l:'Ausflug in der Schule anmelden',key:['klasse','tag'],ok:()=>eb.klasse.trim()&&eb.d.tag,m:()=>{const d=eb.d,zl=(d.ziel||'').trim();return{art:'Ausflug',klasse:eb.klasse,tag:d.tag,von:d.tz,bis:d.ez,leit:eb.lk,leit2:eb.team==='2'?eb.lk2:'',thema:zl&&'Ausflug: '+zl,ort:'aus',ortx:zl}}},
+ 'e:gespraech':{z:'peg',h:'protokolle',l:'Protokoll zu diesem Gespräch',key:['name','datum'],ok:()=>eb.kind.trim()&&eb.d.tag,m:()=>{const d=eb.d,g=lns(d.grund).join(', ').replace(/[\s.,]+$/,'');return{name:eb.kind,klasse:eb.klasse,datum:d.tag,beg:d.zeit,raum:d.ort,schule:eLKs().map(x=>x.trim()).filter(Boolean).map(x=>x+' ('+rolle()+')').join(', '),anlx:g&&g[0].toUpperCase()+g.slice(1),kg:eb.kg,adrn:eb.adr.name,adrs:eb.adr.str,adro:eb.adr.ort,absn:eb.lk,rolle:rolle()}}},
+ 'f:lke':{z:'plk',h:'protokolle',l:'Protokoll zu dieser Konferenz',key:['datum'],ok:d=>d.tag,m:d=>({datum:d.tag,sj:sjahr(d.tag),beg:d.beg,end:d.end,raum:d.ort,vors:d.slname,prot:d.prot,T:WT(d.T.filter(r=>!lkPause(r)&&String(r.t||'').trim()).map(r=>r.t.trim()))})},
+ 'f:kpf':{z:'pkp',h:'protokolle',l:'Protokoll zu dieser Sitzung',key:['klasse','datum'],ok:d=>String(d.klasse||'').trim()&&d.tag,m:d=>({nr:d.nr,klasse:d.klasse,sj:d.sj,datum:d.tag,beg:d.zeit,raum:d.raum,lk:d.lk,lk2:d.lk2,vors:d.vs?d.vsname:'',T:WT(KPFTOP.filter(x=>d.top.includes(x)),lns(d.extra))})},
+ 'f:ebt':{z:'esbtt',h:'',l:'Termine für diesen Tag vergeben',key:['klasse','tag'],ok:d=>String(d.klasse||'').trim()&&d.tag,m:d=>({klasse:d.klasse,tag:d.tag,lk:d.lk,lk2:d.lk2,dauer:d.dauer,...(d.art==='tm'?{beg:d.beg,abst:d.abst}:{})})}};
+const weitQ=()=>$('v-elternbrief').hidden?'f:'+fo.id:'e:'+eb.anl;
+const weitB=q=>WEIT[q]?`<div class="weit"><b>Als Nächstes</b><button type="button" class="ghost" data-weit="${q}">${WEIT[q].l} ›</button><small class="muted">Die Angaben werden übernommen. Gespeichert wird nichts.</small></div>`:'';
+document.addEventListener('click',e=>{const b=e.target.closest('[data-weit]');if(!b)return;const q=b.dataset.weit,W=WEIT[q],src=q[0]==='f'?fo.D[q.slice(2)]:null,note=b.nextElementSibling;
+  if(!W.ok(src)){note.textContent='Bitte zuerst die Pflichtangaben im Brief ausfüllen.';note.classList.add('bad');return}
+  const N=Object.fromEntries(Object.entries(W.m(src)).filter(([,x])=>Array.isArray(x)?x.length:String(x??'').trim())),I=FORMS[W.z].init(),O=fo.D[W.z],J=x=>JSON.stringify(x);
+  const used=O&&J(O)!==J(I),same=used&&W.key.every(k=>String(O[k]||'').trim()===String(N[k]||'').trim());
+  if(used&&!same&&b.dataset.ok!=='1'){b.dataset.ok='1';note.textContent='Dort ist schon etwas anderes eingetragen. Noch einmal tippen, um es zu ersetzen.';note.classList.add('bad');return}
+  /* gleiches Vorhaben: nur leere Felder ergänzen, nichts Getipptes überschreiben */
+  fo.D[W.z]=same?{...O,...Object.fromEntries(Object.entries(N).filter(([k])=>Array.isArray(O[k])?!O[k].length:!String(O[k]??'').trim()))}:{...I,...N};
+  if(q[0]==='e')fo.mode=eb.mode;fo.id=W.z;fo.step=0;fo.pick=false;
+  if(W.h)location.hash=W.h;else{forender();window.scrollTo({top:0})}});
 function fosteps(){const S=FSTEPS();let ok=true;$('fosteps').innerHTML=S.map((n,i)=>{const can=fo.id&&(ok||i<=fo.step);if(i<S.length-1&&fCheck(i))ok=false;return`<button type="button" data-fs="${i}" class="${i===fo.step?'on':i<fo.step?'done':''}" ${can?'':'disabled'}><b>${i+1}</b><span>${esc(n)}</span></button>`}).join('');const on=$('fosteps').querySelector('.on');if(on){const r=on.getBoundingClientRect(),c=$('fosteps').getBoundingClientRect();$('fosteps').scrollLeft+=r.left-c.left-(c.width-r.width)/2}}
 function forender(){
   const pro=fo.mode==='p',V=$('v-formulare'),F=fo.id&&FORMS[fo.id],d=fo.id?FDa():null,last=!pro&&F&&fo.step===F.steps.length;
@@ -4730,7 +4762,7 @@ function forender(){
   if(F&&!pro&&fo.step&&(foEB||!fo.pick))h=cur+h;
   if(F&&!pro&&!(fo.pick&&!foEB))h+=`<p class="err" id="foerr" role="alert"></p><div class="nav">${fo.step?'<button type="button" class="ghost" id="foback">‹ Zurück</button>':'<span></span>'}${!last?'<button type="button" class="fw" id="fofw">Weiter ›</button>':F.next?'<button type="button" class="fw" id="fonext2">Nächstes Kind ›</button>':'<span></span>'}</div>`;
   $('fostep').innerHTML=h;
-  $('foprev').innerHTML=`<h2>Vorschau</h2>${F&&UEFORM.includes(fo.id)?ueSel(d.uspr,'id="fouspr"')+`<p class="muted note" id="fouh" style="margin:6px 0 0"${d.uspr?'':' hidden'}>Zwei Blätter: der deutsche Brief und dahinter die Übersetzung.</p></div>`:''}${F?`<div class="row2" style="margin:0 0 14px"><button type="button" id="fopdf" style="background:var(--btn);color:#fff">Als PDF speichern</button><button type="button" class="ghost" id="foprint">Drucken</button><span id="fomsg" class="toast" role="status"></span></div>`:''}${F?'<div id="fopaper" class="pw"></div>':'<p class="muted">Bitte zuerst ein Formular auswählen.</p>'}${F?`<p class="muted note">Gelb markiert = fehlt noch.${PNOTE(1)}</p>${F.next?'<div class="row2"><button type="button" class="ghost" id="fonext">Nächstes Kind</button></div><p class="muted note">„Nächstes Kind“ legt das fertige Formular in die <b>Sammelmappe</b> und leert nur die Angaben zum Kind. Am Ende kannst du die ganze Klasse auf einmal als PDF speichern oder drucken.</p><div id="fosam"></div>':''}`:''}`;
+  $('foprev').innerHTML=`<h2>Vorschau</h2>${F&&UEFORM.includes(fo.id)?ueSel(d.uspr,'id="fouspr"')+`<p class="muted note" id="fouh" style="margin:6px 0 0"${d.uspr?'':' hidden'}>Zwei Blätter: der deutsche Brief und dahinter die Übersetzung.</p></div>`:''}${F?`<div class="row2" style="margin:0 0 14px"><button type="button" id="fopdf" style="background:var(--btn);color:#fff">Als PDF speichern</button><button type="button" class="ghost" id="foprint">Drucken</button><span id="fomsg" class="toast" role="status"></span></div>`:''}${F?'<div id="fopaper" class="pw"></div>':'<p class="muted">Bitte zuerst ein Formular auswählen.</p>'}${F?`<p class="muted note">Gelb markiert = fehlt noch.${PNOTE(1)}</p>${F.next?'<div class="row2"><button type="button" class="ghost" id="fonext">Nächstes Kind</button></div><p class="muted note">„Nächstes Kind“ legt das fertige Formular in die <b>Sammelmappe</b> und leert nur die Angaben zum Kind. Am Ende kannst du die ganze Klasse auf einmal als PDF speichern oder drucken.</p><div id="fosam"></div>':''}${pro||last?weitB('f:'+fo.id):''}`:''}`;
   zurHead();$('fostepsband').hidden=pro||!F||(!!fo.pick&&!foEB);
   $('fomode').hidden=!F;{const I=F&&F.info||'',X=$('foinfo');X.hidden=!I;if(!I)X.open=false;$('foinfos').textContent=F&&F.infoT||'Hinweis';$('foinfob').innerHTML=I.replace(/(§§?|Abs\.|Nr\.) (?=\d)/g,'$1&nbsp;')}
   foprev();
@@ -4770,7 +4802,7 @@ $('fostep').addEventListener('click',e=>{const b=e.target.closest('button');if(!
   if(b.dataset.radd){d[b.dataset.radd].push(prNew(b.dataset.radd,d));prRe(b.dataset.radd,d,1);return}
   if(b.dataset.rrm){d[b.dataset.rrm].splice(+b.dataset.ri,1);prRe(b.dataset.rrm,d);return}
   if(b.dataset.rq){const k=b.dataset.rq,o=prF(k),qk=o.qk||'t',R=d[k],i=R.findIndex(r=>r[qk]===b.dataset.v);if(i<0)R.push(Object.assign(prNew(k,d),{[qk]:b.dataset.v},b.dataset.v==='Genehmigung des letzten Protokolls'?{b:'Das Protokoll der letzten Sitzung wird ohne Änderungen genehmigt.',ab:'e'}:{},o.qd?JSON.parse(JSON.stringify(o.qd[b.dataset.v]||{})):{}));else if(!Object.entries(R[i]).some(([x,y])=>x!==qk&&x!=='ab'&&String(y||'').trim()&&JSON.stringify(y)!==JSON.stringify(((o.qd||{})[b.dataset.v]||{})[x])))R.splice(i,1);else{b.textContent='Schon eingetragen – unten mit ✕ entfernen';setTimeout(()=>prRe(k,d),1800);return}prRe(k,d);return}
-  if(b.dataset.fc){d[b.dataset.fc]=b.dataset.v;if(fo.id==='om')omFix(d,b.dataset.fc,b.dataset.v,true);forender();return}
+  if(b.dataset.fc){d[b.dataset.fc]=b.dataset.v;if(fo.id==='om')omFix(d,b.dataset.fc,b.dataset.v,true);if(fo.id==='pnp'&&b.dataset.fc==='ges'){if(+d.ges>4){d.best='nein';d._bA=1}else if(d._bA){d.best='';d._bA=0}}if(fo.id==='pnp'&&b.dataset.fc==='best')d._bA=0;forender();return}
   if(b.dataset.fm){const a=d[b.dataset.fm],i=a.indexOf(b.dataset.v);if(i<0)a.push(b.dataset.v);else a.splice(i,1);if(fo.id==='om')omFix(d,b.dataset.fm,b.dataset.v,i<0);if(fo.id==='esbt'&&b.dataset.fm==='fsp'){if(b.dataset.v==='Nein'&&i<0)d.fsp=['Nein'];else if(b.dataset.v!=='Nein'){const j=d.fsp.indexOf('Nein');if(j>=0)d.fsp.splice(j,1)}}forender();return}
   if(b.dataset.tzadd){d.R.push({n:'',z:tzNext(d)});$('fotz').innerHTML=tzRows(d);foprev();const x=$('fotz').querySelectorAll('[data-tzn]');x.length&&x[x.length-1].focus();return}
   if(b.dataset.tzrm!=null){d.R.splice(+b.dataset.tzrm,1);if(!d.R.length)d.R.push({n:'',z:''});$('fotz').innerHTML=tzRows(d);foprev();return}
@@ -5254,7 +5286,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20261231101801', later=0, last=0;
+  var APPV='20270101015850', later=0, last=0;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
