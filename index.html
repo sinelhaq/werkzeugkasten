@@ -17,7 +17,7 @@
 
 :root{color-scheme:light dark;
 --bg:light-dark(#f3f7fb,#0b1622);--card:light-dark(#ffffff,#13212f);--ink:light-dark(#141414,#eef2f6);
---soft:light-dark(#5b6670,#9fb0bf);--line:light-dark(#e1e8ef,#223445);--head:light-dark(#0078c0,#035f96);--red:#f5001a;--blue:light-dark(#0078c0,#4fb0ec);--btn:light-dark(#0078c0,#0f73b3);
+--soft:light-dark(#5b6670,#9fb0bf);--fld:light-dark(#9fb0c0,#4a6278);--line:light-dark(#e1e8ef,#223445);--head:light-dark(#0078c0,#035f96);--red:#f5001a;--blue:light-dark(#0078c0,#4fb0ec);--btn:light-dark(#0078c0,#0f73b3);
 --cond:'Fira Sans Condensed','Fira Sans',system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -44,7 +44,7 @@ header p{margin:0;color:#e3f1fb;max-width:62ch}
 .ctl{background:var(--card);border-radius:14px;box-shadow:0 6px 24px #03406a26;padding:18px 20px;margin-top:-48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px 18px;align-items:end}
 label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--soft)}
 input,select,button{font:inherit;font-size:16px;min-height:46px;border-radius:10px}
-input,select{border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:8px 12px;font-weight:500}
+input,select{border:1.5px solid var(--fld);background:var(--card);color:var(--ink);padding:8px 12px;font-weight:500}
 #max{font:700 22px var(--cond)}
 input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid #ffa800;outline-offset:2px}
 button{border:0;background:var(--ink);color:var(--card);font-weight:600;padding:8px 18px;cursor:pointer}
@@ -112,7 +112,7 @@ mark.g{background:#00aa1e}
 /* 17.12.: Aktionsknöpfe schlanker (Lehrkraft: nicht so klobig) */
 .row2>button{min-height:32px;padding:4px 12px;font-size:14px;font-weight:400;line-height:1.2;border-radius:7px;flex:0 0 auto;gap:5px}.row2>button.ghost{border-width:1px}.row2>button svg{width:15px;height:15px}
 @media (max-width:520px){.row2>button{min-height:32px;padding:4px 11px;font-size:14px}}.row2+.row2{margin-top:8px}
-textarea{font:inherit;font-size:16px;font-weight:500;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:10px 12px;border-radius:10px;resize:vertical;line-height:1.5;min-height:46px;width:100%}
+textarea{font:inherit;font-size:16px;font-weight:500;border:1.5px solid var(--fld);background:var(--card);color:var(--ink);padding:10px 12px;border-radius:10px;resize:vertical;line-height:1.5;min-height:46px;width:100%}
 textarea:focus-visible{outline:3px solid #ffa800;outline-offset:2px}
 .steps{display:flex;gap:6px;padding:12px;overflow-x:auto}
 .steps button{flex:1 0 auto;min-height:44px;display:flex;align-items:center;gap:8px;justify-content:center;background:var(--bg);color:var(--soft);border:0;border-radius:10px;font-size:14px;font-weight:600;padding:6px 12px}
@@ -133,7 +133,9 @@ textarea::placeholder,input::placeholder{font:400 15px/1.6 'Fira Sans',system-ui
 .ex .ok b{color:#00a01c}.ex .no b{color:var(--red)}
 .ex .no{text-decoration:line-through;text-decoration-color:#f5001a88}
 .warn{background:light-dark(#fff4e0,#3a2a0c);border-radius:10px;padding:10px 14px;font-size:14px;margin-top:12px}
-.err{color:var(--red);font-weight:600;font-size:15px;margin:12px 0 0}
+@media(max-width:820px){.nurvs{display:none}}
+.mis,.tmw:has(.mis) .tmx{border-color:light-dark(var(--red),#ff7d8c)!important}.chips.mis{outline:1.5px solid light-dark(var(--red),#ff7d8c);outline-offset:6px;border-radius:8px}.fnoch{display:block;color:light-dark(var(--red),#ff7d8c);font-weight:600;font-size:13px;margin-top:4px}.chips.mis+.fnoch{margin-top:10px}
+.err{color:light-dark(var(--red),#ff7d8c);font-weight:600;font-size:15px;margin:12px 0 0}
 .nav{display:flex;justify-content:space-between;gap:10px;margin-top:24px;flex-wrap:wrap}
 .nav .fw{background:var(--btn);color:#fff;padding:10px 26px;font-size:16px}
 .li{border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:10px;background:light-dark(#fafcfe,#101c29)}
@@ -162,7 +164,7 @@ textarea.out.fed{display:block;width:100%;box-sizing:border-box;border:1.5px sol
 @media(max-width:820px){#v-foerdertext:not(.pro) #fprev{display:none}}
 #v-foerdertext.last #fprev{display:none}#v-foerdertext.last .cols{grid-template-columns:minmax(0,1fr);max-width:760px}
 @media(max-width:520px){#v-foerdertext.pro .ctl label:first-child{grid-column:1/-1}}
-.mode{display:inline-flex;gap:4px;margin-top:14px;background:#ffffff26;border-radius:12px;padding:4px}
+.mode{display:inline-flex;gap:4px;margin-top:14px;background:#00000026;border-radius:12px;padding:4px}
 .mode button{min-height:40px;padding:6px 16px;background:transparent;color:#fff;font-size:15px}
 .mode button[aria-pressed=true]{background:#fff;color:var(--head)}
 button.wipe.hd{margin:14px 0 0 10px;vertical-align:top;min-height:48px;background:#fff;color:var(--red);border-color:#fff}
@@ -650,7 +652,7 @@ a.tile.ext+a.tile.ext{margin-top:0}@media(min-width:821px){.tiles a.tile.ext+a.t
  header:not(.hero) .ftinfo:not([open]) summary::after{content:'Hinweis';font-size:14px;margin-left:0;text-decoration:none;opacity:1;font-weight:600}
  header:not(.hero) .howto[open]{flex:0 0 100%;order:10;max-width:none;margin-top:4px!important}
  :is(#v-formulare,#v-foerderempfehlung,#v-links,#v-externe,#v-impressum,#v-baustelle):not(:has(.ctl:not([hidden]):not([style*="none"]))) >header:not(.hero){padding-bottom:20px}
- html body header:not(.hero) .mode{margin:0!important;height:38px;box-sizing:border-box;padding:2px;align-items:center;border-radius:10px;background:#ffffff1f;border:1px solid #ffffff59}
+ html body header:not(.hero) .mode{margin:0!important;height:38px;box-sizing:border-box;padding:2px;align-items:center;border-radius:10px;background:#00000026;border:1px solid #ffffff59}
  html body header:not(.hero) .mode button{border-radius:8px;font-size:14px}
  html body header:not(.hero) .mode button{min-height:0;height:32px;padding-block:0}
  html body header:not(.hero) button.wipe.hd{min-height:0;height:38px;box-sizing:border-box;padding:0 16px;border-radius:10px;font-size:14px;font-weight:600}
@@ -1008,7 +1010,7 @@ addEventListener('hashchange',zu);})();
 <span class="go">Zu den Formularen</span>
 </a>
 </div></main>
-<p class="copy" style="text-align:center;font-size:13px;opacity:.55;margin:4px 0 calc(18px + env(safe-area-inset-bottom));padding:0 16px">© 2026–2027 sinelhaq · Wilhelm-Ferdinand-Schüßler-Tagesschule<br><a href="#impressum" style="color:inherit">Impressum &amp; Datenschutz</a></p>
+<p class="copy" style="text-align:center;font-size:13px;opacity:.8;margin:4px 0 calc(18px + env(safe-area-inset-bottom));padding:0 16px">© 2026–2027 sinelhaq · Wilhelm-Ferdinand-Schüßler-Tagesschule<br><a href="#impressum" style="color:inherit">Impressum &amp; Datenschutz</a></p>
 </div>
 
 <!-- Notenschlüssel -->
@@ -1728,6 +1730,7 @@ function show(){
   if(v==='formulare'&&typeof foSetEB==='function'){const e=!!window._foEB;window._foEB=false;try{foSetEB(h==='protokolle'?'pr':e)}catch(err){}}
   if((v==='elternbrief'||v==='foerderempfehlung'||v==='blauerbrief'||v==='formulare'||v==='notenschluessel')&&typeof fitPaper==='function')requestAnimationFrame(fitPaper);
   window.scrollTo(0,0);
+  try{zurHist()}catch(_){}
 }
 addEventListener('hashchange',show);
 {const mark=e=>{if(!e.isTrusted)return;const t=e.target;if(!t.closest||t.closest('header'))return;const S=t.closest('[id^="v-"]');if(S&&S.id!=='v-menu')S.classList.add('wkd')};
@@ -2254,7 +2257,7 @@ function warn(){
   $('fwarn').innerHTML=bad.length?`<div class="warn">Diese Zeilen enthalten „kann“. Bitte nur den Inhalt schreiben: ${bad.map(b=>'„'+esc(b)+'“').join(', ')}</div>`:'';
 }
 function go(n){
-  if(n>fs.step){for(let k=fs.step;k<n;k++){const e=check(k);if(e){fs.step=k;frender();$('ferr').textContent=e;return}}}
+  if(n>fs.step){for(let k=fs.step;k<n;k++){const e=check(k);if(e){fs.step=k;frender();$('ferr').textContent=e;misGo('g');return}}}
   fs.step=n;fsave();frender(true);
 }
 $('fsteps').addEventListener('click',e=>{if(fs.mode==='p')return;const b=e.target.closest('button');if(b&&!b.disabled)go(+b.dataset.s)});
@@ -2728,6 +2731,8 @@ function ptext(){
 }
 
 /* Formularteile */
+/* 1.1.27: beim Ausflug morgens für den Treffpunkt, mittags und nachmittags für das Ende */
+const AUSZ={'d.tz':['07:45','08:00','08:15','08:30','08:45','09:30'],'d.ez':['12:00','12:40','13:25','14:00','15:00','16:00']},ausZ=k=>eb.anl==='ausflug'&&AUSZ[k];
 const QTIMES=['08:00','08:45','13:30','14:00','15:00','18:00','19:00'];
 /* 22.12.: Stundenzeiten der WFS (Beginn/Ende der Schulstunden), Mittagspause 13:25–14:15 */
 const SCHZ=['08:00','08:45','09:30','10:00','10:45','11:30','11:55','12:40','13:25','14:15','15:00'];
@@ -2740,10 +2745,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-qr]');if(!
 function qDates(){const t=todayISO(),w=new Date().getDay(),nx=d=>((d-w+7)%7)||7;return[['morgen',isoAdd(t,1)],['nächster Mo',isoAdd(t,nx(1))],['nächster Fr',isoAdd(t,nx(5))],['in 1 Woche',isoAdd(t,7)],['in 2 Wochen',isoAdd(t,14)]].map(([l,v])=>[l+' ('+qShort(v)+')',v])}
 const val=k=>k.split('.').reduce((o,x)=>o==null?'':o[x],eb)??'';
 function fld(k,label,type='text',ex='',req=false,cls=''){
-  const id='e_'+k.replace(/\./g,'_'),x=esc(val(k)),r=req?'':' <small>(optional)</small>',p=ex?` placeholder="${esc(ex).replace(/\n/g,'&#10;')}"`:'';
+  const id='e_'+k.replace(/\./g,'_'),x=esc(val(k)),r=req?'':' <small>(optional)</small>',p=ex?` placeholder="${esc(ex).replace(/\n/g,'&#10;')}"`:type==='time'&&ausZ(k)?` data-tex="${pick(ausZ(k))}"`:'';
   if(type==='area')return`<label class="w ${cls}"><span>${esc(label)}${r}</span><textarea id="${id}" data-k="${k}" rows="4"${p}>${x}</textarea></label>`;
   const qb=(k==='d.bis'||k==='d.abgabe')&&type==='date'&&EA()?qdRel('eb',k.slice(2),EA().f.some(f=>f[0]==='tag')?'tag':EA().f.some(f=>f[0]==='von')?'von':''):'';
-  const q=qb||(k.startsWith('d.')&&(type==='date'||type==='time')?`<span class="qd">${(type==='date'?qDates():eb.anl==='zeiten'&&k==='d.beginn'?SCHB:eb.anl==='zeiten'&&k==='d.ende'?SCHE:QTIMES.map(t=>[t,t])).map(([l,v])=>`<button type="button" data-qk="${k}" data-qv="${v}">${esc(l)}</button>`).join('')}</span>`:'');
+  const q=qb||(k.startsWith('d.')&&(type==='date'||type==='time')?`<span class="qd">${(type==='date'?qDates():eb.anl==='zeiten'&&k==='d.beginn'?SCHB:eb.anl==='zeiten'&&k==='d.ende'?SCHE:(ausZ(k)||QTIMES).map(t=>[t,t])).map(([l,v])=>`<button type="button" data-qk="${k}" data-qv="${v}">${esc(l)}</button>`).join('')}</span>`:'');
   return`<label class="${cls}"><span>${esc(label)}${r}</span><input id="${id}" data-k="${k}" type="${type==='number'?'number':type}"${type==='number'?' min="1" max="99" inputmode="numeric"':''} value="${x}"${p} autocomplete="off">${q}</label>`;
 }
 const anlBtns=()=>`<div class="anl" role="group" aria-label="Anliegen">${[...Object.entries(ANL).map(([k,a])=>[a.l,`<button type="button" data-anl="${k}" aria-pressed="${eb.anl===k}">${esc(a.l)}</button>`,k==='individuell']),...FEB.map(k=>[FORMS[k].l,`<button type="button" data-fanl="${k}" aria-pressed="false">${esc(FORMS[k].l).replace("stellungsprüfung","stellungs&shy;prüfung")}</button>`,false])].sort((a,b)=>(a[2]-b[2])||a[0].localeCompare(b[0],'de')).map(x=>x[1]).join('')}</div>`;
@@ -2786,13 +2791,13 @@ const EVIEW=[
 ${anlBtns()}`,
 ()=>`<p class="sn">Schritt 2 von 5</p><h2>Klasse und Empfänger</h2><p class="lead">Klasse und Datum eintragen. ${EA()&&EA().kind?'Der Brief betrifft ein einzelnes Kind. ':''}Die Adresse brauchst du nur, wenn du den Brief im Fensterumschlag verschickst.</p>
 <div class="eg">${fld('klasse','Klasse','text','z. B. 7b',true)}${fld('datum','Datum des Schreibens','date','',true)}${fKind()}${fAdr()}${fAnrede()}</div>`,
-()=>`<p class="sn">Schritt 3 von 5</p><h2>${EA()?esc(EA().l):'Details'}</h2><p class="lead">Fehlende Angaben sind in der Vorschau gelb markiert.</p><div class="eg">${fDet()}</div>`,
+()=>`<p class="sn">Schritt 3 von 5</p><h2>${EA()?esc(EA().l):'Details'}</h2><p class="lead nurvs">Fehlende Angaben sind in der Vorschau gelb markiert.</p><div class="eg">${fDet()}</div>`,
 ()=>`<p class="sn">Schritt 4 von 5</p><h2>Von wem kommt der Brief?</h2><p class="lead">Bei zwei Klassenleitungen schreibt der Brief in der wir-Form und bekommt zwei Unterschriftszeilen. Hier kannst du auch eigenen Text ergänzen.</p><div class="eg">${fAbs()}</div>`,
 ()=>`<p class="sn">Schritt 5 von 5</p><h2>Fertig!</h2><p class="lead">Lies den Brief einmal durch. Dann als PDF speichern bzw. drucken oder den Text kopieren.</p>${missBox('e',eMiss(),phMiss(paper()))}
-<div id="epaper2" class="pw">${paperW()}</div>${eActions()}`
+${eTop()}<div id="epaper2" class="pw">${paperW()}</div>${eActions()}`
 ];
-const eActions=()=>`${ueSel(eb.uspr,'data-k="uspr"')}<div id="ueh">${ueHint()}${ueOwn()}</div></div><div class="row2"><button type="button" id="epdf" style="background:var(--btn);color:#fff">Als PDF speichern</button><button type="button" class="ghost" id="eprint">Drucken</button><button type="button" class="ghost" id="ecopy">Text kopieren</button><span id="emsg" class="toast" role="status"></span><p id="eser" class="serinfo"></p></div>
-<div class="row2">${EA()&&EA().kind?'<button type="button" class="ghost" id="enext">Nächstes Kind</button>':''}<button type="button" class="ghost" id="enew">Neuer Brief</button></div>
+const eTop=()=>`${ueSel(eb.uspr,'data-k="uspr"')}<div id="ueh">${ueHint()}${ueOwn()}</div></div><div class="row2" style="margin:0 0 14px"><button type="button" id="epdf" style="background:var(--btn);color:#fff">Als PDF speichern</button><button type="button" class="ghost" id="eprint">Drucken</button><button type="button" class="ghost" id="ecopy">Text kopieren</button><span id="emsg" class="toast" role="status"></span><p id="eser" class="serinfo"></p></div>`;
+const eActions=()=>`<div class="row2">${EA()&&EA().kind?'<button type="button" class="ghost" id="enext">Nächstes Kind</button>':''}<button type="button" class="ghost" id="enew">Neuer Brief</button></div>
 <p class="muted note">${PNOTE()}${EA()&&EA().kind?'„Nächstes Kind“ legt den Brief in die Mappe.':'Es wird nichts gespeichert.'}</p>${weitB('e:'+eb.anl)}`;
 const ZURW='3';
 const EPRO=()=>`<h2>Profi-Ansicht</h2>
@@ -2864,8 +2869,17 @@ function eprev(){eWarnUpd();typeof eSerInfo==='function'&&eSerInfo();const eh=ty
 /* 25.12.: Zurück führt erst zur Auswahl (Elternbriefe, Formulare, Protokolle), von dort zum Menü */
 const zurBar=(t,n)=>`<div class="zur"><button type="button" class="zurb" data-zur="1"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>${t}</button><b>${esc(n)}</b></div>`;
 const zurIn=v=>v==='e'?!!eb.anl&&(eb.mode==='p'?!eb.pick:eb.step>0):!!fo.id&&(foEB||!fo.pick);
-function zurHead(){for(const[v,id]of[['e','v-elternbrief'],['f','v-formulare']]){const a=$(id).querySelector('.back'),on=ZURW!=='2'&&zurIn(v);a.toggleAttribute('data-sel',on);a.setAttribute('aria-label',on?'Zurück zur Auswahl':'Zurück zum Menü');a.title=on?'Zurück zur Auswahl':'Zum Hauptmenü'}}
-function zurGo(){const inE=!$('v-elternbrief').hidden;if(inE||foEB){eb.step=0;eb.pick=true;erender();if(!inE)location.hash='elternbrief'}else{fo.pick=true;forender()}window.scrollTo({top:0})}
+function zurHead(){for(const[v,id]of[['e','v-elternbrief'],['f','v-formulare']]){const a=$(id).querySelector('.back'),on=ZURW!=='2'&&zurIn(v);a.toggleAttribute('data-sel',on);a.setAttribute('aria-label',on?'Zurück zur Auswahl':'Zurück zum Menü');a.title=on?'Zurück zur Auswahl':'Zum Hauptmenü'};zurHist()}
+/* 1.1.27: Zurück am Gerät führt wie der Pfeil zur Auswahl. Im Verlauf steht nur eine Zahl, keine Eingaben. 1 = eigener Eintrag, 2 = Brief aus der Formular-Ansicht (davor liegt schon die Auswahl) */
+let zurZ=0,zurA='';
+const zurV=()=>!$('v-elternbrief').hidden?'e':!$('v-formulare').hidden?'f':'';
+function zurHist(){try{const v=zurV();zurA=location.hash;const z=history.state&&history.state.zur||0;zurZ=z;if(!v||!zurIn(v))return;
+  if(v==='f'&&foEB){if(z!==2){history.replaceState({zur:2},'');zurZ=2}}else if(z!==1){history.pushState({zur:1},'');zurZ=1}}catch(_){}}
+addEventListener('popstate',()=>{const war=zurZ,z=history.state&&history.state.zur||0;zurZ=z;if(location.hash!==zurA||!war||z)return;const v=zurV();if(!v)return;
+  if(!$('zoom').hidden){zclose();try{history.pushState({zur:1},'');zurZ=1}catch(_){}return}
+  if(zurIn(v))zurAus();else history.back()});
+function zurGo(){const z=history.state&&history.state.zur;if(z===1||(z===2&&foEB)){if(z===2){eb.step=0;eb.pick=true;erender()}history.back();return}zurAus()}
+function zurAus(){const inE=!$('v-elternbrief').hidden;if(inE||foEB){eb.step=0;eb.pick=true;erender();if(!inE)location.hash='elternbrief'}else{fo.pick=true;forender()}window.scrollTo({top:0})}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-zur],.back[data-sel]');if(!b)return;e.preventDefault();zurGo()});
 function erender(focus){
   const pro=eb.mode==='p',i=eb.step,V=$('v-elternbrief');
@@ -2879,7 +2893,7 @@ function erender(focus){
     S.innerHTML='';
     $('estep').innerHTML=EPRO();
     requestAnimationFrame(fitPaper);
-    $('eprev').innerHTML=`<h2>Brief</h2><div id="epaper" class="pw">${paperW()}</div>${eActions()}`;
+    $('eprev').innerHTML=`<h2>Brief</h2>${eTop()}<div id="epaper" class="pw">${paperW()}</div>${eActions()}`;
     eSerInfo();eWarnUpd();return;
   }
   $('eprev').innerHTML=`<h2>Vorschau</h2><div id="epaper" class="pw">${paperW()}</div><p class="muted note">Gelb markiert = fehlt noch.</p>`;
@@ -2887,8 +2901,30 @@ function erender(focus){
   esteps();requestAnimationFrame(fitPaper);eSerInfo();eWarnUpd();
   if(focus){const f=$('estep').querySelector('input,textarea,select,.anl button');f&&f.focus({preventScroll:true});$('estep').scrollIntoView({block:'start',behavior:'smooth'})}
 }
+/* 1.1.27: „Weiter“ mit Lücken: alle fehlenden Pflichtfelder des Schritts markieren, auf einmal nennen, zum ersten springen. Verschwindet beim Ausfüllen. */
+let MIS=null;
+const MISE={e:'eerr',f:'foerr',b:'berr',l:'lerr',g:'ferr'};
+const misS=t=>t==='e'?[eb.mode,eb.step,eb.anl]:t==='f'?[fo.mode,fo.step,fo.id]:t==='b'?[bb.mode,bb.step]:t==='l'?[lf.mode,lf.step]:[fs.mode,fs.step,fs.fach];
+const misC=(t,i)=>t==='e'?echeck(i):t==='f'?fCheck(i):t==='b'?bcheck(i):t==='l'?lcheck(i):check(i);
+function misL(t,i){
+  if(t==='g')return i===0?[{l:'WPU-Fach',id:'fwpu'}]:i===1?[{l:'Themen',id:'fthemen'}]:i===4?[...(!clean(fName)?[{l:'Vorname',id:'fname'}]:[]),...(!fGen?[{l:'Pronomen',id:'fgen'}]:[])]:[];
+  if(t==='l'&&i===2||t==='f'&&!fo.id||t==='e'&&!eb.anl)return[];
+  return(t==='e'?eMiss():t==='f'?foMiss():t==='b'?bMiss():lMiss()).filter(x=>x.s===i)}
+function misEl(t,x){const k=(x.id||'').slice(3),c=t==='f'&&document.querySelector(`#fostep [data-fc="${k}"],#fostep [data-fm="${k}"]`);
+  if(c)return c.closest('.chips');const e=x.id?$(x.id):t==='b'?document.querySelector('#bstep .esec:not([hidden]) .chips'):null;
+  if(e&&e.type==='time'){const w=e.closest('.tmw');return w&&w.querySelector('.tmx')||e}return e}
+function misUpd(){
+  for(const e of document.querySelectorAll('.mis')){e.classList.remove('mis');e.removeAttribute('aria-invalid')}for(const e of document.querySelectorAll('.fnoch'))e.remove();
+  if(!MIS)return[];const{t,k}=MIS,i=misS(t)[1];if(misS(t).join()!==k||!misC(t,i)){MIS=null;const o=$(MISE[t]);if(o&&/^Es fehl/.test(o.textContent))o.textContent='';return[]}
+  const L=misL(t,i),E=[];
+  for(const x of L){const e=misEl(t,x);if(!e)continue;E.push(e);e.classList.add('mis');if(!e.matches('.chips'))e.setAttribute('aria-invalid','true');(e.closest('.tmw')||e).insertAdjacentHTML('afterend','<small class="fnoch">fehlt noch</small>')}
+  const o=$(MISE[t]);if(o&&L.length){const N=L.map(x=>'„'+x.l.replace(/[?:]+$/,'')+'“'),m=(N.length>1?'Es fehlen noch: ':'Es fehlt noch: ')+(N.length>1?N.slice(0,-1).join(', ')+' und '+N[N.length-1]:N[0])+'.';if(o.textContent!==m)o.textContent=m}
+  return E}
+function misGo(t){MIS={t,k:misS(t).join()};const e=misUpd()[0];if(!e){MIS=null;return false}
+  const d=e.closest('details');if(d)d.open=true;const f=e.matches('.chips')?e.querySelector('button'):e;if(f)f.focus({preventScroll:true});e.scrollIntoView({block:'center',behavior:'smooth'});return true}
+for(const ev of['input','change','click'])document.addEventListener(ev,e=>{if(!MIS)return;if(ev==='click'&&e.target.closest&&e.target.closest('.wipe,.fw'))return void(e.target.closest('.wipe')&&!e.target.closest('.arm')&&(MIS=null,misUpd()));misUpd()});
 function ego(n){
-  if(n>eb.step)for(let i=eb.step;i<n;i++){const e=echeck(i);if(e){if(i!==eb.step){eb.step=i;erender(true)}$('eerr').textContent=e;return}}
+  if(n>eb.step)for(let i=eb.step;i<n;i++){const e=echeck(i);if(e){if(i!==eb.step){eb.step=i;erender(true)}$('eerr').textContent=e;misGo('e');return}}
   eb.step=Math.max(0,Math.min(4,n));erender(true);
 }
 function eIn(e){
@@ -3262,7 +3298,7 @@ function lGuide(){const pro=lf.mode==='p',i=lf.step,V=$('v-foerderempfehlung');
   const top=document.createElement('div');top.innerHTML=`<p class="sn">Schritt ${i+1} von 4</p>`+(i===3?`<h2>Fertig!</h2><p class="lead">Blätter unten prüfen, dann <b>„Als PDF speichern“</b> oder <b>„Drucken“</b> antippen. Für jedes Fach entsteht ein eigenes Blatt.</p>${missBox('l',lMiss(),phMiss(lPapers()))}`:'');$('lstep').prepend(top);
   const nav=document.createElement('div');nav.innerHTML=`<p class="err" id="lerr" role="alert"></p><div class="nav">${i?'<button type="button" class="ghost" id="lback">‹ Zurück</button>':'<span></span>'}${i<3?'<button type="button" class="fw" id="lfw">Weiter ›</button>':'<button type="button" class="ghost" id="lnext2">Nächstes Kind</button>'}</div>`;$('lstep').append(nav);lsteps()}
 function lgo(n){
-  if(n>lf.step)for(let i=lf.step;i<n;i++){const e=lcheck(i);if(e){if(i===2)lf.cur=lOffen();if(i!==lf.step||i===2){lf.step=i;lrender()}$('lerr').textContent=e;$('lerr').scrollIntoView({block:'center',behavior:'smooth'});return}}
+  if(n>lf.step)for(let i=lf.step;i<n;i++){const e=lcheck(i);if(e){if(i===2)lf.cur=lOffen();if(i!==lf.step||i===2){lf.step=i;lrender()}$('lerr').textContent=e;if(!misGo('l'))$('lerr').scrollIntoView({block:'center',behavior:'smooth'});return}}
   lf.step=Math.max(0,Math.min(3,n));lrender();
   const f=lf.step<2&&$('lstep').querySelector('.esec:not([hidden]) input');f&&f.focus({preventScroll:true});
   $('v-foerderempfehlung').scrollIntoView({block:'start',behavior:'smooth'})}
@@ -3418,7 +3454,7 @@ function bGuide(){
   bsteps();
 }
 function bgo(n){
-  if(n>bb.step)for(let i=bb.step;i<n;i++){const e=bcheck(i);if(e){if(i!==bb.step){bb.step=i;brender()}$('berr').textContent=e;return}}
+  if(n>bb.step)for(let i=bb.step;i<n;i++){const e=bcheck(i);if(e){if(i!==bb.step){bb.step=i;brender()}$('berr').textContent=e;misGo('b');return}}
   bb.step=Math.max(0,Math.min(5,n));brender();
   const f=bb.step<5&&$('bstep').querySelector('.esec:not([hidden]) input,.esec:not([hidden]) select');f&&f.focus({preventScroll:true});
   $('v-blauerbrief').scrollIntoView({block:'start',behavior:'smooth'});
@@ -4775,7 +4811,7 @@ function forender(){
   foprev();
 }
 let foSOK='';
-function fogo(n){const F=FORMS[fo.id];if(!F)return;if(n>fo.step)for(let i=fo.step;i<n;i++){const e=fCheck(i);if(e){if(i!==fo.step){fo.step=i;forender()}$('foerr').textContent=e;return}const w=fSoft(i),q=fo.id+i+w;if(w&&foSOK!==q){if(i!==fo.step){fo.step=i;forender()}foSOK=q;$('foerr').textContent=w+' Bitte ergänzen oder noch einmal auf „Weiter“ tippen, um es später zu machen.';$('foerr').scrollIntoView({block:'center',behavior:'smooth'});return}}foSOK='';fo.step=Math.max(0,Math.min(F.steps.length,n));forender();$('v-formulare').scrollIntoView({block:'start',behavior:'smooth'})}
+function fogo(n){const F=FORMS[fo.id];if(!F)return;if(n>fo.step)for(let i=fo.step;i<n;i++){const e=fCheck(i);if(e){if(i!==fo.step){fo.step=i;forender()}$('foerr').textContent=e;misGo('f');return}const w=fSoft(i),q=fo.id+i+w;if(w&&foSOK!==q){if(i!==fo.step){fo.step=i;forender()}foSOK=q;$('foerr').textContent=w+' Bitte ergänzen oder noch einmal auf „Weiter“ tippen, um es später zu machen.';$('foerr').scrollIntoView({block:'center',behavior:'smooth'});return}}foSOK='';fo.step=Math.max(0,Math.min(F.steps.length,n));forender();$('v-formulare').scrollIntoView({block:'start',behavior:'smooth'})}
 function foNext(){const F=FORMS[fo.id],keep={};if(foHas())(foSam[fo.id]||(foSam[fo.id]=[])).push(FDa());for(const k of F.next||[])keep[k]=FDa()[k];if(fo.id==='esbt')keep.S=FDa().S.map(s=>({f:s.f,d:'',wf:s.wf,n:'',b:'',bb:false}));fo.D[fo.id]=Object.assign(F.init(),keep);if(fo.mode!=='p')fo.step=0;forender();const x=$('fostep').querySelector('input[type=text],input:not([type])');x&&x.focus();window.scrollTo({top:0,behavior:'smooth'})}
 $('fostep').addEventListener('input',e=>{const t=e.target,d=fo.id&&FDa();if(!d)return;
   if(t.dataset.rk){const k=t.dataset.rk,i=+t.dataset.ri,c=t.dataset.rc,R=d[k][i],o=prF(k),vis=()=>o.cols.filter(x=>!x.show||x.show(R,d)).map(x=>x.k).join(),b4=vis();R[c]=t.value;
@@ -5018,7 +5054,7 @@ mailEnh();new MutationObserver(()=>mailEnh()).observe(document.body,{childList:t
 const tmParse=v=>{v=String(v).trim().replace(/\s*uhr\s*$/i,'');const m=/^(\d{1,2})(?:\s*[:.,h]\s*|)(\d{2})?$/.exec(v);if(!m)return null;const h=+m[1],mi=m[2]?+m[2]:0;if(h>23||mi>59)return null;return String(h).padStart(2,'0')+':'+String(mi).padStart(2,'0')};
 function tmEnh(root){if(!root||!root.querySelectorAll)return;for(const tm of root.querySelectorAll('input[type=time]:not([data-tx])')){tm.dataset.tx='1';
   const w=document.createElement('span');w.className='tmw';tm.parentNode.insertBefore(w,tm);
-  const t=document.createElement('input');t.type='text';t.className='tmx';t.inputMode='decimal';t.autocomplete='off';t.placeholder='z. B. 18:30';t.setAttribute('aria-label','Uhrzeit eintippen');t.value=tm.value;
+  const t=document.createElement('input');t.type='text';t.className='tmx';t.inputMode='decimal';t.autocomplete='off';t.placeholder='z. B. '+(tm.dataset.tex||'18:30');t.setAttribute('aria-label','Uhrzeit eintippen');t.value=tm.value;
   const fire=()=>{tm.dispatchEvent(new Event('input',{bubbles:true}));tm.dispatchEvent(new Event('change',{bubbles:true}))};
   t.addEventListener('input',e=>{e.stopPropagation();const v=t.value.trim();if(!v){t.classList.remove('bad');if(tm.value){tm.value='';fire()}return}const p=tmParse(v);t.classList.toggle('bad',!p&&v.length>=4);if(p&&p!==tm.value){tm.value=p;fire()}});
   t.addEventListener('change',e=>e.stopPropagation());
@@ -5031,9 +5067,9 @@ function tmEnh(root){if(!root||!root.querySelectorAll)return;for(const tm of roo
 tmEnh(document.body);new MutationObserver(R=>{for(const r of R)for(const n of r.addedNodes)if(n.nodeType===1)tmEnh(n)}).observe(document.body,{childList:true,subtree:true});
 /* 18.12.: Suche auf der Startseite – Ferdi findet Werkzeuge, Briefe, Formulare und Protokolle */
 const SRKW={sfpb:'feststellungsprüfung sprachprüfung herkunftssprache muttersprache erstsprache amtssprache englisch abschluss seiteneinsteiger zuwanderung daz bezirksregierung',esbtt:'termin termine terminvergabe terminzettel terminliste uhrzeit uhrzeiten esbt beratungstag elternsprechtag sprechtag',ebt:'esbt beratungstag einladung elternsprechtag sprechtag termin',esbt:'esbt beratungstag dokumentation dokubogen bogen elternsprechtag sprechtag ao-sf aosf förderbedarf',
- kpf:'klassenpflegschaft elternabend pflegschaft einladung',nv:'nichtversetzung versetzung sitzenbleiben wiederholen',mb:'missbilligung tadel verweis handy abmahnung ermahnung fehlverhalten mobbing regelverstoß',sab:'schulabsentismus fehlzeiten fehlen schwänzen bußgeld fehltage schulschwänzer unentschuldigt attest attestpflicht mahnung schulpflicht zuführung',
+ kpf:'klassenpflegschaft elternabend pflegschaft einladung',nv:'nichtversetzung versetzung sitzenbleiben wiederholen',mb:'missbilligung tadel verweis handy abmahnung ermahnung fehlverhalten mobbing regelverstoß',sab:'schulabsentismus fehlzeiten fehlen schwänzen bußgeld fehltage schulschwänzer unentschuldigt attest attestpflicht mahnung schulpflicht zuführung krank krankheit krankmeldung',
  su:'sonderurlaub arbeitsbefreiung urlaub beurlaubung dienstbefreiung freistellung',fm:'fördermittel förderverein geld antrag kosten zuschuss anschaffung finanzierung',ub:'unterrichtsbesuch lehramtsanwärter referendar referendarin lehramtsanwärterin',zkw:'kurswechsel kurs e-kurs g-kurs differenzierung',
- idee:'idee vorschlag wunsch neues formular',tbs:'terminbescheinigung bescheinigung bestätigung anwesenheit arbeitgeber jobcenter amt behörde eltern erziehungsberechtigte termin gespräch vorlage',lke:'lehrerkonferenz konferenz gesamtkonferenz glk einladung aushang programm tagesordnung top schulleitung kollegium',om:'ordnungsmaßnahme ordnungsmaßnahmen paragraph 53 verweis ausschluss überweisung parallelklasse entlassung androhung teilkonferenz anhörung bescheid gefahr suspendierung suspendieren abschulung schulverweis unterrichtsausschluss',avu:'ausschluss störung krank krankheit entlassung laufzettel nach hause schicken sonstiges',bbf:'beiblatt zeugnis fehlzeiten fehlstunden abschlusszeugnis abgangszeugnis klasse 10',spk:'speaking test englisch mündliche prüfung termine termin vorbereitung terminzettel',pzk:'zeugniskonferenz konferenz zeugnis ao-sf aosf förderbedarf daz',pkp:'klassenpflegschaft elternabend pflegschaft',pkt:'krisenteam krise notfall notfallordner amok gefährdung',pnp:'nachprüfung prüfung',plk:'lehrerkonferenz konferenz',pfk:'fachkonferenz konferenz fachschaft',psk:'schulkonferenz konferenz schuko eltern schülervertretung beschluss ferientage schulprogramm',pan:'aktennotiz notiz vermerk vorfall unfall streit prügelei gedächtnisprotokoll',peg:'elterngespräch gespräch eltern',
+ idee:'idee vorschlag wunsch neues formular',tbs:'terminbescheinigung bescheinigung bestätigung anwesenheit arbeitgeber jobcenter amt behörde eltern erziehungsberechtigte termin gespräch vorlage',lke:'lehrerkonferenz konferenz gesamtkonferenz glk einladung aushang programm tagesordnung top schulleitung kollegium',om:'ordnungsmaßnahme ordnungsmaßnahmen paragraph 53 verweis ausschluss überweisung parallelklasse entlassung androhung teilkonferenz anhörung bescheid gefahr suspendierung suspendieren abschulung schulverweis unterrichtsausschluss',avu:'ausschluss störung krank krankheit entlassung laufzettel nach hause schicken sonstiges',bbf:'beiblatt zeugnis fehlzeiten fehlstunden krank krankheit krankmeldung abschlusszeugnis abgangszeugnis klasse 10',spk:'speaking test englisch mündliche prüfung termine termin vorbereitung terminzettel',pzk:'zeugniskonferenz konferenz zeugnis ao-sf aosf förderbedarf daz',pkp:'klassenpflegschaft elternabend pflegschaft',pkt:'krisenteam krise notfall notfallordner amok gefährdung',pnp:'nachprüfung prüfung',plk:'lehrerkonferenz konferenz',pfk:'fachkonferenz konferenz fachschaft',psk:'schulkonferenz konferenz schuko eltern schülervertretung beschluss ferientage schulprogramm',pan:'aktennotiz notiz vermerk vorfall unfall streit prügelei gedächtnisprotokoll',peg:'elterngespräch gespräch eltern',
  '#blauerbrief':'blauer brief briefe gefährdung versetzung mahnung warnung mangelhaft monita','#elternbrief':'elternbrief brief briefe eltern','#foerdertext':'zeugnistext zeugnistexte förderempfehlung text texte zeugnis bemerkung förderplan förderpläne förderbericht förderschüler ao-sf aosf förderschwerpunkt lernentwicklungsbericht','#foerderempfehlung':'lern förderempfehlung lfe empfehlung sammelmappe förderplan minderleistung lernempfehlung',
  '#notenschluessel':'notenschlüssel punkte klassenarbeit notenspiegel test arbeit','#zeugnisnote':'zeugnisnote note noten berechnen durchschnitt gewichtung notenrechner schnitt','#links':'links untis webuntis logineo mail schild homepage','#protokolle':'protokoll protokolle konferenz','#formulare':'formular formulare antrag','#externe':'externe formulare download bezirksregierung stadt jugendamt but',
  ausflug:'ausflug wandertag exkursion klassenfahrt unterrichtsgang museum zoo',gespraech:'gespräch einladung elterngespräch termin',praktikum:'praktikum betriebspraktikum langzeitpraktikum praktikumsvertrag betrieb',verspaetung:'verspätung zuspätkommen verspätet unpünktlich pünktlichkeit zu spät',material:'material vergessen',hausaufgaben:'lernzeitaufgaben lernzeit hausaufgaben',zeiten:'unterrichtsausfall ausfall zeiten stundenausfall hitzefrei früher schluss'};
@@ -5293,7 +5329,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20270101061613', later=0, last=0;
+  var APPV='20270101063632', later=0, last=0;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
