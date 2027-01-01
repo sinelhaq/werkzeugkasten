@@ -932,8 +932,15 @@ small{font-size:13px}.paper small{font-size:smaller}
 @media(min-width:821px) and (max-width:1099px){#v-menu .tiles .tile.ext[href="#links"]:not(#_){grid-column:1}}
 @media(min-width:1100px){
  #v-menu .tiles .tile.ext:not(#_){grid-column:span 2}
- .rdaz{display:block;margin-top:32px}
- .rdaz h2{font-size:18px;margin:0 0 10px}
+ .rdaz{display:block;margin:4px 0 20px}
+ .rdaz summary{display:flex;align-items:center;gap:10px;width:fit-content;min-height:44px;padding:4px 14px 4px 10px;border-radius:10px;cursor:pointer;list-style:none;color:var(--blue)}
+ .rdaz summary::-webkit-details-marker{display:none}
+ .rdaz summary::before{content:'';width:8px;height:8px;margin:0 4px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(-45deg);transition:transform .15s}
+ .rdaz details[open] summary::before{transform:translateY(-2px) rotate(45deg)}
+ .rdaz summary:hover{background:color-mix(in srgb,var(--blue) 9%,transparent)}
+ .rdaz summary:focus-visible{outline:3px solid #ffa800;outline-offset:2px}
+ .rdaz h2{font-size:18px;margin:0}
+ .rdaz details[open] ul{margin-top:8px}
  .rdaz ul{list-style:none;margin:0;padding:0;columns:4;column-gap:12px}
  .rdaz li{break-inside:avoid}
  .rdaz button{display:flex;align-items:baseline;justify-content:space-between;gap:10px;width:100%;min-height:36px;padding:6px 10px;border-radius:8px;background:none;color:var(--ink);font-size:15px;font-weight:500;line-height:1.3;text-align:left}
@@ -1118,7 +1125,7 @@ addEventListener('hashchange',zu);})();
 <span class="go">Zu den Formularen</span>
 </a>
 </div></main>
-<section class="band rdaz" aria-labelledby="rdazh"><div class="wrap"><h2 id="rdazh">Alle Vorlagen von A bis Z</h2><ul id="rdaz"></ul></div></section>
+<section class="band rdaz" aria-labelledby="rdazh"><div class="wrap"><details id="rdazd"><summary><h2 id="rdazh">Alle Vorlagen von A bis Z</h2></summary><ul id="rdaz"></ul></details></div></section>
 <p class="copy" style="text-align:center;font-size:13px;opacity:.8;margin:4px 0 calc(18px + env(safe-area-inset-bottom));padding:0 16px">© 2026–2027 sinelhaq · Wilhelm-Ferdinand-Schüßler-Tagesschule<br><a href="#impressum" style="color:inherit">Impressum &amp; Datenschutz</a></p>
 </div>
 
@@ -5271,6 +5278,7 @@ function srGo(r){const box=$('srr');box.hidden=true;$('srq').value='';
  const akt=()=>{for(const a of N.querySelectorAll('a:not(.rdh)'))a.getAttribute('href')===location.hash?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')};addEventListener('hashchange',akt);akt();
  const U=$('rdaz');if(U){const L=srIndex().filter(r=>/^[efpvn]:/.test(r.id||'')).map(r=>({r,t:r.t.replace(/^Protokoll(?: der| des)? /,'')})).sort((a,b)=>a.t.localeCompare(b.t,'de')),W={Elternbriefe:'Brief',Formulare:'Formular',Protokolle:'Protokoll','Notenschlüssel':'Noten','Zeugnisnoten/Versetzung':'Noten'};
   U.innerHTML=L.map((x,i)=>`<li><button type="button" data-i="${i}"><span>${esc(x.t)}</span>${W[x.r.p]?`<small>${W[x.r.p]}</small>`:''}</button></li>`).join('');
+  $('rdazd').addEventListener('toggle',e=>{if(e.target.open)e.target.scrollIntoView({block:'nearest',behavior:'smooth'})});
   U.addEventListener('click',e=>{const b=e.target.closest('button');if(b)srGo(L[+b.dataset.i].r)})}}
 {const fe=document.querySelector('.hlogos .ferdi');let ft;if(fe)fe.addEventListener('click',()=>{fe.classList.add('say');clearTimeout(ft);ft=setTimeout(()=>fe.classList.remove('say'),3000)})}
 
@@ -5448,7 +5456,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20270101065725', later=0, last=0;
+  var APPV='20270101065923', later=0, last=0;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
