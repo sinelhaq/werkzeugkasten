@@ -1103,6 +1103,12 @@ html body header:not(.hero):not(#_):not(#_) .mode:has([data-mode]) [data-mode=p]
 html body header:not(.hero):not(#_):not(#_) .mode:has([data-mode]) [data-mode=p][aria-pressed=true]:not(#_)::before{background:radial-gradient(circle at 50% 50%,#fff 0 7.5px,transparent 8.2px) 18px 0/22px 100% no-repeat var(--sw)}
 }
 @media(prefers-reduced-motion:reduce){:is(button,a.tile,a.lkc,.back,.exr,.rdnav a,summary):not(#_):not(#_):active:not(:disabled){scale:none;opacity:.7}}
+/* 1.1.2027, 9:04: kein grauer Kasten von iOS beim Antippen; Loeschabfrage deckt die zweite Kopfzeile allein */
+*,*::before,*::after{-webkit-tap-highlight-color:transparent}
+@media screen and (max-width:640px){
+html body header:not(.hero):not(#_):not(#_):not(#_):not(#_) .top>div:has(>button.wipe.hd.arm)>:not(.wipe):not(h1):not(.back):not(.hlogo):not(img.logo){visibility:hidden}
+html body header:not(.hero):not(#_):not(#_):not(#_):not(#_) .top>div:has(>.mode:not([hidden]):not([style*="none"]))>button.wipe.hd:not(.x).arm{top:auto!important;bottom:1px!important;height:38px!important;box-shadow:none}
+}
 </style>
 <script>window.SM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth';document.addEventListener('touchstart',()=>{},{passive:true})</script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -5543,7 +5549,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20270101075857', later=0, last=0;
+  var APPV='20270101080452', later=0, last=0;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
