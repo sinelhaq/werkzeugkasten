@@ -53,7 +53,7 @@ main{padding-block:24px 48px}
 .cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
 @media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
 @media(min-width:1180px){[id^="v-"]:has(.pw) .wrap{max-width:1480px}.wrap.cols:has(.pw){max-width:1480px;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}}
-.pw{position:relative;cursor:zoom-in}.pwz{display:block;margin:0 0 8px auto;min-height:36px;padding:4px 12px;font-size:14px;border-radius:999px;background:transparent;color:var(--blue);border:1px solid var(--line)}.pwz:hover{border-color:var(--blue)}
+.pw{position:relative;cursor:zoom-in}.pwh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}.pwh>h2,.pwh>h3{margin:0!important}.pwh:has(>h3){margin-top:18px}.pwz{flex:none;min-height:36px;padding:4px 12px;font-size:14px;border-radius:999px;background:transparent;color:var(--blue);border:1px solid var(--line)}.pwz:hover{border-color:var(--blue)}
 #zoom{position:fixed;inset:0;z-index:999;background:#0b2a4ae6;overflow:auto;padding:56px 12px 24px}#zoom[hidden]{display:none}
 #zoom .zin{margin:0 auto;background:#fff;box-shadow:0 4px 30px #0006;overflow:hidden}#zoom .zin>*{transform-origin:0 0}
 #zoom .zx{position:fixed;top:10px;right:14px;z-index:2;min-height:40px;padding:6px 16px;border-radius:999px;border:0;background:#fff;color:#14283a;font-weight:700;font-size:16px}
@@ -2695,12 +2695,17 @@ function sheet({blocks,sl='',adr=[],ftt='',datum='',mark=true,fit=true,side=true
   return`<div class="paper ${kc}${z<1?' kz':''}${side?'':' ns0'}"${z<1?` style="--z:${z}"`:''}>${pages.map((pg,i)=>`<div class="pg${i?' cont':''}">${i?headN:head+af}<div class="body"${!i&&adr.length?` style="top:${ADRTOP}mm"`:''}>${pg.join('')}</div>${i===n-1&&sl?sl:''}${ft(i)}</div>`).join('')}</div>`;
 }
 /* Vorschau: A4-Blatt auf die verfügbare Breite verkleinern */
-function fitPaper(){for(const w of document.querySelectorAll('.pw')){const p=w.firstElementChild;if(!p||p.classList.contains('pwz'))continue;if(!(w.previousElementSibling&&w.previousElementSibling.classList.contains('pwz')))w.insertAdjacentHTML('beforebegin','<button type="button" class="pwz" title="Vorschau groß anzeigen">🔍 Vergrößern</button>');const s=Math.min(1,w.clientWidth/p.offsetWidth);p.style.transform=`scale(${s})`;p.style.setProperty('--s',s);w.style.height=p.offsetHeight*s+'px'}}
+/* 1.1.27: „Vergrößern“ steht rechts neben der Überschrift der Vorschau */
+function pwHead(w){if(w._z&&w._z.isConnected)return;let h=w.previousElementSibling;while(h&&!/^H[23]$/.test(h.tagName))h=h.previousElementSibling;
+  const R=document.createElement('div');R.className='pwh';
+  if(h&&/^(Vorschau|Brief)/.test(h.textContent.trim())){h.before(R);R.append(h)}else{w.before(R);R.innerHTML='<h3>Vorschau</h3>'}
+  R.insertAdjacentHTML('beforeend','<button type="button" class="pwz" title="Vorschau groß anzeigen">🔍 Vergrößern</button>');w._z=R.lastElementChild;w._z._w=w}
+function fitPaper(){for(const w of document.querySelectorAll('.pw')){const p=w.firstElementChild;if(!p||p.classList.contains('pwz'))continue;pwHead(w);const s=Math.min(1,w.clientWidth/p.offsetWidth);p.style.transform=`scale(${s})`;p.style.setProperty('--s',s);w.style.height=p.offsetHeight*s+'px'}}
 addEventListener('resize',()=>{fitPaper();zfit()});
 function zfit(){const Z=$('zoom');if(Z.hidden)return;const zi=$('zin'),p=zi.firstElementChild;if(!p)return;const s=Math.min(1.35,(Z.clientWidth-24)/p.offsetWidth);p.style.transform=`scale(${s})`;p.style.setProperty('--s',s);zi.style.width=p.offsetWidth*s+'px';zi.style.height=p.offsetHeight*s+'px'}
 function zopen(w){const p=w.firstElementChild;if(!p||p.classList.contains('pwz'))return;const c=p.cloneNode(true);c.style.transform='';$('zin').replaceChildren(c);$('zoom').hidden=false;document.body.style.overflow='hidden';$('zoom').scrollTop=0;zfit();$('zx').focus()}
 function zclose(){$('zoom').hidden=true;$('zin').replaceChildren();document.body.style.overflow=''}
-document.addEventListener('click',e=>{if(e.target.closest('#zoom')){if(e.target.id==='zx'||e.target.id==='zoom')zclose();return}const z=e.target.closest('.pwz');if(z)return zopen(z.nextElementSibling);const w=e.target.closest('.pw');if(!w)return;if(e.target.closest('input,textarea,select,a,label,button'))return;zopen(w)});
+document.addEventListener('click',e=>{if(e.target.closest('#zoom')){if(e.target.id==='zx'||e.target.id==='zoom')zclose();return}const z=e.target.closest('.pwz');if(z)return zopen(z._w);const w=e.target.closest('.pw');if(!w)return;if(e.target.closest('input,textarea,select,a,label,button'))return;zopen(w)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('zoom').hidden)zclose()});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(typeof eprev==='function')eprev()});
 function ptext(){
@@ -5280,7 +5285,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20270101020816', later=0, last=0;
+  var APPV='20270101021108', later=0, last=0;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
