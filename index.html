@@ -1054,6 +1054,28 @@ html body header:not(.hero):not(#_):not(#_):not(#_) .top>div:has(>.howto):not(:h
 html body header:not(.hero):not(#_):not(#_):not(#_) .top>div:not(:has(>.mode:not([hidden]):not([style*="none"]))):has(>.howto[open]){flex-wrap:wrap}
 html body header:not(.hero):not(#_):not(#_):not(#_) .top>div:has(>.mode:not([hidden]):not([style*="none"]))>button.wipe.hd:not(.arm){top:auto;bottom:2px;right:5px}
 html body header:not(.hero):not(#_):not(#_):not(#_) .top>div:not(:has(>.mode:not([hidden]):not([style*="none"])))>button.wipe.hd:not(.arm){top:1px;right:52px}}
+/* 1.1.2027: no-slop, sieben Punkte */
+@media screen{
+/* 1 PDF-Knopf erst im letzten Schritt (oder in der Profi-Ansicht) blau */
+:is(#v-blauerbrief,#v-foerderempfehlung,#v-elternbrief,#v-formulare,#v-protokolle):not(.pro):not(.last) :is(#bpdf,#lpdf,#epdf,#fopdf):not(#_){background:transparent!important;color:var(--ink)!important;border:1px solid var(--line)!important}
+/* 2 zwei Rundungen, ruhige Schatten */
+body [id^=v-]:not(#_):not(#_) :is(.card,.ctl,.tile,.lkc,.srb,#zres){border-radius:10px!important}
+body [id^=v-]:not(#_):not(#_) :is(.pwz,.row2>button,.ghost,.anl button,.chips button,.opt,input:not([type=checkbox]):not([type=radio]),select,textarea):not(.srb *){border-radius:8px!important}
+body [id^=v-]:not(#_):not(#_) :is(.card,.ctl,.lkc){box-shadow:0 1px 2px rgba(3,64,106,.07)!important}
+body [id^=v-]:not(#_):not(#_) .srb{box-shadow:0 1px 3px rgba(0,0,0,.14)!important}
+body [id^=v-]:not(#_):not(#_) a.lkc:hover{transform:none!important;border-color:var(--blue)!important}
+body [id^=v-]:not(#_):not(#_) .pw{box-shadow:0 1px 4px rgba(0,0,0,.2)!important}
+/* 4 */
+#v-foerdertext :is(#fthemen[rows="2"],textarea[data-tl]){min-height:74px}
+@media(max-width:640px){#v-foerdertext textarea[data-tl]:placeholder-shown{min-height:98px}}
+/* 5 Haekchen auf Hoehe der ersten Zeile */
+.chk:has(>span>small):not(#_){align-items:flex-start}
+.chk:has(>span>small):not(#_) input{margin-top:0}
+/* 7 gleich grosse Ueberschriften */
+[id^=v-]:not(#_) .esec>h3:has(+.fochoose){font-size:22px;line-height:1.2}
+}
+/* 6 Schritt steht schon in der Leiste darueber */
+@media screen and (min-width:641px){[id^=v-]:not(.pro):not(#_):has(.steps) .sn{display:none}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2346,7 +2368,7 @@ const opRow=l=>{const c=cfg(l);return`<div class="ops">${opSel(l,'op')}${opSel(l
 /* Zeilen nach Themen gruppiert */
 const byT=fn=>{let n=0;return tGrp().filter(g=>g.L.length).map(g=>(g.t?`<h3 class="fth">${esc(g.t)}</h3>`:'')+g.L.map(l=>fn(l,n++)).join('')).join('')};
 /* Eingabefelder „Was wurde gelernt?“ je Thema */
-const tlUI=()=>{const E=exI();return tGrp().map(g=>`<label class="ftl${g.t?'':' solo'}">${g.t?`<span>${esc(g.t)}</span>`:''}<textarea data-tl="${g.i}" rows="2" spellcheck="true" lang="de" aria-label="Was wurde gelernt${g.t?' bei '+esc(g.t):''}? Eine Sache pro Zeile" placeholder="${g.i?'z. B. '+esc(E[g.i%E.length]):ph(E.slice(0,2))}">${esc(C().tl[g.i]||'')}</textarea></label>`).join('')};
+const tlUI=()=>{const E=exI();return tGrp().map(g=>`<label class="ftl${g.t?'':' solo'}">${g.t?`<span>${esc(g.t)}</span>`:''}<textarea data-tl="${g.i}" rows="2" spellcheck="true" lang="de" aria-label="Was wurde gelernt${g.t?' bei '+esc(g.t):''}? Eine Sache pro Zeile" placeholder="${g.i?'z. B. '+esc(E[g.i%E.length]):'z. B. '+E.slice(0,2).map(esc).join('&#10;')}">${esc(C().tl[g.i]||'')}</textarea></label>`).join('')};
 const VIEW=[
 ()=>`<p class="sn">Schritt 1 von 6</p><h2>Welches Fach?</h2><p class="lead">Wähle das Fach, für das du Fördertexte schreiben möchtest. Jedes Fach merkt sich seine eigenen Themen und Inhalte.</p>
 <select id="ffach" class="big-in" aria-label="Fach">${opts(OPS)}</select>${fWpuUI()}`,
@@ -2371,7 +2393,7 @@ ${fEdUI('fout2')}
 <p class="muted note">„Gleichen Text für ein anderes Kind“ behält alles außer Name und Pronomen, „Nächstes Kind“ nur Fach, Themen und Operatoren.</p>`
 ];
 const PRO=()=>`<h2>Für die ganze Klasse</h2>
-<label><span>Themen <small>(eins pro Zeile)</small></span><textarea id="fthemen" rows="2" spellcheck="true" lang="de" placeholder="${ph(exT())}">${esc(C().themen)}</textarea></label>
+<label><span>Themen <small>(eins pro Zeile)</small></span><textarea id="fthemen" rows="2" spellcheck="true" lang="de" placeholder="z. B. ${exT().slice(0,2).map(esc).join('&#10;')}">${esc(C().themen)}</textarea></label>
 <p class="flh">Was wurde gelernt? <small>(eine Sache pro Zeile, ohne Verb)</small></p><div id="ftls">${tlUI()}</div><div id="fwarn"></div>
 <h2 style="margin-top:16px">Pro Kind</h2>
 <div class="two kid"><label>Vorname<input id="fname" autocomplete="off" spellcheck="false" value="${esc(fName)}" placeholder="${exName()}"></label><label>Pronomen<select id="fgen"><option value="">bitte wählen</option><option value="w">Schülerin</option><option value="m">Schüler</option><option value="n">beide Formen</option></select></label></div>
@@ -2905,7 +2927,7 @@ function fld(k,label,type='text',ex='',req=false,cls=''){
 const anlBtns=()=>`<div class="anl" role="group" aria-label="Anliegen">${[...Object.entries(ANL).map(([k,a])=>[a.l,`<button type="button" data-anl="${k}" aria-pressed="${eb.anl===k}">${esc(a.l)}</button>`,k==='individuell']),...FEB.map(k=>[FORMS[k].l,`<button type="button" data-fanl="${k}" aria-pressed="false">${esc(FORMS[k].l).replace("stellungsprüfung","stellungs&shy;prüfung")}</button>`,false])].sort((a,b)=>(a[2]-b[2])||a[0].localeCompare(b[0],'de')).map(x=>x[1]).join('')}</div>`;
 const ANR=['auto','Sehr geehrte Eltern, sehr geehrte Erziehungsberechtigte,','Liebe Eltern,','Sehr geehrte Eltern,','Liebe Eltern und Erziehungsberechtigte,','Sehr geehrte Erziehungsberechtigte,'];
 const fAnrede=()=>`<label>Anrede<select data-k="anrede" id="e_anrede">${ANR.map(a=>`<option value="${esc(a)}"${eb.anrede===a?' selected':''}>${a==='auto'?'automatisch (nach Empfänger)':esc(a)}</option>`).join('')}</select></label>`;
-const fKind=()=>EA()&&EA().kind?`${fld('kind','Vorname des Kindes','text','z. B. '+pick(NAMES),true)}<label>Das Kind ist<select data-k="kg" id="e_kg">${Object.entries(KIND).map(([k,x])=>`<option value="${k}"${eb.kg===k?' selected':''}>${k==='k'?'ohne Angabe (Ihr Kind)':x.n.replace('Ihre ','die ').replace('Ihr ','der ')}</option>`).join('')}</select></label>${fld('serie','Mehrere Kinder auf einmal (nur ohne Adresse)? Ein Vorname pro Zeile','area','z. B.\nLena\nTim\nElif',false,'w')}<p class="muted w" style="margin:-4px 0 0;font-size:14px">Ohne Adresse entsteht ein Brief pro Kind. Mit Adresse tippe am Ende auf „Nächstes Kind“.</p>`:'';
+const fKind=()=>EA()&&EA().kind?`${fld('kind','Vorname des Kindes','text','z. B. '+pick(NAMES),true)}<label>Das Kind ist<select data-k="kg" id="e_kg">${Object.entries(KIND).map(([k,x])=>`<option value="${k}"${eb.kg===k?' selected':''}>${k==='k'?'ohne Angabe':x.n.replace('Ihre ','die ').replace('Ihr ','der ')}</option>`).join('')}</select></label>${fld('serie','Mehrere Kinder auf einmal (nur ohne Adresse)? Ein Vorname pro Zeile','area','z. B.\nLena\nTim\nElif',false,'w')}<p class="muted w" style="margin:-4px 0 0;font-size:14px">Ohne Adresse entsteht ein Brief pro Kind. Mit Adresse tippe am Ende auf „Nächstes Kind“.</p>`:'';
 /* Anrede: Herr/Frau/Familie vor dem Namen → automatische Anrede (20.12.) */
 const ANP=[['Frau','Frau'],['Herrn','Herrn'],['Familie','Familie'],['Frau und Herrn','Frau und Herrn']];
 const ANPRE=/^(Frau\s+und\s+Herrn?|Herrn?\s+und\s+Frau|Familie|Herrn?|Frau)\s+/i;
@@ -3554,7 +3576,7 @@ const bVl=()=>{const n=bKl()+1;return n>1&&n<=10?`Versetzung in Klasse ${n}`:BZI
 function brender(){
   const nk=bKl()+1;
   $('bstep').innerHTML=`<div class="esec"><h3>1. Kind</h3><div class="eg">${bf('name','Vor- und Nachname','text','z. B. '+pick(NAMES)+' '+pick(['Yılmaz','Schmidt','Nowak','Hoffmann','Kaya','Becker']))}
-<label><span>Das Kind ist</span><select data-b="kg" id="b_kg">${Object.entries(KIND).map(([k,x])=>`<option value="${k}"${bb.kg===k?' selected':''}>${k==='k'?'ohne Angabe (Ihr Kind)':x.n.replace('Ihre ','die ').replace('Ihr ','der ')}</option>`).join('')}</select></label>
+<label><span>Das Kind ist</span><select data-b="kg" id="b_kg">${Object.entries(KIND).map(([k,x])=>`<option value="${k}"${bb.kg===k?' selected':''}>${k==='k'?'ohne Angabe':x.n.replace('Ihre ','die ').replace('Ihr ','der ')}</option>`).join('')}</select></label>
 ${bf('klasse','Klasse','text','z. B. '+pick(['6a','7b','8c','9a']))}<label><span>Halbjahr</span><select data-b="hj" id="b_hj"><option value="1"${bb.hj==='1'?' selected':''}>1. Halbjahr</option><option value="2"${bb.hj==='2'?' selected':''}>2. Halbjahr</option></select></label>${bf('datum','Datum des Schreibens','date')}</div></div>
 <div class="esec"><h3>2. Was ist gefährdet?</h3><div class="chips" id="bziel">${Object.entries(BZIEL).map(([k,l])=>bchip('ziel',k,bb.ziel===k,k==='v'?bVl():l)).join('')}</div><div id="bwarn">${bWarn()}</div></div>
 <div class="esec"><h3>3. Fächer mit nicht ausreichender Leistung</h3><div class="chips lquick" id="bq"><span>Antippen:</span>${LSUBJ.map(s=>`<button type="button" data-badd="${esc(s)}" aria-pressed="${bb.F.some(x=>x.f===s)}">${esc(sLab(s))}</button>`).join('')}</div><div id="brows" style="margin-top:12px">${bRows()}</div></div>
@@ -5493,7 +5515,7 @@ render();zrender();erender();lrender();show();
 </div>
 <script>
 (function(){
-  var APPV='20270101073802', later=0, last=0;
+  var APPV='20270101074603', later=0, last=0;
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     navigator.serviceWorker.register('sw.js').catch(function(){});
   }
